@@ -1,1 +1,19 @@
 # DeadlockSoundRecorder
+
+Deadlock Sound Recorder is an application to record voice lines, music and many more sounds in the game Deadlock
+
+<img width="323" height="711" alt="image" src="https://github.com/user-attachments/assets/19b72291-e959-4d2b-83a8-58198e4167a5" />
+
+## Installation
+
+1. Download the latest release
+2. Download the necessary third-party resources and executables, then place them into the root directory of Deadlock Sound Recorder 
+   - [Community Source Development Kit](https://deadlockmodding.pages.dev/modding-tools/csdk-12)
+   - [VPKEditCLI](https://github.com/craftablescience/VPKEdit)
+   - [Source 2 Viewer command-line version](https://s2v.app)
+3. Your root directory should look like this afterwards:
+   - Reduced_CSDK_12
+   - DeadlockSoundRecorder.exe
+   - Source2Viewer-CLI.exe
+   - vpkeditcli.exe
+4. After the first launch of the application you'll need to set your game directory (steamapps/common/Deadlock) and decompile the sound files by clicking "Decompile sources". This may take up to 10 minutes
