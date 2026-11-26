@@ -87,6 +87,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Helpers\KV3Parser.cs" />
     <Compile Include="Helpers\PromptHelper.cs" />
     <Compile Include="Models\AppConfig.cs" />
     <Compile Include="External\Packer.cs" />
@@ -106,6 +107,8 @@
     <Compile Include="Forms\ProcessOutputDialog.Designer.cs">
       <DependentUpon>ProcessOutputDialog.cs</DependentUpon>
     </Compile>
+    <Compile Include="Models\Soundpack.cs" />
+    <Compile Include="Models\SoundpackFile.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Services\AudioRecordingService.cs" />

@@ -44,7 +44,7 @@ namespace DeadlockSoundRecorder
             ProcessStartInfo startInfo = new ProcessStartInfo
             {
                 FileName = resourceCompilerPath,
-                Arguments = $"-f -r -i \"{packPath}\\*.mp3\" -o \"{outputPath}\"",
+                Arguments = $"-f -r -i \"{packPath}\\*.wav\" -o \"{outputPath}\"",
                 UseShellExecute = false,
                 CreateNoWindow = true,
                 RedirectStandardError = true,

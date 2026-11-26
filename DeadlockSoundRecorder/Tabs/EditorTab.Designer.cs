@@ -40,6 +40,8 @@
             this.packSelect = new System.Windows.Forms.ComboBox();
             this.originalMediaPlayer = new AxWMPLib.AxWindowsMediaPlayer();
             this.filesTreeView = new System.Windows.Forms.TreeView();
+            this.isLoopedCheckBox = new System.Windows.Forms.CheckBox();
+            this.object_a47f5b7b_0687_4ec4_afdc_ee35129006a8 = new System.Windows.Forms.UserControl();
             ((System.ComponentModel.ISupportInitialize)(this.gainTrackBar)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.customMediaPlayer)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.originalMediaPlayer)).BeginInit();
@@ -54,9 +56,9 @@
             this.deleteSelectedButton.FlatAppearance.BorderSize = 0;
             this.deleteSelectedButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.deleteSelectedButton.ForeColor = System.Drawing.SystemColors.ControlLightLight;
-            this.deleteSelectedButton.Location = new System.Drawing.Point(8, 607);
+            this.deleteSelectedButton.Location = new System.Drawing.Point(8, 630);
             this.deleteSelectedButton.Name = "deleteSelectedButton";
-            this.deleteSelectedButton.Size = new System.Drawing.Size(277, 23);
+            this.deleteSelectedButton.Size = new System.Drawing.Size(283, 23);
             this.deleteSelectedButton.TabIndex = 26;
             this.deleteSelectedButton.Text = "Delete selected";
             this.deleteSelectedButton.UseVisualStyleBackColor = true;
@@ -66,10 +68,10 @@
             // 
             this.gainTrackBar.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.gainTrackBar.Location = new System.Drawing.Point(8, 556);
+            this.gainTrackBar.Location = new System.Drawing.Point(8, 579);
             this.gainTrackBar.Minimum = -10;
             this.gainTrackBar.Name = "gainTrackBar";
-            this.gainTrackBar.Size = new System.Drawing.Size(277, 45);
+            this.gainTrackBar.Size = new System.Drawing.Size(283, 45);
             this.gainTrackBar.TabIndex = 25;
             // 
             // installButton
@@ -89,9 +91,9 @@
             this.recordButton.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.recordButton.Enabled = false;
-            this.recordButton.Location = new System.Drawing.Point(8, 527);
+            this.recordButton.Location = new System.Drawing.Point(8, 550);
             this.recordButton.Name = "recordButton";
-            this.recordButton.Size = new System.Drawing.Size(277, 23);
+            this.recordButton.Size = new System.Drawing.Size(283, 23);
             this.recordButton.TabIndex = 23;
             this.recordButton.Text = "Record [F5]";
             this.recordButton.UseVisualStyleBackColor = true;
@@ -168,10 +170,32 @@
             this.filesTreeView.Size = new System.Drawing.Size(283, 316);
             this.filesTreeView.TabIndex = 17;
             // 
+            // isLoopedCheckBox
+            // 
+            this.isLoopedCheckBox.AutoSize = true;
+            this.isLoopedCheckBox.Enabled = false;
+            this.isLoopedCheckBox.Location = new System.Drawing.Point(8, 527);
+            this.isLoopedCheckBox.Name = "isLoopedCheckBox";
+            this.isLoopedCheckBox.Size = new System.Drawing.Size(50, 17);
+            this.isLoopedCheckBox.TabIndex = 27;
+            this.isLoopedCheckBox.Text = "Loop";
+            this.isLoopedCheckBox.UseVisualStyleBackColor = true;
+            this.isLoopedCheckBox.CheckedChanged += new System.EventHandler(this.isLoopedCheckBox_CheckedChanged);
+            // 
+            // object_a47f5b7b_0687_4ec4_afdc_ee35129006a8
+            // 
+            this.object_a47f5b7b_0687_4ec4_afdc_ee35129006a8.BackColor = System.Drawing.SystemColors.Control;
+            this.object_a47f5b7b_0687_4ec4_afdc_ee35129006a8.Location = new System.Drawing.Point(15, 15);
+            this.object_a47f5b7b_0687_4ec4_afdc_ee35129006a8.Name = "object_a47f5b7b_0687_4ec4_afdc_ee35129006a8";
+            this.object_a47f5b7b_0687_4ec4_afdc_ee35129006a8.Size = new System.Drawing.Size(299, 665);
+            this.object_a47f5b7b_0687_4ec4_afdc_ee35129006a8.TabIndex = 0;
+            this.object_a47f5b7b_0687_4ec4_afdc_ee35129006a8.Visible = false;
+            // 
             // EditorTab
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.Controls.Add(this.isLoopedCheckBox);
             this.Controls.Add(this.deleteSelectedButton);
             this.Controls.Add(this.gainTrackBar);
             this.Controls.Add(this.installButton);
@@ -184,7 +208,7 @@
             this.Controls.Add(this.originalMediaPlayer);
             this.Controls.Add(this.filesTreeView);
             this.Name = "EditorTab";
-            this.Size = new System.Drawing.Size(299, 640);
+            this.Size = new System.Drawing.Size(299, 665);
             ((System.ComponentModel.ISupportInitialize)(this.gainTrackBar)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.customMediaPlayer)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.originalMediaPlayer)).EndInit();
@@ -206,5 +230,7 @@
         private System.Windows.Forms.ComboBox packSelect;
         private AxWMPLib.AxWindowsMediaPlayer originalMediaPlayer;
         private System.Windows.Forms.TreeView filesTreeView;
+        private System.Windows.Forms.CheckBox isLoopedCheckBox;
+        private System.Windows.Forms.UserControl object_a47f5b7b_0687_4ec4_afdc_ee35129006a8;
     }
 }

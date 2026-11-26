@@ -15,7 +15,6 @@ namespace DeadlockSoundRecorder.Services
         private TaskCompletionSource<bool> recordingCompletion;
 
         private string temporaryFilePath;
-        private string temporaryMp3Path;
         private string outputFilePath;
 
         private float gain;
@@ -36,10 +35,6 @@ namespace DeadlockSoundRecorder.Services
             this.temporaryFilePath = Path.Combine(
                 Path.GetDirectoryName(filePath),
                 Path.GetFileNameWithoutExtension(filePath) + "_recording.wav"
-            );
-            this.temporaryMp3Path = Path.Combine(
-                Path.GetDirectoryName(filePath),
-                Path.GetFileNameWithoutExtension(filePath) + "_recording.mp3"
             );
 
             string directory = Path.GetDirectoryName(filePath);
@@ -71,27 +66,6 @@ namespace DeadlockSoundRecorder.Services
             waveIn.RecordingStopped += WaveIn_RecordingStopped;
 
             waveIn.StartRecording();
-        }
-
-        private void ConvertWavToMp3()
-        {
-            using (var reader = new WaveFileReader(temporaryFilePath))
-            using (var mp3Writer = new LameMP3FileWriter(
-                temporaryMp3Path,
-                reader.WaveFormat,
-                192))
-            {
-                reader.CopyTo(mp3Writer);
-            }
-
-            // Replace the previous recording only after successful encoding.
-            if (File.Exists(outputFilePath))
-                File.Delete(outputFilePath);
-
-            File.Move(temporaryMp3Path, outputFilePath);
-
-            // Remove the temporary WAV.
-            File.Delete(temporaryFilePath);
         }
 
         private void WaveIn_DataAvailable(
@@ -160,9 +134,10 @@ namespace DeadlockSoundRecorder.Services
                 if (e.Exception != null)
                     throw e.Exception;
 
-                // Convert in the background so the recording callback
-                // doesn't have to perform the encoding itself.
-                await Task.Run(() => ConvertWavToMp3());
+                if (File.Exists(outputFilePath))
+                    File.Delete(outputFilePath);
+
+                File.Move(temporaryFilePath, outputFilePath);
 
                 recordingCompletion.TrySetResult(true);
             }
@@ -184,6 +159,14 @@ namespace DeadlockSoundRecorder.Services
                 return Task.CompletedTask;
 
             return recordingCompletion.Task;
+        }
+
+        public float GetAudioDuration(string filePath)
+        {
+            using (var reader = new AudioFileReader(filePath))
+            {
+                return (float)reader.TotalTime.TotalSeconds;
+            }
         }
     }
 }

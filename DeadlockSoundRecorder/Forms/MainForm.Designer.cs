@@ -52,14 +52,14 @@ namespace DeadlockSoundRecorder
             this.tabControl.Margin = new System.Windows.Forms.Padding(0);
             this.tabControl.Name = "tabControl";
             this.tabControl.SelectedIndex = 0;
-            this.tabControl.Size = new System.Drawing.Size(308, 666);
+            this.tabControl.Size = new System.Drawing.Size(308, 690);
             this.tabControl.TabIndex = 5;
             // 
             // editorTabPage
             // 
             this.editorTabPage.Location = new System.Drawing.Point(4, 22);
             this.editorTabPage.Name = "editorTabPage";
-            this.editorTabPage.Size = new System.Drawing.Size(300, 640);
+            this.editorTabPage.Size = new System.Drawing.Size(300, 664);
             this.editorTabPage.TabIndex = 0;
             this.editorTabPage.Text = "Editor";
             this.editorTabPage.UseVisualStyleBackColor = true;
@@ -82,14 +82,14 @@ namespace DeadlockSoundRecorder
             this.mainPanel.Location = new System.Drawing.Point(9, 7);
             this.mainPanel.Margin = new System.Windows.Forms.Padding(0);
             this.mainPanel.Name = "mainPanel";
-            this.mainPanel.Size = new System.Drawing.Size(308, 666);
+            this.mainPanel.Size = new System.Drawing.Size(308, 690);
             this.mainPanel.TabIndex = 14;
             // 
             // MainForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(326, 685);
+            this.ClientSize = new System.Drawing.Size(326, 709);
             this.Controls.Add(this.mainPanel);
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Name = "MainForm";
