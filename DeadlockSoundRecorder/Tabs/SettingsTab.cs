@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -17,12 +18,20 @@ namespace DeadlockSoundRecorder.Tabs
     {
         private InstallationService installationService = new InstallationService();
 
+        private string gameInfoFilePath = Path.Combine(ConfigManager.Instance.Config.GameFolderPath, "game", "citadel", "gameinfo.gi");
+        private string vpkPath = Path.Combine(ConfigManager.Instance.Config.GameFolderPath, "game", "citadel", "pak01_dir.vpk");
+
         public SettingsTab()
         {
             InitializeComponent();
 
             LoadSettings();
+
+            patchGameInfoButton.Enabled = File.Exists(gameInfoFilePath);
+            decompileButton.Enabled = File.Exists(vpkPath);
         }
+
+
 
         private void gameFolderBrowseButton_Click(object sender, EventArgs e)
         {
@@ -70,6 +79,12 @@ namespace DeadlockSoundRecorder.Tabs
             config.CSDKFolderPath = csdkFolderTextBox.Text;
             config.MicrophoneDeviceIndex = microphoneSelect.SelectedIndex;
 
+            gameInfoFilePath = Path.Combine(gameFolderTextBox.Text, "game", "citadel", "gameinfo.gi");
+            vpkPath = Path.Combine(gameFolderTextBox.Text, "game", "citadel", "pak01_dir.vpk");
+
+            decompileButton.Enabled = File.Exists(vpkPath);
+            patchGameInfoButton.Enabled = File.Exists(gameInfoFilePath);
+
             ConfigManager.Instance.Save();
 
             MessageBox.Show("Settings saved!");
@@ -89,6 +104,71 @@ namespace DeadlockSoundRecorder.Tabs
                 {
                     MessageBox.Show("Decompilation failed. Check the output for details.");
                 }
+            }
+        }
+
+        private void patchGameInfoButton_Click(object sender, EventArgs e)
+        {
+            if (!File.Exists(gameInfoFilePath))
+            {
+                MessageBox.Show("Game info file not found!");
+
+                return;
+            }
+
+            try
+            {
+                string content = File.ReadAllText(gameInfoFilePath);
+
+                // Check whether the addons path already exists.
+                if (content.Contains("Game citadel/addons"))
+                {
+                    MessageBox.Show("The gameinfo.gi is already patched!");
+                    return;
+                }
+
+                // Find the SearchPaths section.
+                string searchPathsMarker = "SearchPaths";
+
+                int searchPathsIndex = content.IndexOf(
+                    searchPathsMarker,
+                    StringComparison.OrdinalIgnoreCase
+                );
+
+                if (searchPathsIndex == -1)
+                {
+                    MessageBox.Show("SearchPaths section was not found!");
+                    return;
+                }
+
+                int openingBrace = content.IndexOf('{', searchPathsIndex);
+
+                if (openingBrace == -1)
+                {
+                    MessageBox.Show("Invalid SearchPaths configuration!");
+                    return;
+                }
+
+                if(content.IndexOf("citadel/addons", openingBrace) != -1)
+                {
+                    MessageBox.Show("The gameinfo.gi is already patched!");
+                    return;
+                }
+
+                string insertion = "\r\n\t\t\tGame\t\t\tcitadel/addons";
+
+                content = content.Insert(openingBrace + 1, insertion);
+
+                // Save the modified file.
+                File.WriteAllText(gameInfoFilePath, content);
+
+                MessageBox.Show("gameinfo.gi successfully patched!");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "Failed to patch gameinfo.gi:\n" + ex.Message
+                );
             }
         }
     }
