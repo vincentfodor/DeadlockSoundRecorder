@@ -42,6 +42,7 @@
             this.filesTreeView = new System.Windows.Forms.TreeView();
             this.isLoopedCheckBox = new System.Windows.Forms.CheckBox();
             this.object_a47f5b7b_0687_4ec4_afdc_ee35129006a8 = new System.Windows.Forms.UserControl();
+            this.gainLabel = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.gainTrackBar)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.customMediaPlayer)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.originalMediaPlayer)).BeginInit();
@@ -56,7 +57,7 @@
             this.deleteSelectedButton.FlatAppearance.BorderSize = 0;
             this.deleteSelectedButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.deleteSelectedButton.ForeColor = System.Drawing.SystemColors.ControlLightLight;
-            this.deleteSelectedButton.Location = new System.Drawing.Point(8, 630);
+            this.deleteSelectedButton.Location = new System.Drawing.Point(8, 651);
             this.deleteSelectedButton.Name = "deleteSelectedButton";
             this.deleteSelectedButton.Size = new System.Drawing.Size(283, 23);
             this.deleteSelectedButton.TabIndex = 26;
@@ -68,7 +69,7 @@
             // 
             this.gainTrackBar.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.gainTrackBar.Location = new System.Drawing.Point(8, 579);
+            this.gainTrackBar.Location = new System.Drawing.Point(8, 600);
             this.gainTrackBar.Minimum = -10;
             this.gainTrackBar.Name = "gainTrackBar";
             this.gainTrackBar.Size = new System.Drawing.Size(283, 45);
@@ -191,10 +192,20 @@
             this.object_a47f5b7b_0687_4ec4_afdc_ee35129006a8.TabIndex = 0;
             this.object_a47f5b7b_0687_4ec4_afdc_ee35129006a8.Visible = false;
             // 
+            // gainLabel
+            // 
+            this.gainLabel.AutoSize = true;
+            this.gainLabel.Location = new System.Drawing.Point(8, 584);
+            this.gainLabel.Name = "gainLabel";
+            this.gainLabel.Size = new System.Drawing.Size(32, 13);
+            this.gainLabel.TabIndex = 28;
+            this.gainLabel.Text = "Gain:";
+            // 
             // EditorTab
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.Controls.Add(this.gainLabel);
             this.Controls.Add(this.isLoopedCheckBox);
             this.Controls.Add(this.deleteSelectedButton);
             this.Controls.Add(this.gainTrackBar);
@@ -208,7 +219,7 @@
             this.Controls.Add(this.originalMediaPlayer);
             this.Controls.Add(this.filesTreeView);
             this.Name = "EditorTab";
-            this.Size = new System.Drawing.Size(299, 665);
+            this.Size = new System.Drawing.Size(299, 683);
             ((System.ComponentModel.ISupportInitialize)(this.gainTrackBar)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.customMediaPlayer)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.originalMediaPlayer)).EndInit();
@@ -232,5 +243,6 @@
         private System.Windows.Forms.TreeView filesTreeView;
         private System.Windows.Forms.CheckBox isLoopedCheckBox;
         private System.Windows.Forms.UserControl object_a47f5b7b_0687_4ec4_afdc_ee35129006a8;
+        private System.Windows.Forms.Label gainLabel;
     }
 }

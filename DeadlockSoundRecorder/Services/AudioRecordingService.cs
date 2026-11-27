@@ -77,14 +77,16 @@ namespace DeadlockSoundRecorder.Services
 
             byte[] buffer = e.Buffer;
 
-            // Apply gain to 16-bit PCM samples.
+            // Convert decibels to linear gain.
+            double gainMultiplier = Math.Pow(10.0, gain / 20.0);
+
             for (int i = 0; i + 1 < e.BytesRecorded; i += 2)
             {
                 short sample = (short)(
                     buffer[i] | (buffer[i + 1] << 8)
                 );
 
-                int amplified = (int)(sample * gain);
+                int amplified = (int)(sample * gainMultiplier);
 
                 // Prevent clipping.
                 amplified = Math.Max(

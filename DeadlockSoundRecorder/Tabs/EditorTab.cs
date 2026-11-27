@@ -48,6 +48,7 @@ namespace DeadlockSoundRecorder.Tabs
             recordButton.Click += RecordButton_Click;
             filesTreeView.BeforeExpand += filesTreeView_BeforeExpand;
             customMediaPlayer.OpenStateChange += customMediaPlayer_OpenStateChange;
+            gainTrackBar.Scroll += gainTrackBar_Scroll;
 
             gainTrackBar.Value = ConfigManager.Instance.Config.Gain;
 
@@ -427,7 +428,7 @@ namespace DeadlockSoundRecorder.Tabs
                 await closed.Task;
             }
         }
-
+        
         private void gainTrackBar_Scroll(object sender, EventArgs e)
         {
             ConfigManager.Instance.Config.Gain = gainTrackBar.Value;
