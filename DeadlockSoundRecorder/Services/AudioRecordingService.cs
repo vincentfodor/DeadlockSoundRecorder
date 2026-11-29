@@ -69,15 +69,14 @@ namespace DeadlockSoundRecorder.Services
         }
 
         private void WaveIn_DataAvailable(
-            object sender,
-            WaveInEventArgs e)
+    object sender,
+    WaveInEventArgs e)
         {
             if (writer == null)
                 return;
 
             byte[] buffer = e.Buffer;
 
-            // Convert decibels to linear gain.
             double gainMultiplier = Math.Pow(10.0, gain / 20.0);
 
             for (int i = 0; i + 1 < e.BytesRecorded; i += 2)
@@ -86,16 +85,18 @@ namespace DeadlockSoundRecorder.Services
                     buffer[i] | (buffer[i + 1] << 8)
                 );
 
-                int amplified = (int)(sample * gainMultiplier);
+                float audio = sample / 32768f;
+
+                // Apply gain.
+                audio *= (float)gainMultiplier;
 
                 // Prevent clipping.
-                amplified = Math.Max(
-                    short.MinValue,
-                    Math.Min(short.MaxValue, amplified)
-                );
+                audio = Math.Max(-1f, Math.Min(1f, audio));
 
-                buffer[i] = (byte)(amplified & 0xFF);
-                buffer[i + 1] = (byte)((amplified >> 8) & 0xFF);
+                short processed = (short)(audio * 32767f);
+
+                buffer[i] = (byte)(processed & 0xFF);
+                buffer[i + 1] = (byte)((processed >> 8) & 0xFF);
             }
 
             writer.Write(buffer, 0, e.BytesRecorded);

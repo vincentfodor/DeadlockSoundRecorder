@@ -111,6 +111,8 @@
     <Compile Include="Models\SoundpackFile.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Services\AudioEffects\AudioEffect.cs" />
+    <Compile Include="Services\AudioEffects\ReverbAudioEffect.cs" />
     <Compile Include="Services\AudioRecordingService.cs" />
     <Compile Include="Services\FileBrowserService.cs" />
     <Compile Include="Services\InstallationService.cs" />
