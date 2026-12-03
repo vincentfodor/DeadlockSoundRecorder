@@ -488,6 +488,17 @@ namespace DeadlockSoundRecorder.Tabs
         private void deleteSelectedButton_Click(object sender, EventArgs e)
         {
             customAudioPlayer.StopAndDisposePlayback();
+
+            DialogResult result = MessageBox.Show(
+                "Are you sure you want to delete this audio file? This action cannot be undone.",
+                "Confirm deletion",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Warning
+            );
+
+            if (result != DialogResult.Yes)
+                return;
+
             customAudioPlayer.AudioFilePath = null;
 
             soundpackService.DeleteSoundpackFile(packSelect.SelectedValue.ToString(), $"{filesTreeView.SelectedNode.FullPath}.wav");
