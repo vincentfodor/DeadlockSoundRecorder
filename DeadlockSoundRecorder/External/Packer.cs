@@ -130,6 +130,10 @@ namespace DeadlockSoundRecorder
 
             Directory.CreateDirectory(addonsPath);
 
+            List<string> addonFiles = Directory.GetFiles(addonsPath, "*.vpk")
+                .Select(Path.GetFileName)
+                .ToList();
+
             int number = 1;
             string vpkName;
 
@@ -139,7 +143,7 @@ namespace DeadlockSoundRecorder
                 number++;
             }
             while (config.VpkMapping.Values.Contains(vpkName,
-                StringComparer.OrdinalIgnoreCase));
+                StringComparer.OrdinalIgnoreCase) || addonFiles.Contains(vpkName));
 
             config.VpkMapping[packName] = vpkName;
 

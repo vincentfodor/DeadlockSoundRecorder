@@ -70,7 +70,6 @@ namespace DeadlockSoundRecorder.Tabs
             customAudioPlayer.AudioFilePath = null;
 
             originalAudioPlayer.StopAndDisposePlayback();
-            originalAudioPlayer.AudioFilePath = null;
 
             audioRecordingService.StartRecording(
                 filePath,
