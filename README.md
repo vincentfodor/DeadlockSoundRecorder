@@ -2,13 +2,13 @@
 
 Deadlock Sound Recorder is an application to record voice lines, music and many more sounds in the game Deadlock.
 
-<img width="323" height="711" alt="image" src="https://github.com/user-attachments/assets/19b72291-e959-4d2b-83a8-58198e4167a5" />
+<img width="323" height="849" alt="image" src="https://github.com/user-attachments/assets/710669e6-47fa-429c-b9ab-1e133d72d0e4" />
 
 ## Installation
 
 Unfortunately I can't provide third-party resources due to legal reasons, so it's necessary to install them yourself. 
 
-1. Download the latest release
+1. Download the [latest release](https://github.com/vincentfodor/DeadlockSoundRecorder/releases)
 2. Download the necessary third-party resources and executables, then place them into the root directory of Deadlock Sound Recorder 
    - [Community Source Development Kit](https://deadlockmodding.pages.dev/modding-tools/csdk-12)
    - [VPKEditCLI](https://github.com/craftablescience/VPKEdit)
