@@ -163,6 +163,8 @@ namespace DeadlockSoundRecorder.Tabs
 
                 soundpacks.Add(new Soundpack(input, new List<SoundpackFile>(), Path.Combine(SOUNDPACK_FOLDER_PATH, input)));
                 soundpackNames.Add(input);
+
+                packSelect.SelectedItem = input;
             }
         }
 
