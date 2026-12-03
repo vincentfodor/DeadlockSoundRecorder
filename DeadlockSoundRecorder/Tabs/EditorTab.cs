@@ -36,6 +36,8 @@ namespace DeadlockSoundRecorder.Tabs
         private readonly FileBrowserService fileBrowserService = new FileBrowserService();
         private readonly InstallationService installationService = new InstallationService();
 
+        private string[] excludedDirectories = new string[] { "models" };
+
         public EditorTab()
         {
             InitializeComponent();
@@ -319,7 +321,10 @@ namespace DeadlockSoundRecorder.Tabs
                 // Add only top-level directories.
                 foreach (string directory in fileBrowserService.GetDirectories(SOURCES_PATH))
                 {
-                    AddDirectoryNode(filesTreeView.Nodes, directory);
+                    if (!excludedDirectories.Contains(Path.GetFileName(directory)))
+                    {
+                        AddDirectoryNode(filesTreeView.Nodes, directory);
+                    }
                 }
 
                 // Add MP3 files directly inside the root directory.

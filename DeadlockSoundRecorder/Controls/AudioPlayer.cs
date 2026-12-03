@@ -299,7 +299,6 @@ namespace DeadlockSoundRecorder.Controls
                     max = Math.Max(max, sample);
                 }
 
-                // Enforce a minimum visible waveform height.
                 const float minVisualRange = 0.04f;
 
                 if (max - min < minVisualRange)
@@ -344,10 +343,6 @@ namespace DeadlockSoundRecorder.Controls
 
                             for (int i = 0; i < frames; i++)
                             {
-                                // Do not average channels here. Stereo channels can be
-                                // out of phase, causing their average to cancel toward
-                                // zero and creating apparently missing waveform sections.
-                                // Keep the strongest channel sample for this frame.
                                 float strongestSample = 0f;
                                 float strongestMagnitude = -1f;
                                 int frameOffset = i * channels;

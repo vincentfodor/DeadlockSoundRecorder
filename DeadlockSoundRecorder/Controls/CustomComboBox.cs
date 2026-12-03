@@ -45,7 +45,6 @@ namespace DeadlockSoundRecorder.Controls
             Height = 30;
             Width = 120;
 
-            // Create our custom dropdown button
             dropDownButton = new DropDownButton
             {
                 Width = 22,
@@ -53,17 +52,14 @@ namespace DeadlockSoundRecorder.Controls
                 ForeColor = AppColors.TextPrimary
             };
 
-            // Open the native ComboBox dropdown when clicked
             dropDownButton.Click += (s, e) =>
             {
                 comboBox.DroppedDown = true;
             };
 
-            // Place the button over the native dropdown button
             comboBox.Parent.Controls.Add(dropDownButton);
             dropDownButton.BringToFront();
 
-            // Keep the custom button positioned correctly
             comboBox.LocationChanged += (s, e) => PositionDropDownButton();
             comboBox.SizeChanged += (s, e) => PositionDropDownButton();
 
@@ -84,7 +80,6 @@ namespace DeadlockSoundRecorder.Controls
             dropDownButton.BringToFront();
         }
 
-        // Custom dropdown button
         private class DropDownButton : Control
         {
             private bool isHovered;
@@ -121,7 +116,6 @@ namespace DeadlockSoundRecorder.Controls
 
                 e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
 
-                // Background
                 using (SolidBrush brush = new SolidBrush(
                     isHovered
                         ? Color.FromArgb(55, 55, 55)
@@ -130,7 +124,6 @@ namespace DeadlockSoundRecorder.Controls
                     e.Graphics.FillRectangle(brush, ClientRectangle);
                 }
 
-                // Draw the dropdown arrow
                 int centerX = Width / 2;
                 int centerY = Height / 2;
 
