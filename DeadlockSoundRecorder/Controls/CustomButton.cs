@@ -54,8 +54,12 @@ namespace DeadlockSoundRecorder.Controls
                 BackColor = AppColors.BackgroundCardDisabled;
                 ForeColor = AppColors.TextTertiary;
 
+                Cursor = Cursors.No;
+
                 return;
             }
+
+            Cursor = Cursors.Hand;
 
             switch (Variant)
             {
