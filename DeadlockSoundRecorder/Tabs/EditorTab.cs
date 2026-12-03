@@ -492,6 +492,17 @@ namespace DeadlockSoundRecorder.Tabs
 
         private void deleteSelectedButton_Click(object sender, EventArgs e)
         {
+            DeleteSelected();
+        }
+
+        public void DeleteSelected()
+        {
+            // Kinda ass but works
+            if (!deleteSelectedButton.Enabled)
+            {
+                return;
+            }
+
             customAudioPlayer.StopAndDisposePlayback();
 
             DialogResult result = MessageBox.Show(

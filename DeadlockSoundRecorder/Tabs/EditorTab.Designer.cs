@@ -224,7 +224,7 @@
             this.deleteSelectedButton.Padding = new System.Windows.Forms.Padding(4);
             this.deleteSelectedButton.Size = new System.Drawing.Size(282, 30);
             this.deleteSelectedButton.TabIndex = 37;
-            this.deleteSelectedButton.Text = "Delete selected";
+            this.deleteSelectedButton.Text = "Delete selected [DEL]";
             this.deleteSelectedButton.UseVisualStyleBackColor = false;
             this.deleteSelectedButton.Variant = DeadlockSoundRecorder.Controls.ButtonVariant.Destructive;
             this.deleteSelectedButton.Click += new System.EventHandler(this.deleteSelectedButton_Click);

@@ -69,6 +69,12 @@ namespace DeadlockSoundRecorder
                 editorTab.ToggleRecording();
                 e.Handled = true;
             }
+
+            if (e.KeyCode == Keys.Delete)
+            {
+                editorTab.DeleteSelected();
+                e.Handled = true;
+            }
         }
 
         private async void MainForm_FormClosing(
