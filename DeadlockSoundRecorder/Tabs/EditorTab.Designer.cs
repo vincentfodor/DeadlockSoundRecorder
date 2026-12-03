@@ -211,6 +211,8 @@
             // 
             // deleteSelectedButton
             // 
+            this.deleteSelectedButton.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.deleteSelectedButton.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(85)))), ((int)(((byte)(73)))));
             this.deleteSelectedButton.Cursor = System.Windows.Forms.Cursors.Hand;
             this.deleteSelectedButton.Enabled = false;
