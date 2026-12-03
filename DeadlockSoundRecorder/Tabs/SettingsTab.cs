@@ -21,7 +21,9 @@ namespace DeadlockSoundRecorder.Tabs
         private string gameInfoFilePath = Path.Combine(ConfigManager.Instance.Config.GameFolderPath, "game", "citadel", "gameinfo.gi");
         private string vpkPath = Path.Combine(ConfigManager.Instance.Config.GameFolderPath, "game", "citadel", "pak01_dir.vpk");
 
-        public SettingsTab()
+        private MainForm mainForm;
+
+        public SettingsTab(MainForm mainForm)
         {
             InitializeComponent();
 
@@ -30,6 +32,8 @@ namespace DeadlockSoundRecorder.Tabs
             patchGameInfoButton.Enabled = File.Exists(gameInfoFilePath);
             decompileButton.Enabled = File.Exists(vpkPath);
             openGameFolderButton.Enabled = Directory.Exists(gameFolderTextBox.Text);
+
+            this.mainForm = mainForm;
         }
 
 
@@ -100,6 +104,8 @@ namespace DeadlockSoundRecorder.Tabs
 
                 if (await installationService.Decompile(dialog))
                 {
+                    mainForm.editorTab.PopulateFiles();
+
                     MessageBox.Show("Decompilation completed successfully!");
                 }
                 else

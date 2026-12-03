@@ -5,6 +5,7 @@ using System.ComponentModel;
 using System.Data;
 using System.Drawing;
 using System.Linq;
+using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -22,6 +23,12 @@ namespace DeadlockSoundRecorder
         public ProcessOutputDialog()
         {
             InitializeComponent();
+
+            BackColor = AppColors.Background;
+            ForeColor = AppColors.TextPrimary;
+
+            outputTextBox.BackColor = AppColors.Background;
+            outputTextBox.ForeColor = AppColors.TextPrimary;
 
             outputTimer = new Timer();
             outputTimer.Interval = 150;
@@ -92,6 +99,28 @@ namespace DeadlockSoundRecorder
                 outputTextBox.SelectionStart = Math.Min(
                     selectionStart, outputTextBox.TextLength);
             }
+        }
+
+        [DllImport("dwmapi.dll")]
+        private static extern int DwmSetWindowAttribute(
+            IntPtr hwnd,
+            int attribute,
+            ref int attributeValue,
+            int attributeSize
+        );
+
+        protected override void OnHandleCreated(EventArgs e)
+        {
+            base.OnHandleCreated(e);
+
+            int darkMode = 1;
+
+            DwmSetWindowAttribute(
+                Handle,
+                20, // DWMWA_USE_IMMERSIVE_DARK_MODE
+                ref darkMode,
+                sizeof(int)
+            );
         }
     }
 }

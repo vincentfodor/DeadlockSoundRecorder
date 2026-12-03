@@ -21,8 +21,8 @@ namespace DeadlockSoundRecorder
     {
         private bool allowMainFormClose;
 
-        private EditorTab editorTab;
-        private SettingsTab settingsTab;
+        public EditorTab editorTab;
+        public SettingsTab settingsTab;
 
         public MainForm()
         {
@@ -43,7 +43,7 @@ namespace DeadlockSoundRecorder
                 Dock = DockStyle.Fill
             };
 
-            settingsTab = new SettingsTab
+            settingsTab = new SettingsTab(this)
             {
                 Dock = DockStyle.Fill
             };
@@ -102,18 +102,18 @@ namespace DeadlockSoundRecorder
             int attributeSize
         );
 
-            protected override void OnHandleCreated(EventArgs e)
-            {
-                base.OnHandleCreated(e);
+        protected override void OnHandleCreated(EventArgs e)
+        {
+            base.OnHandleCreated(e);
 
-                int darkMode = 1;
+            int darkMode = 1;
 
-                DwmSetWindowAttribute(
-                    Handle,
-                    20, // DWMWA_USE_IMMERSIVE_DARK_MODE
-                    ref darkMode,
-                    sizeof(int)
-                );
-            }
+            DwmSetWindowAttribute(
+                Handle,
+                20, // DWMWA_USE_IMMERSIVE_DARK_MODE
+                ref darkMode,
+                sizeof(int)
+            );
+        }
     }
 }

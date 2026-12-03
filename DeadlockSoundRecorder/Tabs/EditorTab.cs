@@ -314,7 +314,7 @@ namespace DeadlockSoundRecorder.Tabs
             }
         }
 
-        private void PopulateFiles()
+        public void PopulateFiles()
         {
             filesTreeView.Tree.BeginUpdate();
 
