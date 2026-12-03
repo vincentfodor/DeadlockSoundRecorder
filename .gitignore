@@ -361,3 +361,7 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+
+# Third-party executables
+Source2Viewer-CLI.exe
+vpkeditcli.exe
