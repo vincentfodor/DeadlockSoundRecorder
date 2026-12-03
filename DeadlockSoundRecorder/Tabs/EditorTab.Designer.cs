@@ -28,7 +28,6 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.gainTrackBar = new System.Windows.Forms.TrackBar();
             this.customMediaPlayerLabel = new System.Windows.Forms.Label();
             this.originalMediaPlayerLabel = new System.Windows.Forms.Label();
             this.object_a47f5b7b_0687_4ec4_afdc_ee35129006a8 = new System.Windows.Forms.UserControl();
@@ -42,18 +41,8 @@
             this.originalAudioPlayer = new DeadlockSoundRecorder.Controls.AudioPlayer();
             this.filesTreeView = new DeadlockSoundRecorder.CustomTreeView();
             this.deleteSelectedButton = new DeadlockSoundRecorder.Controls.CustomButton();
-            ((System.ComponentModel.ISupportInitialize)(this.gainTrackBar)).BeginInit();
+            this.gainSlider = new DeadlockSoundRecorder.Controls.CustomSlider();
             this.SuspendLayout();
-            // 
-            // gainTrackBar
-            // 
-            this.gainTrackBar.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.gainTrackBar.Location = new System.Drawing.Point(8, 649);
-            this.gainTrackBar.Minimum = -10;
-            this.gainTrackBar.Name = "gainTrackBar";
-            this.gainTrackBar.Size = new System.Drawing.Size(283, 45);
-            this.gainTrackBar.TabIndex = 25;
             // 
             // customMediaPlayerLabel
             // 
@@ -98,7 +87,7 @@
             this.isLoopedSwitch.Enabled = false;
             this.isLoopedSwitch.HoverColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(100)))), ((int)(((byte)(100)))));
             this.isLoopedSwitch.KnobColor = System.Drawing.Color.White;
-            this.isLoopedSwitch.Location = new System.Drawing.Point(8, 692);
+            this.isLoopedSwitch.Location = new System.Drawing.Point(8, 683);
             this.isLoopedSwitch.Name = "isLoopedSwitch";
             this.isLoopedSwitch.OffColor = System.Drawing.Color.FromArgb(((int)(((byte)(75)))), ((int)(((byte)(75)))), ((int)(((byte)(75)))));
             this.isLoopedSwitch.OnColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(235)))), ((int)(((byte)(139)))));
@@ -222,13 +211,13 @@
             // 
             // deleteSelectedButton
             // 
-            this.deleteSelectedButton.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(214)))), ((int)(((byte)(70)))), ((int)(((byte)(60)))));
+            this.deleteSelectedButton.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(85)))), ((int)(((byte)(73)))));
             this.deleteSelectedButton.Cursor = System.Windows.Forms.Cursors.Hand;
             this.deleteSelectedButton.Enabled = false;
             this.deleteSelectedButton.FlatAppearance.BorderSize = 0;
             this.deleteSelectedButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.deleteSelectedButton.ForeColor = System.Drawing.Color.White;
-            this.deleteSelectedButton.Location = new System.Drawing.Point(8, 728);
+            this.deleteSelectedButton.Location = new System.Drawing.Point(8, 719);
             this.deleteSelectedButton.Name = "deleteSelectedButton";
             this.deleteSelectedButton.Padding = new System.Windows.Forms.Padding(4);
             this.deleteSelectedButton.Size = new System.Drawing.Size(282, 30);
@@ -238,10 +227,30 @@
             this.deleteSelectedButton.Variant = DeadlockSoundRecorder.Controls.ButtonVariant.Destructive;
             this.deleteSelectedButton.Click += new System.EventHandler(this.deleteSelectedButton_Click);
             // 
+            // gainSlider
+            // 
+            this.gainSlider.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.gainSlider.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.gainSlider.ForeColor = System.Drawing.Color.White;
+            this.gainSlider.HoverColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(235)))), ((int)(((byte)(139)))));
+            this.gainSlider.Location = new System.Drawing.Point(8, 650);
+            this.gainSlider.Maximum = 12;
+            this.gainSlider.Minimum = -12;
+            this.gainSlider.Name = "gainSlider";
+            this.gainSlider.ProgressColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(235)))), ((int)(((byte)(139)))));
+            this.gainSlider.Size = new System.Drawing.Size(283, 32);
+            this.gainSlider.TabIndex = 38;
+            this.gainSlider.Text = "customSlider1";
+            this.gainSlider.ThumbColor = System.Drawing.Color.White;
+            this.gainSlider.TrackColor = System.Drawing.Color.FromArgb(((int)(((byte)(75)))), ((int)(((byte)(75)))), ((int)(((byte)(75)))));
+            this.gainSlider.Value = 12;
+            // 
             // EditorTab
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.Controls.Add(this.gainSlider);
             this.Controls.Add(this.deleteSelectedButton);
             this.Controls.Add(this.isLoopedSwitch);
             this.Controls.Add(this.installButton);
@@ -252,19 +261,16 @@
             this.Controls.Add(this.originalAudioPlayer);
             this.Controls.Add(this.filesTreeView);
             this.Controls.Add(this.gainLabel);
-            this.Controls.Add(this.gainTrackBar);
             this.Controls.Add(this.customMediaPlayerLabel);
             this.Controls.Add(this.originalMediaPlayerLabel);
             this.Name = "EditorTab";
             this.Size = new System.Drawing.Size(299, 773);
-            ((System.ComponentModel.ISupportInitialize)(this.gainTrackBar)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
         }
 
         #endregion
-        private System.Windows.Forms.TrackBar gainTrackBar;
         private System.Windows.Forms.Label customMediaPlayerLabel;
         private System.Windows.Forms.Label originalMediaPlayerLabel;
         private System.Windows.Forms.UserControl object_a47f5b7b_0687_4ec4_afdc_ee35129006a8;
@@ -278,5 +284,6 @@
         private Controls.CustomButton installButton;
         private Controls.CustomSwitch isLoopedSwitch;
         private Controls.CustomButton deleteSelectedButton;
+        private Controls.CustomSlider gainSlider;
     }
 }

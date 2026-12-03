@@ -45,10 +45,10 @@ namespace DeadlockSoundRecorder.Tabs
             filesTreeView.AfterSelect += filesTreeView_AfterSelect;
             packSelect.SelectedValueChanged += PackSelect_SelectedValueChanged;
             filesTreeView.Tree.BeforeExpand += filesTreeView_BeforeExpand;
-            gainTrackBar.Scroll += gainTrackBar_Scroll;
+            gainSlider.ValueChanged += gainSlider_ValueChanged;
             isLoopedSwitch.CheckedChanged += isLoopedSwitch_CheckedChanged;
 
-            gainTrackBar.Value = ConfigManager.Instance.Config.Gain;
+            gainSlider.Value = ConfigManager.Instance.Config.Gain;
 
             PopulateSoundpacks();
             PopulateFiles();
@@ -73,7 +73,7 @@ namespace DeadlockSoundRecorder.Tabs
             audioRecordingService.StartRecording(
                 filePath,
                 ConfigManager.Instance.Config.MicrophoneDeviceIndex,
-                gainTrackBar.Value
+                gainSlider.Value
             );
 
             recordButton.Text = "Stop [F5]";
@@ -431,9 +431,9 @@ namespace DeadlockSoundRecorder.Tabs
             }
         }
         
-        private void gainTrackBar_Scroll(object sender, EventArgs e)
+        private void gainSlider_ValueChanged(object sender, EventArgs e)
         {
-            ConfigManager.Instance.Config.Gain = gainTrackBar.Value;
+            ConfigManager.Instance.Config.Gain = gainSlider.Value;
 
             ConfigManager.Instance.Save();
         }

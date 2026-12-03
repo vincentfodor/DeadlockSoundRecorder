@@ -103,6 +103,9 @@
     <Compile Include="Controls\CustomButton.cs">
       <SubType>Component</SubType>
     </Compile>
+    <Compile Include="Controls\CustomSlider.cs">
+      <SubType>Component</SubType>
+    </Compile>
     <Compile Include="Controls\CustomSwitch.cs">
       <SubType>Component</SubType>
     </Compile>
