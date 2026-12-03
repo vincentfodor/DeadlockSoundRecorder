@@ -42,6 +42,8 @@ namespace DeadlockSoundRecorder.Tabs
         {
             InitializeComponent();
 
+            filesTreeViewInfoLabel.ForeColor = AppColors.TextTertiary;
+
             filesTreeView.AfterSelect += filesTreeView_AfterSelect;
             packSelect.SelectedValueChanged += PackSelect_SelectedValueChanged;
             filesTreeView.Tree.BeforeExpand += filesTreeView_BeforeExpand;
@@ -314,12 +316,16 @@ namespace DeadlockSoundRecorder.Tabs
         {
             filesTreeView.Tree.BeginUpdate();
 
+            List <string> directories = fileBrowserService.GetDirectories(SOURCES_PATH);
+
+            filesTreeViewInfoLabel.Visible = directories.Count == 0;
+
             try
             {
                 filesTreeView.Nodes.Clear();
 
                 // Add only top-level directories.
-                foreach (string directory in fileBrowserService.GetDirectories(SOURCES_PATH))
+                foreach (string directory in directories)
                 {
                     if (!excludedDirectories.Contains(Path.GetFileName(directory)))
                     {

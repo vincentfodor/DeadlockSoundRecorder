@@ -42,6 +42,7 @@
             this.filesTreeView = new DeadlockSoundRecorder.CustomTreeView();
             this.deleteSelectedButton = new DeadlockSoundRecorder.Controls.CustomButton();
             this.gainSlider = new DeadlockSoundRecorder.Controls.CustomSlider();
+            this.filesTreeViewInfoLabel = new System.Windows.Forms.Label();
             this.SuspendLayout();
             // 
             // customMediaPlayerLabel
@@ -248,10 +249,22 @@
             this.gainSlider.TrackColor = System.Drawing.Color.FromArgb(((int)(((byte)(75)))), ((int)(((byte)(75)))), ((int)(((byte)(75)))));
             this.gainSlider.Value = 12;
             // 
+            // filesTreeViewInfoLabel
+            // 
+            this.filesTreeViewInfoLabel.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(40)))), ((int)(((byte)(40)))), ((int)(((byte)(40)))));
+            this.filesTreeViewInfoLabel.Location = new System.Drawing.Point(8, 81);
+            this.filesTreeViewInfoLabel.Name = "filesTreeViewInfoLabel";
+            this.filesTreeViewInfoLabel.Padding = new System.Windows.Forms.Padding(16);
+            this.filesTreeViewInfoLabel.Size = new System.Drawing.Size(291, 60);
+            this.filesTreeViewInfoLabel.TabIndex = 39;
+            this.filesTreeViewInfoLabel.Text = "Set the game folder and decompile sources in the settings to load audio files";
+            this.filesTreeViewInfoLabel.TextAlign = System.Drawing.ContentAlignment.TopCenter;
+            // 
             // EditorTab
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.Controls.Add(this.filesTreeViewInfoLabel);
             this.Controls.Add(this.gainSlider);
             this.Controls.Add(this.deleteSelectedButton);
             this.Controls.Add(this.isLoopedSwitch);
@@ -287,5 +300,6 @@
         private Controls.CustomSwitch isLoopedSwitch;
         private Controls.CustomButton deleteSelectedButton;
         private Controls.CustomSlider gainSlider;
+        private System.Windows.Forms.Label filesTreeViewInfoLabel;
     }
 }
