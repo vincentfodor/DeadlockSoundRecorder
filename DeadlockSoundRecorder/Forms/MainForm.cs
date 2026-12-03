@@ -10,6 +10,7 @@ using System.Diagnostics;
 using System.Drawing;
 using System.IO;
 using System.Linq;
+using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -27,6 +28,16 @@ namespace DeadlockSoundRecorder
         {
             InitializeComponent();
 
+            CustomTabPage editorTabPage = new CustomTabPage()
+            {
+                Title = "Editor"
+            };
+
+            CustomTabPage settingsTabPage = new CustomTabPage()
+            {
+                Title = "Settings"
+            };
+
             editorTab = new EditorTab
             {
                 Dock = DockStyle.Fill
@@ -40,11 +51,16 @@ namespace DeadlockSoundRecorder
             editorTabPage.Controls.Add(editorTab);
             settingsTabPage.Controls.Add(settingsTab);
 
+            customTabs.AddTab(editorTabPage);
+            customTabs.AddTab(settingsTabPage);
+
             this.KeyPreview = true;
             KeyDown += MainForm_KeyDown;
 
             FormClosing += MainForm_FormClosing;
         }
+
+
 
         private void MainForm_KeyDown(object sender, KeyEventArgs e)
         {
@@ -71,5 +87,27 @@ namespace DeadlockSoundRecorder
                 Close();
             }
         }
+
+        [DllImport("dwmapi.dll")]
+        private static extern int DwmSetWindowAttribute(
+            IntPtr hwnd,
+            int attribute,
+            ref int attributeValue,
+            int attributeSize
+        );
+
+            protected override void OnHandleCreated(EventArgs e)
+            {
+                base.OnHandleCreated(e);
+
+                int darkMode = 1;
+
+                DwmSetWindowAttribute(
+                    Handle,
+                    20, // DWMWA_USE_IMMERSIVE_DARK_MODE
+                    ref darkMode,
+                    sizeof(int)
+                );
+            }
     }
 }

@@ -19,7 +19,7 @@ namespace DeadlockSoundRecorder.Tabs
     {
         private bool allowClose = false;
         private bool closingInProgress = false;
-        private bool isUpdatingIsLoopedCheckBox = false;
+        private bool isUpdatingIsLoopedSwitch = false;
 
         private String SOURCES_PATH = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "sources");
         private String SOUNDPACK_FOLDER_PATH = Path.Combine(ConfigManager.Instance.Config.CSDKFolderPath, "content", "citadel_addons");
@@ -40,15 +40,11 @@ namespace DeadlockSoundRecorder.Tabs
         {
             InitializeComponent();
 
-            originalMediaPlayer.settings.autoStart = false;
-            customMediaPlayer.settings.autoStart = false;
-
             filesTreeView.AfterSelect += filesTreeView_AfterSelect;
             packSelect.SelectedValueChanged += PackSelect_SelectedValueChanged;
-            recordButton.Click += RecordButton_Click;
-            filesTreeView.BeforeExpand += filesTreeView_BeforeExpand;
-            customMediaPlayer.OpenStateChange += customMediaPlayer_OpenStateChange;
+            filesTreeView.Tree.BeforeExpand += filesTreeView_BeforeExpand;
             gainTrackBar.Scroll += gainTrackBar_Scroll;
+            isLoopedSwitch.CheckedChanged += isLoopedSwitch_CheckedChanged;
 
             gainTrackBar.Value = ConfigManager.Instance.Config.Gain;
 
@@ -58,7 +54,7 @@ namespace DeadlockSoundRecorder.Tabs
             UpdateNodeColors();
         }
 
-        private void RecordButton_Click(object sender, EventArgs e)
+        private void recordButton_Click(object sender, EventArgs e)
         {
             string filePath = Path.Combine(
                 SOUNDPACK_FOLDER_PATH,
@@ -66,11 +62,11 @@ namespace DeadlockSoundRecorder.Tabs
                 $"{currentFilePath}.wav"
             );
 
-            customMediaPlayer.Ctlcontrols.stop();
-            customMediaPlayer.URL = null;
+            customAudioPlayer.StopAndDisposePlayback();
+            customAudioPlayer.AudioFilePath = null;
 
-            originalMediaPlayer.Ctlcontrols.stop();
-            originalMediaPlayer.URL = null;
+            originalAudioPlayer.StopAndDisposePlayback();
+            originalAudioPlayer.AudioFilePath = null;
 
             audioRecordingService.StartRecording(
                 filePath,
@@ -80,13 +76,13 @@ namespace DeadlockSoundRecorder.Tabs
 
             recordButton.Text = "Stop [F5]";
 
-            recordButton.Click -= RecordButton_Click;
-            recordButton.Click += RecordButton_ClickStop;
+            recordButton.Click -= recordButton_Click;
+            recordButton.Click += recordButton_ClickStop;
         }
 
-        private async void RecordButton_ClickStop(object sender, EventArgs e)
+        private async void recordButton_ClickStop(object sender, EventArgs e)
         {
-            recordButton.Click -= RecordButton_ClickStop;
+            recordButton.Click -= recordButton_ClickStop;
             recordButton.Text = "Stopping...";
             recordButton.Enabled = false;
 
@@ -100,11 +96,11 @@ namespace DeadlockSoundRecorder.Tabs
 
                 deleteSelectedButton.Enabled = true;
 
-                isUpdatingIsLoopedCheckBox = true;
-                isLoopedCheckBox.Enabled = true;
-                isUpdatingIsLoopedCheckBox = false;
+                isUpdatingIsLoopedSwitch = true;
+                isLoopedSwitch.Enabled = true;
+                isUpdatingIsLoopedSwitch = false;
 
-                customMediaPlayer.URL = Path.Combine(
+                customAudioPlayer.AudioFilePath = Path.Combine(
                     SOUNDPACK_FOLDER_PATH,
                     packSelect.SelectedValue.ToString(),
                     $"{currentFilePath}.wav"
@@ -118,7 +114,7 @@ namespace DeadlockSoundRecorder.Tabs
             {
                 recordButton.Text = "Record [F5]";
                 recordButton.Enabled = true;
-                recordButton.Click += RecordButton_Click;
+                recordButton.Click += recordButton_Click;
             }
         }
 
@@ -142,7 +138,7 @@ namespace DeadlockSoundRecorder.Tabs
             UpdateNodeColors();
         }
 
-        private void CreatePackButton_Click(object sender, EventArgs e)
+        private void createPackButton_Click(object sender, EventArgs e)
         {
             string input = PromptDialog.Show(
                 "Create new pack",
@@ -198,7 +194,7 @@ namespace DeadlockSoundRecorder.Tabs
 
                 node.ForeColor = currentSoundpack.Files.Any(soundpackFile =>
                     string.Equals(Path.ChangeExtension(soundpackFile.FilePath, null), relativePath, StringComparison.OrdinalIgnoreCase))
-                        ? Color.Green
+                        ? AppColors.Primary
                         : filesTreeView.ForeColor;
 
                 return;
@@ -210,7 +206,7 @@ namespace DeadlockSoundRecorder.Tabs
                     soundpackFile.FilePath.StartsWith(relativePath + "\\", StringComparison.OrdinalIgnoreCase));
 
                 node.ForeColor = containsSound
-                    ? Color.Green
+                    ? AppColors.Primary
                     : filesTreeView.ForeColor;
 
                 foreach (TreeNode child in node.Nodes)
@@ -238,7 +234,7 @@ namespace DeadlockSoundRecorder.Tabs
                             StringComparison.OrdinalIgnoreCase));
 
                     parent.ForeColor = containsSound
-                        ? Color.Green
+                        ? AppColors.Primary
                         : filesTreeView.ForeColor;
                 }
 
@@ -287,7 +283,7 @@ namespace DeadlockSoundRecorder.Tabs
                 node.Nodes[0].Text != "Loading...")
                 return;
 
-            filesTreeView.BeginUpdate();
+            filesTreeView.Tree.BeginUpdate();
 
             try
             {
@@ -308,13 +304,13 @@ namespace DeadlockSoundRecorder.Tabs
             }
             finally
             {
-                filesTreeView.EndUpdate();
+                filesTreeView.Tree.EndUpdate();
             }
         }
 
         private void PopulateFiles()
         {
-            filesTreeView.BeginUpdate();
+            filesTreeView.Tree.BeginUpdate();
 
             try
             {
@@ -334,7 +330,7 @@ namespace DeadlockSoundRecorder.Tabs
             }
             finally
             {
-                filesTreeView.EndUpdate();
+                filesTreeView.Tree.EndUpdate();
             }
         }
 
@@ -343,14 +339,15 @@ namespace DeadlockSoundRecorder.Tabs
             TreeNode selectedNode = e.Node;
 
             currentFilePath = null;
-            originalMediaPlayer.URL = null;
-            customMediaPlayer.URL = null;
+            originalAudioPlayer.AudioFilePath = null;
+            customAudioPlayer.AudioFilePath = null;
+            originalAudioPlayer.AudioFilePath = null;
 
-            isLoopedCheckBox.Checked = false;
+            isLoopedSwitch.Checked = false;
 
             recordButton.Enabled = false;
             deleteSelectedButton.Enabled = false;
-            isLoopedCheckBox.Enabled = false;
+            isLoopedSwitch.Enabled = false;
 
             if (selectedNode != null && selectedNode.Nodes.Count == 0)
             {
@@ -367,7 +364,7 @@ namespace DeadlockSoundRecorder.Tabs
 
                 recordButton.Enabled = true;
 
-                originalMediaPlayer.URL = filePath;
+                originalAudioPlayer.AudioFilePath = filePath;
 
                 SoundpackFile soundpackFile = currentSoundpack.Files.FirstOrDefault(spf =>
                     string.Equals(spf.FilePath, selectedNode.FullPath, StringComparison.OrdinalIgnoreCase));
@@ -383,18 +380,18 @@ namespace DeadlockSoundRecorder.Tabs
                     }
 
                     deleteSelectedButton.Enabled = true;
-                    isLoopedCheckBox.Enabled = true;
+                    isLoopedSwitch.Enabled = true;
 
-                    isUpdatingIsLoopedCheckBox = true;
-                    isLoopedCheckBox.Checked = soundpackFile.IsLooped;
-                    isUpdatingIsLoopedCheckBox = false;
+                    isUpdatingIsLoopedSwitch = true;
+                    isLoopedSwitch.Checked = soundpackFile.IsLooped;
+                    isUpdatingIsLoopedSwitch = false;
 
-                    customMediaPlayer.URL = customFilePath;
-                    customMediaPlayer.Ctlcontrols.play();
+                    customAudioPlayer.AudioFilePath = customFilePath;
+                    customAudioPlayer.Play();
                 }
                 else
                 {
-                    originalMediaPlayer.Ctlcontrols.play();
+                    originalAudioPlayer.Play();
                 }
             }
         }
@@ -454,7 +451,7 @@ namespace DeadlockSoundRecorder.Tabs
                 return false;
             }
 
-            filesTreeView.BeginUpdate();
+            filesTreeView.Tree.BeginUpdate();
 
             try
             {
@@ -462,14 +459,14 @@ namespace DeadlockSoundRecorder.Tabs
             }
             finally
             {
-                filesTreeView.EndUpdate();
+                filesTreeView.Tree.EndUpdate();
             }
 
-            originalMediaPlayer.Ctlcontrols.stop();
-            customMediaPlayer.Ctlcontrols.stop();
+            originalAudioPlayer.StopAndDisposePlayback();
+            customAudioPlayer.StopAndDisposePlayback();
 
-            originalMediaPlayer.URL = "";
-            customMediaPlayer.URL = "";
+            originalAudioPlayer.AudioFilePath = null;
+            customAudioPlayer.AudioFilePath = null;
 
             return true;
         }
@@ -490,8 +487,8 @@ namespace DeadlockSoundRecorder.Tabs
 
         private void deleteSelectedButton_Click(object sender, EventArgs e)
         {
-            customMediaPlayer.Ctlcontrols.stop();
-            customMediaPlayer.URL = "";
+            customAudioPlayer.StopAndDisposePlayback();
+            customAudioPlayer.AudioFilePath = null;
 
             soundpackService.DeleteSoundpackFile(packSelect.SelectedValue.ToString(), $"{filesTreeView.SelectedNode.FullPath}.wav");
 
@@ -500,9 +497,9 @@ namespace DeadlockSoundRecorder.Tabs
             UpdateParentColors(filesTreeView.SelectedNode.Parent);
         }
 
-        private void isLoopedCheckBox_CheckedChanged(object sender, EventArgs e)
+        private void isLoopedSwitch_CheckedChanged(object sender, EventArgs e)
         {
-            if(isUpdatingIsLoopedCheckBox)
+            if(isUpdatingIsLoopedSwitch)
             {
                 return;
             }
@@ -514,27 +511,12 @@ namespace DeadlockSoundRecorder.Tabs
 
                 if (soundpackFile != null)
                 {
-                    soundpackFile.IsLooped = isLoopedCheckBox.Checked;
+                    soundpackFile.IsLooped = isLoopedSwitch.Checked;
 
                     float duration = audioRecordingService.GetAudioDuration(Path.Combine(currentSoundpack.FolderPath, soundpackFile.FilePath + ".wav"));
 
-                    soundpackService.UpdateLoopedState(currentSoundpack, soundpackFile, packSelect.SelectedValue.ToString(), isLoopedCheckBox.Checked, duration);
+                    soundpackService.UpdateLoopedState(currentSoundpack, soundpackFile, packSelect.SelectedValue.ToString(), isLoopedSwitch.Checked, duration);
                 }
-            }
-        }
-
-        private void customMediaPlayer_OpenStateChange(
-            object sender,
-            AxWMPLib._WMPOCXEvents_OpenStateChangeEvent e)
-        {
-            // 13 = Media opened
-            if (e.newState == 13)
-            {
-                double duration = customMediaPlayer.currentMedia.duration;
-
-                float durationFloat = (float)duration;
-
-                // Do something with the duration
             }
         }
     }

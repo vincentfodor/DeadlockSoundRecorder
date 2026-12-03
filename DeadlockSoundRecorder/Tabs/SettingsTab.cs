@@ -69,7 +69,7 @@ namespace DeadlockSoundRecorder.Tabs
             microphoneSelect.SelectedIndex = ConfigManager.Instance.Config.MicrophoneDeviceIndex;
         }
 
-        private void settingsSaveButton_Click(object sender, EventArgs e)
+        private void saveSettingsButton_Click(object sender, EventArgs e)
         {
             var config = ConfigManager.Instance.Config;
 

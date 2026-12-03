@@ -34,77 +34,54 @@ namespace DeadlockSoundRecorder
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MainForm));
-            this.tabControl = new System.Windows.Forms.TabControl();
-            this.editorTabPage = new System.Windows.Forms.TabPage();
-            this.settingsTabPage = new System.Windows.Forms.TabPage();
             this.mainPanel = new System.Windows.Forms.Panel();
-            this.tabControl.SuspendLayout();
+            this.customTabs = new DeadlockSoundRecorder.CustomTabs();
             this.mainPanel.SuspendLayout();
             this.SuspendLayout();
-            // 
-            // tabControl
-            // 
-            this.tabControl.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.tabControl.Controls.Add(this.editorTabPage);
-            this.tabControl.Controls.Add(this.settingsTabPage);
-            this.tabControl.Location = new System.Drawing.Point(0, 0);
-            this.tabControl.Margin = new System.Windows.Forms.Padding(0);
-            this.tabControl.Name = "tabControl";
-            this.tabControl.SelectedIndex = 0;
-            this.tabControl.Size = new System.Drawing.Size(308, 712);
-            this.tabControl.TabIndex = 5;
-            // 
-            // editorTabPage
-            // 
-            this.editorTabPage.Location = new System.Drawing.Point(4, 22);
-            this.editorTabPage.Name = "editorTabPage";
-            this.editorTabPage.Size = new System.Drawing.Size(300, 686);
-            this.editorTabPage.TabIndex = 0;
-            this.editorTabPage.Text = "Editor";
-            this.editorTabPage.UseVisualStyleBackColor = true;
-            // 
-            // settingsTabPage
-            // 
-            this.settingsTabPage.Location = new System.Drawing.Point(4, 22);
-            this.settingsTabPage.Name = "settingsTabPage";
-            this.settingsTabPage.Size = new System.Drawing.Size(300, 664);
-            this.settingsTabPage.TabIndex = 1;
-            this.settingsTabPage.Text = "Settings";
-            this.settingsTabPage.UseVisualStyleBackColor = true;
             // 
             // mainPanel
             // 
             this.mainPanel.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.mainPanel.Controls.Add(this.tabControl);
+            this.mainPanel.Controls.Add(this.customTabs);
             this.mainPanel.Location = new System.Drawing.Point(9, 7);
             this.mainPanel.Margin = new System.Windows.Forms.Padding(0);
             this.mainPanel.Name = "mainPanel";
-            this.mainPanel.Size = new System.Drawing.Size(308, 712);
+            this.mainPanel.Size = new System.Drawing.Size(308, 805);
             this.mainPanel.TabIndex = 14;
+            // 
+            // customTabs
+            // 
+            this.customTabs.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(30)))), ((int)(((byte)(30)))));
+            this.customTabs.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.customTabs.ForeColor = System.Drawing.Color.White;
+            this.customTabs.Location = new System.Drawing.Point(0, 0);
+            this.customTabs.Name = "customTabs";
+            this.customTabs.SelectedTabColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(235)))), ((int)(((byte)(139)))));
+            this.customTabs.Size = new System.Drawing.Size(308, 805);
+            this.customTabs.TabBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(30)))), ((int)(((byte)(30)))));
+            this.customTabs.TabForeColor = System.Drawing.Color.White;
+            this.customTabs.TabIndex = 0;
             // 
             // MainForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(326, 731);
+            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(30)))), ((int)(((byte)(30)))));
+            this.ClientSize = new System.Drawing.Size(326, 824);
             this.Controls.Add(this.mainPanel);
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Name = "MainForm";
             this.Text = "Deadlock Sound Recorder";
-            this.tabControl.ResumeLayout(false);
             this.mainPanel.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
 
         #endregion
-        private System.Windows.Forms.TabControl tabControl;
         private System.Windows.Forms.Panel mainPanel;
-        private TabPage editorTabPage;
-        private TabPage settingsTabPage;
+        private CustomTabs customTabs;
     }
 }
 
