@@ -29,6 +29,7 @@ namespace DeadlockSoundRecorder.Tabs
 
             patchGameInfoButton.Enabled = File.Exists(gameInfoFilePath);
             decompileButton.Enabled = File.Exists(vpkPath);
+            openGameFolderButton.Enabled = Directory.Exists(gameFolderTextBox.Text);
         }
 
 
@@ -84,6 +85,7 @@ namespace DeadlockSoundRecorder.Tabs
 
             decompileButton.Enabled = File.Exists(vpkPath);
             patchGameInfoButton.Enabled = File.Exists(gameInfoFilePath);
+            openGameFolderButton.Enabled = Directory.Exists(gameFolderTextBox.Text);
 
             ConfigManager.Instance.Save();
 
@@ -169,6 +171,18 @@ namespace DeadlockSoundRecorder.Tabs
                 MessageBox.Show(
                     "Failed to patch gameinfo.gi:\n" + ex.Message
                 );
+            }
+        }
+
+        private void openGameFolderButton_Click(object sender, EventArgs e)
+        {
+            if (Directory.Exists(gameFolderTextBox.Text))
+            {
+                System.Diagnostics.Process.Start("explorer.exe", gameFolderTextBox.Text);
+            }
+            else
+            {
+                MessageBox.Show("Game folder does not exist!");
             }
         }
     }

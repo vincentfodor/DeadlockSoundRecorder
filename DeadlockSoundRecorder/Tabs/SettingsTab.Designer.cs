@@ -34,6 +34,7 @@
             this.microphoneLabel = new System.Windows.Forms.Label();
             this.microphoneSelect = new DeadlockSoundRecorder.Controls.CustomComboBox();
             this.decompileButton = new DeadlockSoundRecorder.Controls.CustomButton();
+            this.openGameFolderButton = new DeadlockSoundRecorder.Controls.CustomButton();
             this.source2viewerPanel = new System.Windows.Forms.Panel();
             this.source2viewerBrowseButton = new DeadlockSoundRecorder.Controls.CustomButton();
             this.source2viewerTextBox = new DeadlockSoundRecorder.Controls.CustomTextbox();
@@ -70,6 +71,7 @@
             this.tableLayoutPanel2.Controls.Add(this.patchGameInfoButton, 0, 2);
             this.tableLayoutPanel2.Controls.Add(this.microphonePanel, 0, 5);
             this.tableLayoutPanel2.Controls.Add(this.decompileButton, 0, 1);
+            this.tableLayoutPanel2.Controls.Add(this.openGameFolderButton, 0, 1);
             this.tableLayoutPanel2.Controls.Add(this.source2viewerPanel, 0, 5);
             this.tableLayoutPanel2.Controls.Add(this.vpkEditPanel, 0, 4);
             this.tableLayoutPanel2.Controls.Add(this.gameFolderPanel, 0, 0);
@@ -90,7 +92,7 @@
             this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 20F));
-            this.tableLayoutPanel2.Size = new System.Drawing.Size(261, 382);
+            this.tableLayoutPanel2.Size = new System.Drawing.Size(261, 416);
             this.tableLayoutPanel2.TabIndex = 14;
             // 
             // patchGameInfoButton
@@ -102,7 +104,7 @@
             this.patchGameInfoButton.FlatAppearance.BorderSize = 0;
             this.patchGameInfoButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.patchGameInfoButton.ForeColor = System.Drawing.Color.White;
-            this.patchGameInfoButton.Location = new System.Drawing.Point(0, 85);
+            this.patchGameInfoButton.Location = new System.Drawing.Point(0, 119);
             this.patchGameInfoButton.Margin = new System.Windows.Forms.Padding(0, 0, 0, 8);
             this.patchGameInfoButton.Name = "patchGameInfoButton";
             this.patchGameInfoButton.Padding = new System.Windows.Forms.Padding(4);
@@ -119,7 +121,7 @@
             this.microphonePanel.AutoSize = true;
             this.microphonePanel.Controls.Add(this.microphoneLabel);
             this.microphonePanel.Controls.Add(this.microphoneSelect);
-            this.microphonePanel.Location = new System.Drawing.Point(0, 239);
+            this.microphonePanel.Location = new System.Drawing.Point(0, 273);
             this.microphonePanel.Margin = new System.Windows.Forms.Padding(0, 0, 0, 8);
             this.microphonePanel.Name = "microphonePanel";
             this.microphonePanel.Size = new System.Drawing.Size(261, 47);
@@ -157,7 +159,7 @@
             this.decompileButton.FlatAppearance.BorderSize = 0;
             this.decompileButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.decompileButton.ForeColor = System.Drawing.Color.White;
-            this.decompileButton.Location = new System.Drawing.Point(0, 51);
+            this.decompileButton.Location = new System.Drawing.Point(0, 85);
             this.decompileButton.Margin = new System.Windows.Forms.Padding(0, 0, 0, 4);
             this.decompileButton.Name = "decompileButton";
             this.decompileButton.Padding = new System.Windows.Forms.Padding(4);
@@ -167,6 +169,25 @@
             this.decompileButton.UseVisualStyleBackColor = false;
             this.decompileButton.Click += new System.EventHandler(this.decompileButton_Click);
             // 
+            // openGameFolderButton
+            // 
+            this.openGameFolderButton.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.openGameFolderButton.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(40)))), ((int)(((byte)(40)))), ((int)(((byte)(40)))));
+            this.openGameFolderButton.Enabled = false;
+            this.openGameFolderButton.FlatAppearance.BorderSize = 0;
+            this.openGameFolderButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.openGameFolderButton.ForeColor = System.Drawing.Color.White;
+            this.openGameFolderButton.Location = new System.Drawing.Point(0, 51);
+            this.openGameFolderButton.Margin = new System.Windows.Forms.Padding(0, 0, 0, 4);
+            this.openGameFolderButton.Name = "openGameFolderButton";
+            this.openGameFolderButton.Padding = new System.Windows.Forms.Padding(4);
+            this.openGameFolderButton.Size = new System.Drawing.Size(261, 30);
+            this.openGameFolderButton.TabIndex = 15;
+            this.openGameFolderButton.Text = "Open game folder";
+            this.openGameFolderButton.UseVisualStyleBackColor = false;
+            this.openGameFolderButton.Click += new System.EventHandler(this.openGameFolderButton_Click);
+            // 
             // source2viewerPanel
             // 
             this.source2viewerPanel.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
@@ -175,7 +196,7 @@
             this.source2viewerPanel.Controls.Add(this.source2viewerBrowseButton);
             this.source2viewerPanel.Controls.Add(this.source2viewerTextBox);
             this.source2viewerPanel.Controls.Add(this.source2viewerLabel);
-            this.source2viewerPanel.Location = new System.Drawing.Point(0, 294);
+            this.source2viewerPanel.Location = new System.Drawing.Point(0, 328);
             this.source2viewerPanel.Margin = new System.Windows.Forms.Padding(0, 0, 0, 8);
             this.source2viewerPanel.Name = "source2viewerPanel";
             this.source2viewerPanel.Size = new System.Drawing.Size(261, 50);
@@ -224,7 +245,7 @@
             this.vpkEditPanel.Controls.Add(this.vpkEditBrowseButton);
             this.vpkEditPanel.Controls.Add(this.vpkEditTextBox);
             this.vpkEditPanel.Controls.Add(this.vpkEditLabel);
-            this.vpkEditPanel.Location = new System.Drawing.Point(0, 181);
+            this.vpkEditPanel.Location = new System.Drawing.Point(0, 215);
             this.vpkEditPanel.Margin = new System.Windows.Forms.Padding(0, 0, 0, 8);
             this.vpkEditPanel.Name = "vpkEditPanel";
             this.vpkEditPanel.Size = new System.Drawing.Size(261, 50);
@@ -323,7 +344,7 @@
             this.csdkFolderPanel.Controls.Add(this.csdkFolderBrowseButton);
             this.csdkFolderPanel.Controls.Add(this.csdkFolderTextBox);
             this.csdkFolderPanel.Controls.Add(this.csdkFolderLabel);
-            this.csdkFolderPanel.Location = new System.Drawing.Point(0, 123);
+            this.csdkFolderPanel.Location = new System.Drawing.Point(0, 157);
             this.csdkFolderPanel.Margin = new System.Windows.Forms.Padding(0, 0, 0, 8);
             this.csdkFolderPanel.Name = "csdkFolderPanel";
             this.csdkFolderPanel.Size = new System.Drawing.Size(261, 50);
@@ -372,7 +393,7 @@
             this.saveSettingsButton.Cursor = System.Windows.Forms.Cursors.Hand;
             this.saveSettingsButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.saveSettingsButton.ForeColor = System.Drawing.Color.Black;
-            this.saveSettingsButton.Location = new System.Drawing.Point(0, 352);
+            this.saveSettingsButton.Location = new System.Drawing.Point(0, 386);
             this.saveSettingsButton.Margin = new System.Windows.Forms.Padding(0);
             this.saveSettingsButton.Name = "saveSettingsButton";
             this.saveSettingsButton.Padding = new System.Windows.Forms.Padding(4);
@@ -390,7 +411,7 @@
             this.settingsPanel.Location = new System.Drawing.Point(0, 0);
             this.settingsPanel.Name = "settingsPanel";
             this.settingsPanel.Padding = new System.Windows.Forms.Padding(8);
-            this.settingsPanel.Size = new System.Drawing.Size(277, 396);
+            this.settingsPanel.Size = new System.Drawing.Size(277, 477);
             this.settingsPanel.TabIndex = 15;
             // 
             // SettingsTab
@@ -399,7 +420,7 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.Controls.Add(this.settingsPanel);
             this.Name = "SettingsTab";
-            this.Size = new System.Drawing.Size(277, 396);
+            this.Size = new System.Drawing.Size(277, 477);
             this.tableLayoutPanel2.ResumeLayout(false);
             this.tableLayoutPanel2.PerformLayout();
             this.microphonePanel.ResumeLayout(false);
@@ -444,5 +465,6 @@
         private Controls.CustomButton source2viewerBrowseButton;
         private Controls.CustomTextbox source2viewerTextBox;
         private Controls.CustomButton saveSettingsButton;
+        private Controls.CustomButton openGameFolderButton;
     }
 }
