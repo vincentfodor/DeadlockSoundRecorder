@@ -27,6 +27,6 @@ namespace DeadlockSoundRecorder
 
         public static readonly Color TextTertiary = Color.FromArgb(150, 150, 150);
 
-        public static readonly Color Destructive = Color.FromArgb(245, 85, 73);
+        public static readonly Color Destructive = Color.FromArgb(235, 61, 38);
     }
 }
