@@ -188,6 +188,11 @@ namespace DeadlockSoundRecorder.Tabs
                 return;
             }
 
+            if(currentSoundpack == null)
+            {
+                return;
+            }
+
             string relativePath = path
                 .Substring(SOURCES_PATH.Length)
                 .TrimStart(Path.DirectorySeparatorChar)
