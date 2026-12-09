@@ -1,4 +1,6 @@
 ﻿
+using DeadlockSoundRecorder.Services;
+using DeadlockSoundRecorder.Services.AudioEffects;
 using NAudio.Wave;
 using System;
 using System.Collections.Generic;
@@ -17,8 +19,8 @@ namespace DeadlockSoundRecorder.Controls
         private AudioFileReader _audioReader;
         private WaveOutEvent _waveOut;
 
-        private readonly System.Windows.Forms.Timer _playbackTimer =
-            new System.Windows.Forms.Timer();
+        private readonly Timer _playbackTimer =
+            new Timer();
 
         private bool _isPlaying;
         private bool _isDragging;
@@ -29,6 +31,10 @@ namespace DeadlockSoundRecorder.Controls
         private float[] _waveformMax = Array.Empty<float>();
 
         private bool _resumeAfterDrag;
+
+        private AudioEffect[][] _effectChains;
+
+        private AudioEffectSampleProvider _effectProvider;
 
         public string AudioFilePath
         {
@@ -88,11 +94,46 @@ namespace DeadlockSoundRecorder.Controls
             _playbackTimer.Interval = 30;
             _playbackTimer.Tick += PlaybackTimer_Tick;
 
+            AudioEffectService.Instance.EffectControlChanged +=
+                AudioEffectService_EffectControlChanged;
+
             Disposed += (s, e) =>
             {
                 StopAndDisposePlayback();
+
                 _playbackTimer.Dispose();
+
+                _effectChains = null;
+                _effectProvider = null;
+
+                AudioEffectService.Instance.EffectControlChanged -= AudioEffectService_EffectControlChanged;
             };
+        }
+
+        private void AudioEffectService_EffectControlChanged(
+            string filePath,
+            string effectName,
+            string controlName,
+            object value)
+        {
+            // Only update the currently playing file.
+            if (filePath != AudioFilePath)
+                return;
+
+            if (_effectChains == null)
+                return;
+
+            // Update every channel's instance of this effect.
+            foreach (var chain in _effectChains)
+            {
+                foreach (var effect in chain)
+                {
+                    if (effect.Name != effectName)
+                        continue;
+
+                    effect.UpdateControl(controlName, value);
+                }
+            }
         }
 
         private void WaveFormPanel_MouseDown(
@@ -186,6 +227,7 @@ namespace DeadlockSoundRecorder.Controls
                 waveFormPanel.Invalidate(new Rectangle(left, 0, right - left, height));
         }
 
+
         private void EnsurePlaybackInitialized()
         {
             if (_audioReader != null && _waveOut != null)
@@ -193,11 +235,24 @@ namespace DeadlockSoundRecorder.Controls
 
             _audioReader = new AudioFileReader(AudioFilePath);
 
+            _effectChains = AudioEffectService.Instance.CreateEffectChainsForFile(
+                AudioFilePath,
+                _audioReader.WaveFormat.Channels
+             );
+
+            _effectProvider = new AudioEffectSampleProvider(
+                _audioReader,
+                _effectChains
+            );
+
             _waveOut = new WaveOutEvent();
-            _waveOut.Init(_audioReader);
+
+            // Initialize with processed audio instead of raw audio.
+            _waveOut.Init(_effectProvider);
 
             _waveOut.PlaybackStopped += WaveOut_PlaybackStopped;
         }
+
 
         private void UpdatePlayButton()
         {
@@ -474,6 +529,8 @@ namespace DeadlockSoundRecorder.Controls
             _playbackTimer.Stop();
 
             _isPlaying = false;
+
+            _effectProvider = null;
 
             if (_waveOut != null)
             {

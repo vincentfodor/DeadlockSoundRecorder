@@ -10,9 +10,10 @@ namespace DeadlockSoundRecorder.Controls
     [DefaultEvent("ValueChanged")]
     public class CustomSlider : Control
     {
-        private int minimum = 0;
-        private int maximum = 100;
-        private int value = 50;
+        private float minimum = 0;
+        private float maximum = 100;
+        private float value = 50;
+        private float step = 1;
 
         private bool isDragging;
         private bool isHovered;
@@ -39,7 +40,7 @@ namespace DeadlockSoundRecorder.Controls
         // Minimum value
         [Category("Behavior")]
         [DefaultValue(0)]
-        public int Minimum
+        public float Minimum
         {
             get => minimum;
             set
@@ -56,7 +57,7 @@ namespace DeadlockSoundRecorder.Controls
         // Maximum value
         [Category("Behavior")]
         [DefaultValue(100)]
-        public int Maximum
+        public float Maximum
         {
             get => maximum;
             set
@@ -70,18 +71,20 @@ namespace DeadlockSoundRecorder.Controls
             }
         }
 
-        // Current value
         [Category("Behavior")]
         [DefaultValue(50)]
-        public int Value
+        public float Value
         {
             get => value;
             set
             {
-                int newValue = Math.Max(
-                    minimum,
-                    Math.Min(maximum, value)
-                );
+                float newValue = minimum +
+                    (float)Math.Round(
+                        (value - minimum) / step,
+                        MidpointRounding.AwayFromZero
+                    ) * step;
+
+                newValue = Math.Max(minimum, Math.Min(maximum, newValue));
 
                 if (this.value == newValue)
                     return;
@@ -91,6 +94,24 @@ namespace DeadlockSoundRecorder.Controls
                 Invalidate();
 
                 ValueChanged?.Invoke(this, EventArgs.Empty);
+            }
+        }
+
+        [Category("Behavior")]
+        [DefaultValue(1f)]
+        public float Step
+        {
+            get => step;
+            set
+            {
+                if (value <= 0)
+                    throw new ArgumentOutOfRangeException(nameof(value));
+
+                step = value;
+
+                Value = this.value;
+
+                Invalidate();
             }
         }
 
@@ -282,9 +303,7 @@ namespace DeadlockSoundRecorder.Controls
 
             ratio = Math.Max(0f, Math.Min(1f, ratio));
 
-            Value = minimum + (int)Math.Round(
-                ratio * (maximum - minimum)
-            );
+            Value = minimum + ratio * (maximum - minimum);
         }
 
         protected override void OnMouseEnter(EventArgs e)
@@ -314,13 +333,13 @@ namespace DeadlockSoundRecorder.Controls
             {
                 case Keys.Right:
                 case Keys.Up:
-                    Value++;
+                    Value += Step;
                     e.Handled = true;
                     break;
 
                 case Keys.Left:
                 case Keys.Down:
-                    Value--;
+                    Value -= Step;
                     e.Handled = true;
                     break;
 
@@ -343,7 +362,7 @@ namespace DeadlockSoundRecorder.Controls
             if (!Enabled)
                 return;
 
-            Value += e.Delta > 0 ? 1 : -1;
+            Value += e.Delta > 0 ? Step : -Step;
         }
 
         protected override void OnEnabledChanged(EventArgs e)

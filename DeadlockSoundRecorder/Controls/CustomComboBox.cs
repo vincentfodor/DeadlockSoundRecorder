@@ -19,9 +19,28 @@ namespace DeadlockSoundRecorder.Controls
 
         public object SelectedItem { get => comboBox.SelectedItem; set => comboBox.SelectedItem = value; }
 
-        public object SelectedValue { get => comboBox.SelectedValue; set => comboBox.SelectedValue = value; }
+        public object SelectedValue
+        {
+            get => comboBox.SelectedValue;
+            set
+            {
+                if (value == null)
+                {
+                    comboBox.SelectedIndex = -1;
+                    return;
+                }
+
+                comboBox.SelectedValue = value;
+            }
+        }
 
         public int SelectedIndex { get => comboBox.SelectedIndex; set => comboBox.SelectedIndex = value; }
+
+        public ComboBoxStyle DropDownStyle { get => comboBox.DropDownStyle; set => comboBox.DropDownStyle = value; }
+
+        public string DisplayMember { get => comboBox.DisplayMember; set => comboBox.DisplayMember = value; }
+
+        public string ValueMember { get => comboBox.ValueMember; set => comboBox.ValueMember = value; }
 
         public ComboBox.ObjectCollection Items { get => comboBox.Items; }
 

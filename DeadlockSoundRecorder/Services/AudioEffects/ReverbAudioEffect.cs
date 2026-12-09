@@ -1,5 +1,6 @@
 ﻿
 using System;
+using System.Collections.Generic;
 
 namespace DeadlockSoundRecorder.Services.AudioEffects
 {
@@ -66,10 +67,48 @@ namespace DeadlockSoundRecorder.Services.AudioEffects
         private readonly CombFilter[] combFilters;
         private readonly AllPassFilter[] allPassFilters;
 
-        public float Wet { get; set; } = 0.3f;
-        public float Dry { get; set; } = 1.0f;
+        private volatile float _wet = 0.3f;
+        private volatile float _dry = 1.0f;
 
-        public ReverbAudioEffect(int sampleRate = 44100)
+        public float Wet
+        {
+            get => _wet;
+            set => _wet = value;
+        }
+
+        public float Dry
+        {
+            get => _dry;
+            set => _dry = value;
+        }
+
+        private readonly int SampleRate = 44100;
+
+        public override string Name => "Reverb";
+
+        public override List<AudioEffectControl> Controls { get; } = new List<AudioEffectControl>
+        {
+            new AudioEffectControl
+            {
+                Name = "Wet",
+                DataType = "float",
+                Label = "Wet",
+                MinValue = 0.0f,
+                MaxValue = 1.0f,
+                Step = 0.1f
+            },
+            new AudioEffectControl
+            {
+                Name = "Dry",
+                DataType = "float",
+                Label = "Dry",
+                MinValue = 0.0f,
+                MaxValue = 1.0f,
+                Step = 0.1f
+            }
+        };
+
+        public ReverbAudioEffect()
         {
             // Four parallel comb filters.
             int[] combDelays =
@@ -82,7 +121,7 @@ namespace DeadlockSoundRecorder.Services.AudioEffects
             for (int i = 0; i < combDelays.Length; i++)
             {
                 int delay = (int)(
-                    combDelays[i] * sampleRate / 44100.0
+                    combDelays[i] * SampleRate / 44100.0
                 );
 
                 combFilters[i] = new CombFilter(
@@ -99,7 +138,7 @@ namespace DeadlockSoundRecorder.Services.AudioEffects
             for (int i = 0; i < allPassDelays.Length; i++)
             {
                 int delay = (int)(
-                    allPassDelays[i] * sampleRate / 44100.0
+                    allPassDelays[i] * SampleRate / 44100.0
                 );
 
                 allPassFilters[i] = new AllPassFilter(
@@ -128,6 +167,22 @@ namespace DeadlockSoundRecorder.Services.AudioEffects
             }
 
             return input * Dry + reverb * Wet;
+        }
+
+        public override void UpdateControl(string name, object value)
+        {
+            float floatValue = Convert.ToSingle(value);
+
+            switch (name)
+            {
+                case "Wet":
+                    Wet = floatValue;
+                    break;
+
+                case "Dry":
+                    Dry = floatValue;
+                    break;
+            }
         }
 
         public void Reset()

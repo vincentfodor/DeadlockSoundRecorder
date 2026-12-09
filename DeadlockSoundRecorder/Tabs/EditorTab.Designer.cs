@@ -28,10 +28,19 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(EditorTab));
             this.customMediaPlayerLabel = new System.Windows.Forms.Label();
             this.originalMediaPlayerLabel = new System.Windows.Forms.Label();
             this.object_a47f5b7b_0687_4ec4_afdc_ee35129006a8 = new System.Windows.Forms.UserControl();
             this.gainLabel = new System.Windows.Forms.Label();
+            this.filesTreeViewInfoLabel = new System.Windows.Forms.Label();
+            this.effectsLabel = new System.Windows.Forms.Label();
+            this.effectsPanel = new System.Windows.Forms.Panel();
+            this.effectControlsPanel = new System.Windows.Forms.FlowLayoutPanel();
+            this.effectComboBox = new DeadlockSoundRecorder.Controls.EffectComboBox();
+            this.audioEffectButton1 = new DeadlockSoundRecorder.Controls.AudioEffectButton();
+            this.gainSlider = new DeadlockSoundRecorder.Controls.CustomSlider();
+            this.deleteSelectedButton = new DeadlockSoundRecorder.Controls.CustomButton();
             this.isLoopedSwitch = new DeadlockSoundRecorder.Controls.CustomSwitch();
             this.installButton = new DeadlockSoundRecorder.Controls.CustomButton();
             this.createPackButton = new DeadlockSoundRecorder.Controls.CustomButton();
@@ -40,15 +49,13 @@
             this.customAudioPlayer = new DeadlockSoundRecorder.Controls.AudioPlayer();
             this.originalAudioPlayer = new DeadlockSoundRecorder.Controls.AudioPlayer();
             this.filesTreeView = new DeadlockSoundRecorder.CustomTreeView();
-            this.deleteSelectedButton = new DeadlockSoundRecorder.Controls.CustomButton();
-            this.gainSlider = new DeadlockSoundRecorder.Controls.CustomSlider();
-            this.filesTreeViewInfoLabel = new System.Windows.Forms.Label();
+            this.effectsPanel.SuspendLayout();
             this.SuspendLayout();
             // 
             // customMediaPlayerLabel
             // 
             this.customMediaPlayerLabel.AutoSize = true;
-            this.customMediaPlayerLabel.Location = new System.Drawing.Point(5, 505);
+            this.customMediaPlayerLabel.Location = new System.Drawing.Point(306, 107);
             this.customMediaPlayerLabel.Name = "customMediaPlayerLabel";
             this.customMediaPlayerLabel.Size = new System.Drawing.Size(45, 13);
             this.customMediaPlayerLabel.TabIndex = 22;
@@ -57,7 +64,7 @@
             // originalMediaPlayerLabel
             // 
             this.originalMediaPlayerLabel.AutoSize = true;
-            this.originalMediaPlayerLabel.Location = new System.Drawing.Point(5, 409);
+            this.originalMediaPlayerLabel.Location = new System.Drawing.Point(306, 11);
             this.originalMediaPlayerLabel.Name = "originalMediaPlayerLabel";
             this.originalMediaPlayerLabel.Size = new System.Drawing.Size(45, 13);
             this.originalMediaPlayerLabel.TabIndex = 20;
@@ -75,11 +82,111 @@
             // gainLabel
             // 
             this.gainLabel.AutoSize = true;
-            this.gainLabel.Location = new System.Drawing.Point(5, 633);
+            this.gainLabel.Location = new System.Drawing.Point(9, 637);
             this.gainLabel.Name = "gainLabel";
             this.gainLabel.Size = new System.Drawing.Size(32, 13);
             this.gainLabel.TabIndex = 28;
             this.gainLabel.Text = "Gain:";
+            // 
+            // filesTreeViewInfoLabel
+            // 
+            this.filesTreeViewInfoLabel.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(40)))), ((int)(((byte)(40)))), ((int)(((byte)(40)))));
+            this.filesTreeViewInfoLabel.Location = new System.Drawing.Point(8, 81);
+            this.filesTreeViewInfoLabel.Name = "filesTreeViewInfoLabel";
+            this.filesTreeViewInfoLabel.Padding = new System.Windows.Forms.Padding(16);
+            this.filesTreeViewInfoLabel.Size = new System.Drawing.Size(283, 60);
+            this.filesTreeViewInfoLabel.TabIndex = 39;
+            this.filesTreeViewInfoLabel.Text = "Set the game folder and decompile sources in the settings to load audio files";
+            this.filesTreeViewInfoLabel.TextAlign = System.Drawing.ContentAlignment.TopCenter;
+            // 
+            // effectsLabel
+            // 
+            this.effectsLabel.AutoSize = true;
+            this.effectsLabel.Location = new System.Drawing.Point(306, 203);
+            this.effectsLabel.Name = "effectsLabel";
+            this.effectsLabel.Size = new System.Drawing.Size(43, 13);
+            this.effectsLabel.TabIndex = 41;
+            this.effectsLabel.Text = "Effects:";
+            // 
+            // effectsPanel
+            // 
+            this.effectsPanel.Controls.Add(this.audioEffectButton1);
+            this.effectsPanel.Location = new System.Drawing.Point(309, 253);
+            this.effectsPanel.Margin = new System.Windows.Forms.Padding(0);
+            this.effectsPanel.Name = "effectsPanel";
+            this.effectsPanel.Size = new System.Drawing.Size(628, 41);
+            this.effectsPanel.TabIndex = 42;
+            // 
+            // effectControlsPanel
+            // 
+            this.effectControlsPanel.Location = new System.Drawing.Point(309, 301);
+            this.effectControlsPanel.Name = "effectControlsPanel";
+            this.effectControlsPanel.Size = new System.Drawing.Size(629, 100);
+            this.effectControlsPanel.TabIndex = 44;
+            // 
+            // effectComboBox
+            // 
+            this.effectComboBox.DataSource = ((object)(resources.GetObject("effectComboBox.DataSource")));
+            this.effectComboBox.DisplayMember = "";
+            this.effectComboBox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.effectComboBox.Location = new System.Drawing.Point(309, 220);
+            this.effectComboBox.Margin = new System.Windows.Forms.Padding(0);
+            this.effectComboBox.Name = "effectComboBox";
+            this.effectComboBox.SelectedIndex = -1;
+            this.effectComboBox.SelectedItem = null;
+            this.effectComboBox.SelectedValue = null;
+            this.effectComboBox.Size = new System.Drawing.Size(628, 30);
+            this.effectComboBox.TabIndex = 43;
+            this.effectComboBox.ValueMember = "Value";
+            // 
+            // audioEffectButton1
+            // 
+            this.audioEffectButton1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(40)))), ((int)(((byte)(40)))), ((int)(((byte)(40)))));
+            this.audioEffectButton1.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.audioEffectButton1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.audioEffectButton1.ForeColor = System.Drawing.Color.White;
+            this.audioEffectButton1.Location = new System.Drawing.Point(0, 0);
+            this.audioEffectButton1.Name = "audioEffectButton1";
+            this.audioEffectButton1.Padding = new System.Windows.Forms.Padding(4);
+            this.audioEffectButton1.Size = new System.Drawing.Size(136, 36);
+            this.audioEffectButton1.TabIndex = 0;
+            this.audioEffectButton1.Text = "Reverb";
+            this.audioEffectButton1.UseVisualStyleBackColor = false;
+            // 
+            // gainSlider
+            // 
+            this.gainSlider.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.gainSlider.ForeColor = System.Drawing.Color.White;
+            this.gainSlider.HoverColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(235)))), ((int)(((byte)(139)))));
+            this.gainSlider.Location = new System.Drawing.Point(8, 650);
+            this.gainSlider.Maximum = 12F;
+            this.gainSlider.Minimum = -12F;
+            this.gainSlider.Name = "gainSlider";
+            this.gainSlider.ProgressColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(235)))), ((int)(((byte)(139)))));
+            this.gainSlider.Size = new System.Drawing.Size(283, 32);
+            this.gainSlider.TabIndex = 38;
+            this.gainSlider.Text = "customSlider1";
+            this.gainSlider.ThumbColor = System.Drawing.Color.White;
+            this.gainSlider.TrackColor = System.Drawing.Color.FromArgb(((int)(((byte)(75)))), ((int)(((byte)(75)))), ((int)(((byte)(75)))));
+            this.gainSlider.Value = 12F;
+            // 
+            // deleteSelectedButton
+            // 
+            this.deleteSelectedButton.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(235)))), ((int)(((byte)(61)))), ((int)(((byte)(38)))));
+            this.deleteSelectedButton.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.deleteSelectedButton.Enabled = false;
+            this.deleteSelectedButton.FlatAppearance.BorderSize = 0;
+            this.deleteSelectedButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.deleteSelectedButton.ForeColor = System.Drawing.Color.White;
+            this.deleteSelectedButton.Location = new System.Drawing.Point(8, 719);
+            this.deleteSelectedButton.Name = "deleteSelectedButton";
+            this.deleteSelectedButton.Padding = new System.Windows.Forms.Padding(4);
+            this.deleteSelectedButton.Size = new System.Drawing.Size(282, 30);
+            this.deleteSelectedButton.TabIndex = 37;
+            this.deleteSelectedButton.Text = "Delete selected [DEL]";
+            this.deleteSelectedButton.UseVisualStyleBackColor = false;
+            this.deleteSelectedButton.Variant = DeadlockSoundRecorder.Controls.ButtonVariant.Destructive;
+            this.deleteSelectedButton.Click += new System.EventHandler(this.deleteSelectedButton_Click);
             // 
             // isLoopedSwitch
             // 
@@ -98,8 +205,6 @@
             // 
             // installButton
             // 
-            this.installButton.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
             this.installButton.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(40)))), ((int)(((byte)(40)))), ((int)(((byte)(40)))));
             this.installButton.Cursor = System.Windows.Forms.Cursors.Hand;
             this.installButton.FlatAppearance.BorderSize = 0;
@@ -116,7 +221,6 @@
             // 
             // createPackButton
             // 
-            this.createPackButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.createPackButton.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(40)))), ((int)(((byte)(40)))), ((int)(((byte)(40)))));
             this.createPackButton.Cursor = System.Windows.Forms.Cursors.Hand;
             this.createPackButton.FlatAppearance.BorderSize = 0;
@@ -133,9 +237,9 @@
             // 
             // packSelect
             // 
-            this.packSelect.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
             this.packSelect.DataSource = null;
+            this.packSelect.DisplayMember = "";
+            this.packSelect.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.packSelect.Location = new System.Drawing.Point(8, 11);
             this.packSelect.Margin = new System.Windows.Forms.Padding(0);
             this.packSelect.Name = "packSelect";
@@ -144,11 +248,10 @@
             this.packSelect.SelectedValue = null;
             this.packSelect.Size = new System.Drawing.Size(159, 30);
             this.packSelect.TabIndex = 33;
+            this.packSelect.ValueMember = "";
             // 
             // recordButton
             // 
-            this.recordButton.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
             this.recordButton.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(40)))), ((int)(((byte)(40)))), ((int)(((byte)(40)))));
             this.recordButton.Cursor = System.Windows.Forms.Cursors.Hand;
             this.recordButton.Enabled = false;
@@ -166,34 +269,28 @@
             // 
             // customAudioPlayer
             // 
-            this.customAudioPlayer.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
             this.customAudioPlayer.AudioFilePath = null;
             this.customAudioPlayer.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(46)))), ((int)(((byte)(46)))), ((int)(((byte)(46)))));
-            this.customAudioPlayer.Location = new System.Drawing.Point(8, 523);
+            this.customAudioPlayer.Location = new System.Drawing.Point(309, 121);
             this.customAudioPlayer.Margin = new System.Windows.Forms.Padding(0);
             this.customAudioPlayer.Name = "customAudioPlayer";
             this.customAudioPlayer.Padding = new System.Windows.Forms.Padding(4);
-            this.customAudioPlayer.Size = new System.Drawing.Size(282, 69);
+            this.customAudioPlayer.Size = new System.Drawing.Size(628, 69);
             this.customAudioPlayer.TabIndex = 31;
             // 
             // originalAudioPlayer
             // 
-            this.originalAudioPlayer.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
             this.originalAudioPlayer.AudioFilePath = null;
             this.originalAudioPlayer.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(46)))), ((int)(((byte)(46)))), ((int)(((byte)(46)))));
-            this.originalAudioPlayer.Location = new System.Drawing.Point(8, 427);
+            this.originalAudioPlayer.Location = new System.Drawing.Point(309, 25);
             this.originalAudioPlayer.Margin = new System.Windows.Forms.Padding(0);
             this.originalAudioPlayer.Name = "originalAudioPlayer";
             this.originalAudioPlayer.Padding = new System.Windows.Forms.Padding(4);
-            this.originalAudioPlayer.Size = new System.Drawing.Size(282, 69);
+            this.originalAudioPlayer.Size = new System.Drawing.Size(628, 69);
             this.originalAudioPlayer.TabIndex = 30;
             // 
             // filesTreeView
             // 
-            this.filesTreeView.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
             this.filesTreeView.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(40)))), ((int)(((byte)(40)))), ((int)(((byte)(40)))));
             this.filesTreeView.ForeColor = System.Drawing.Color.White;
             this.filesTreeView.Location = new System.Drawing.Point(8, 81);
@@ -210,60 +307,14 @@
             this.filesTreeView.TreeBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(40)))), ((int)(((byte)(40)))), ((int)(((byte)(40)))));
             this.filesTreeView.TreeForeColor = System.Drawing.Color.White;
             // 
-            // deleteSelectedButton
-            // 
-            this.deleteSelectedButton.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.deleteSelectedButton.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(85)))), ((int)(((byte)(73)))));
-            this.deleteSelectedButton.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.deleteSelectedButton.Enabled = false;
-            this.deleteSelectedButton.FlatAppearance.BorderSize = 0;
-            this.deleteSelectedButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.deleteSelectedButton.ForeColor = System.Drawing.Color.White;
-            this.deleteSelectedButton.Location = new System.Drawing.Point(8, 719);
-            this.deleteSelectedButton.Name = "deleteSelectedButton";
-            this.deleteSelectedButton.Padding = new System.Windows.Forms.Padding(4);
-            this.deleteSelectedButton.Size = new System.Drawing.Size(282, 30);
-            this.deleteSelectedButton.TabIndex = 37;
-            this.deleteSelectedButton.Text = "Delete selected [DEL]";
-            this.deleteSelectedButton.UseVisualStyleBackColor = false;
-            this.deleteSelectedButton.Variant = DeadlockSoundRecorder.Controls.ButtonVariant.Destructive;
-            this.deleteSelectedButton.Click += new System.EventHandler(this.deleteSelectedButton_Click);
-            // 
-            // gainSlider
-            // 
-            this.gainSlider.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.gainSlider.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.gainSlider.ForeColor = System.Drawing.Color.White;
-            this.gainSlider.HoverColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(235)))), ((int)(((byte)(139)))));
-            this.gainSlider.Location = new System.Drawing.Point(8, 650);
-            this.gainSlider.Maximum = 12;
-            this.gainSlider.Minimum = -12;
-            this.gainSlider.Name = "gainSlider";
-            this.gainSlider.ProgressColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(235)))), ((int)(((byte)(139)))));
-            this.gainSlider.Size = new System.Drawing.Size(283, 32);
-            this.gainSlider.TabIndex = 38;
-            this.gainSlider.Text = "customSlider1";
-            this.gainSlider.ThumbColor = System.Drawing.Color.White;
-            this.gainSlider.TrackColor = System.Drawing.Color.FromArgb(((int)(((byte)(75)))), ((int)(((byte)(75)))), ((int)(((byte)(75)))));
-            this.gainSlider.Value = 12;
-            // 
-            // filesTreeViewInfoLabel
-            // 
-            this.filesTreeViewInfoLabel.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(40)))), ((int)(((byte)(40)))), ((int)(((byte)(40)))));
-            this.filesTreeViewInfoLabel.Location = new System.Drawing.Point(8, 81);
-            this.filesTreeViewInfoLabel.Name = "filesTreeViewInfoLabel";
-            this.filesTreeViewInfoLabel.Padding = new System.Windows.Forms.Padding(16);
-            this.filesTreeViewInfoLabel.Size = new System.Drawing.Size(291, 60);
-            this.filesTreeViewInfoLabel.TabIndex = 39;
-            this.filesTreeViewInfoLabel.Text = "Set the game folder and decompile sources in the settings to load audio files";
-            this.filesTreeViewInfoLabel.TextAlign = System.Drawing.ContentAlignment.TopCenter;
-            // 
             // EditorTab
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.Controls.Add(this.effectControlsPanel);
+            this.Controls.Add(this.effectComboBox);
+            this.Controls.Add(this.effectsPanel);
+            this.Controls.Add(this.effectsLabel);
             this.Controls.Add(this.filesTreeViewInfoLabel);
             this.Controls.Add(this.gainSlider);
             this.Controls.Add(this.deleteSelectedButton);
@@ -279,7 +330,9 @@
             this.Controls.Add(this.customMediaPlayerLabel);
             this.Controls.Add(this.originalMediaPlayerLabel);
             this.Name = "EditorTab";
-            this.Size = new System.Drawing.Size(299, 773);
+            this.Padding = new System.Windows.Forms.Padding(4);
+            this.Size = new System.Drawing.Size(945, 773);
+            this.effectsPanel.ResumeLayout(false);
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -301,5 +354,10 @@
         private Controls.CustomButton deleteSelectedButton;
         private Controls.CustomSlider gainSlider;
         private System.Windows.Forms.Label filesTreeViewInfoLabel;
+        private System.Windows.Forms.Label effectsLabel;
+        private System.Windows.Forms.Panel effectsPanel;
+        private Controls.EffectComboBox effectComboBox;
+        private System.Windows.Forms.FlowLayoutPanel effectControlsPanel;
+        private Controls.AudioEffectButton audioEffectButton1;
     }
 }

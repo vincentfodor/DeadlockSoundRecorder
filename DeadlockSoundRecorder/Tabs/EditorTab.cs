@@ -1,5 +1,7 @@
-﻿using DeadlockSoundRecorder.Models;
+﻿using DeadlockSoundRecorder.Controls;
+using DeadlockSoundRecorder.Models;
 using DeadlockSoundRecorder.Services;
+using DeadlockSoundRecorder.Services.AudioEffects;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -26,6 +28,7 @@ namespace DeadlockSoundRecorder.Tabs
 
         private string currentFilePath = null;
         private Soundpack currentSoundpack = null;
+        private AudioEffect currentEffect = null;
 
         public BindingList<string> files = new BindingList<string>();
         public BindingList<Soundpack> soundpacks = new BindingList<Soundpack>();
@@ -49,6 +52,7 @@ namespace DeadlockSoundRecorder.Tabs
             filesTreeView.Tree.BeforeExpand += filesTreeView_BeforeExpand;
             gainSlider.ValueChanged += gainSlider_ValueChanged;
             isLoopedSwitch.CheckedChanged += isLoopedSwitch_CheckedChanged;
+            effectComboBox.EffectChanged += EffectComboBox_EffectChanged;
 
             gainSlider.Value = ConfigManager.Instance.Config.Gain;
 
@@ -56,6 +60,93 @@ namespace DeadlockSoundRecorder.Tabs
             PopulateFiles();
 
             UpdateNodeColors();
+        }
+
+        private void EffectComboBox_EffectChanged(object sender, EventArgs e)
+        {
+            effectControlsPanel.Controls.Clear();
+
+            if (e is EffectChangedEventArgs args && args.effectType != null)
+            {
+                var effect = (Services.AudioEffects.AudioEffect)
+                    Activator.CreateInstance(args.effectType);
+
+                currentEffect = effect;
+
+                if(effect.Controls.Count > 0)
+                {
+                    foreach (var control in effect.Controls)
+                    {
+                        AppendEffectControl(control);
+                    }
+                }
+            } else
+            {
+                currentEffect = null;
+            }
+
+            return;
+        }
+
+        private void AppendEffectControl(AudioEffectControl control)
+        {
+            if(control == null)
+            {
+                throw new Exception("Control can't be null");
+            }
+
+            Control controlInput = null;
+
+            switch (control.DataType)
+            {
+                case "float":
+                    controlInput = new CustomSlider
+                    {
+                        Minimum = Convert.ToSingle(control.MinValue),
+                        Maximum = Convert.ToSingle(control.MaxValue),
+                        Value = Convert.ToSingle(control.MinValue),
+                        Width = 200,
+                        Step = control.Step
+                    };
+
+                    ((CustomSlider)controlInput).ValueChanged += (v, e) => OnEffectControlValueChanged(v, e, control);
+                    break;
+                default:
+                    throw new Exception($"Unsupported control data type: {control.DataType}");
+            }
+
+            var controlLabel = new Label
+            {
+                Text = control.Label,
+                AutoSize = true,
+                ForeColor = AppColors.TextPrimary
+            };
+
+            var controlPanel = new FlowLayoutPanel
+            {
+                FlowDirection = FlowDirection.TopDown,
+                AutoSize = true,
+                WrapContents = false
+            };
+
+            controlPanel.Controls.Add(controlLabel);
+            controlPanel.Controls.Add(controlInput);
+
+            effectControlsPanel.Controls.Add(controlPanel);
+        }
+
+        private void OnEffectControlValueChanged(object sender, EventArgs e, AudioEffectControl control)
+        {
+            object value = null;
+
+            if (sender is CustomSlider slider)
+            {
+                value = slider.Value;
+            }
+
+            AudioEffectService.Instance.ApplyEffect(currentEffect, control, value);
+
+            return;
         }
 
         private void recordButton_Click(object sender, EventArgs e)
@@ -137,6 +228,8 @@ namespace DeadlockSoundRecorder.Tabs
 
             currentSoundpack.LoadEncoding();
             currentSoundpack.LoadSoundpackFiles();
+
+            AudioEffectService.Instance.LoadSoundpack(currentSoundpack);
 
             UpdateNodeColors();
         }
@@ -361,6 +454,8 @@ namespace DeadlockSoundRecorder.Tabs
             deleteSelectedButton.Enabled = false;
             isLoopedSwitch.Enabled = false;
 
+            AudioEffectService.Instance.CurrentFilePath = null;
+
             if (selectedNode != null && selectedNode.Nodes.Count == 0)
             {
                 currentFilePath = selectedNode.FullPath;
@@ -390,6 +485,8 @@ namespace DeadlockSoundRecorder.Tabs
                         MessageBox.Show($"Custom file not found: {customFilePath}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                         return;
                     }
+
+                    AudioEffectService.Instance.CurrentFilePath = customFilePath;
 
                     deleteSelectedButton.Enabled = true;
                     isLoopedSwitch.Enabled = true;
