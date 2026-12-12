@@ -83,6 +83,26 @@ namespace DeadlockSoundRecorder.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap pauseSolidBlack {
+            get {
+                object obj = ResourceManager.GetObject("pauseSolidBlack", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap playSolidBlack {
+            get {
+                object obj = ResourceManager.GetObject("playSolidBlack", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap xmarkSolidBlack {
             get {
                 object obj = ResourceManager.GetObject("xmarkSolidBlack", resourceCulture);

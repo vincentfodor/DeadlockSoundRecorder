@@ -28,6 +28,8 @@ namespace DeadlockSoundRecorder
         {
             InitializeComponent();
 
+            BackColor = AppColors.Background;
+
             CustomTabPage editorTabPage = new CustomTabPage()
             {
                 Title = "Editor"

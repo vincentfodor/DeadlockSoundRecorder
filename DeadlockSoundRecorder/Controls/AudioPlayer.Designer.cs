@@ -28,11 +28,8 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.components = new System.ComponentModel.Container();
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(AudioPlayer));
             this.waveFormPanel = new System.Windows.Forms.Panel();
             this.statusLabel = new System.Windows.Forms.Label();
-            this.playButtonImageList = new System.Windows.Forms.ImageList(this.components);
             this.playButton = new DeadlockSoundRecorder.Controls.RoundedButton();
             this.waveFormPanel.SuspendLayout();
             this.SuspendLayout();
@@ -57,16 +54,9 @@
             this.statusLabel.Text = "No data";
             this.statusLabel.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // playButtonImageList
-            // 
-            this.playButtonImageList.ImageStream = ((System.Windows.Forms.ImageListStreamer)(resources.GetObject("playButtonImageList.ImageStream")));
-            this.playButtonImageList.TransparentColor = System.Drawing.Color.Transparent;
-            this.playButtonImageList.Images.SetKeyName(0, "play-solid-black.png");
-            this.playButtonImageList.Images.SetKeyName(1, "pause-solid-black.png");
-            // 
             // playButton
             // 
-            this.playButton.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(40)))), ((int)(((byte)(40)))), ((int)(((byte)(40)))));
+            this.playButton.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(235)))), ((int)(((byte)(139)))));
             this.playButton.BorderRadius = 24;
             this.playButton.Cursor = System.Windows.Forms.Cursors.Hand;
             this.playButton.Enabled = false;
@@ -74,7 +64,7 @@
             this.playButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.playButton.ForeColor = System.Drawing.Color.Black;
             this.playButton.ImageIndex = 0;
-            this.playButton.ImageList = this.playButtonImageList;
+            this.playButton.ImageSize = new System.Drawing.Size(16, 16);
             this.playButton.Location = new System.Drawing.Point(10, 18);
             this.playButton.Name = "playButton";
             this.playButton.Padding = new System.Windows.Forms.Padding(4);
@@ -102,7 +92,6 @@
 
         private System.Windows.Forms.Panel waveFormPanel;
         private RoundedButton playButton;
-        private System.Windows.Forms.ImageList playButtonImageList;
         private System.Windows.Forms.Label statusLabel;
     }
 }

@@ -3,6 +3,7 @@ using DeadlockSoundRecorder.Helpers;
 using DeadlockSoundRecorder.Models;
 using DeadlockSoundRecorder.Services;
 using DeadlockSoundRecorder.Services.AudioEffects;
+using NAudio.Wave;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -49,6 +50,10 @@ namespace DeadlockSoundRecorder.Tabs
             InitializeEffectDragAndDrop();
 
             filesTreeViewInfoLabel.ForeColor = AppColors.TextTertiary;
+
+            filesTreeView.BackColor = AppColors.BackgroundCard;
+            filesTreeView.ScrollBarTrackColor = AppColors.BackgroundCard;
+            filesTreeView.TreeBackColor = AppColors.BackgroundCard;
 
             filesTreeView.AfterSelect += filesTreeView_AfterSelect;
             packSelect.SelectedValueChanged += PackSelect_SelectedValueChanged;
@@ -335,17 +340,7 @@ namespace DeadlockSoundRecorder.Tabs
 
                 UpdateNodeColors();
 
-                deleteSelectedButton.Enabled = true;
-
-                isUpdatingIsLoopedSwitch = true;
-                isLoopedSwitch.Enabled = true;
-                isUpdatingIsLoopedSwitch = false;
-
-                effectComboBox.Enabled = true;
-
-                customAudioPlayer.AudioFilePath = customFilePath;
-
-                AudioEffectService.Instance.CurrentFilePath = customFilePath;
+                SetCurrentFile(customFilePath);
             }
             catch (Exception ex)
             {
@@ -612,6 +607,7 @@ namespace DeadlockSoundRecorder.Tabs
             deleteSelectedButton.Enabled = false;
             isLoopedSwitch.Enabled = false;
             effectComboBox.Enabled = false;
+            chooseFileButton.Enabled = false;
 
             effectsPanel.Controls.Clear();
             effectControlsPanel.Controls.Clear();
@@ -631,6 +627,7 @@ namespace DeadlockSoundRecorder.Tabs
                 }
 
                 recordButton.Enabled = true;
+                chooseFileButton.Enabled = true;
 
                 originalAudioPlayer.AudioFilePath = filePath;
 
@@ -898,6 +895,83 @@ namespace DeadlockSoundRecorder.Tabs
 
                     soundpackService.UpdateLoopedState(currentSoundpack, soundpackFile, packSelect.SelectedValue.ToString(), isLoopedSwitch.Checked, duration);
                 }
+            }
+        }
+
+        private void SetCurrentFile(string filePath)
+        {
+            deleteSelectedButton.Enabled = true;
+
+            isUpdatingIsLoopedSwitch = true;
+            isLoopedSwitch.Enabled = true;
+            isUpdatingIsLoopedSwitch = false;
+
+            effectComboBox.Enabled = true;
+
+            customAudioPlayer.AudioFilePath = filePath;
+
+            AudioEffectService.Instance.CurrentFilePath = filePath;
+        }
+
+        private void chooseFileButton_Click(object sender, EventArgs e)
+        {
+            string filePath = PromptHelper.BrowseForFile(
+                null,
+                "Audio files (*.mp3;*.wav)|*.mp3;*.wav",
+                "Select Audio File"
+            );
+
+            if (string.IsNullOrEmpty(filePath))
+                return;
+
+            string targetFilePath = Path.Combine(
+                currentSoundpack.FolderPath,
+                Path.ChangeExtension(currentFilePath, ".wav")
+            );
+
+            try
+            {
+                Directory.CreateDirectory(
+                    Path.GetDirectoryName(targetFilePath)
+                );
+
+                string extension = Path.GetExtension(filePath).ToLowerInvariant();
+
+                switch (extension)
+                {
+                    case ".wav":
+                        File.Copy(filePath, targetFilePath, true);
+                        break;
+
+                    case ".mp3":
+                        using (var reader = new MediaFoundationReader(filePath))
+                        {
+                            WaveFileWriter.CreateWaveFile(
+                                targetFilePath,
+                                reader
+                            );
+                        }
+                        break;
+
+                    default:
+                        MessageBox.Show("Unsupported audio format.");
+                        return;
+                }
+
+                currentSoundpack.LoadSoundpackFiles();
+
+                UpdateNodeColors();
+
+                SetCurrentFile(targetFilePath);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    $"Failed to import audio file:\n{ex.Message}",
+                    "Import Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error
+                );
             }
         }
     }

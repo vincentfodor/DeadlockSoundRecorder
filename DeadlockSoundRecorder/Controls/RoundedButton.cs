@@ -10,71 +10,172 @@ namespace DeadlockSoundRecorder.Controls
 {
     public class RoundedButton : CustomButton
     {
+        private int borderRadius;
+
         [Category("Appearance")]
-        public int BorderRadius { get; set; }
+        public int BorderRadius
+        {
+            get => borderRadius;
+            set
+            {
+                borderRadius = Math.Max(0, value);
+                UpdateRegion();
+                Invalidate();
+            }
+        }
+
+        [Category("Appearance")]
+        public Size ImageSize { get; set; } = new Size(16, 16);
 
         public RoundedButton()
         {
             FlatStyle = FlatStyle.Flat;
             FlatAppearance.BorderSize = 0;
+            UseVisualStyleBackColor = false;
+
             BackColor = AppColors.Primary;
             ForeColor = Color.White;
+
             ResizeRedraw = true;
             Cursor = Cursors.Hand;
 
-            BorderRadius = Height / 2;
+            SetStyle(
+                ControlStyles.UserPaint |
+                ControlStyles.AllPaintingInWmPaint |
+                ControlStyles.OptimizedDoubleBuffer |
+                ControlStyles.ResizeRedraw,
+                true
+            );
+
+            borderRadius = Height / 2;
+            UpdateRegion();
         }
 
-        protected override void OnPaint(PaintEventArgs e)
+        protected override void OnResize(EventArgs e)
         {
-            e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
+            base.OnResize(e);
+            UpdateRegion();
+        }
 
-            Image buttonImage = null;
+        private void UpdateRegion()
+        {
+            if (Width <= 0 || Height <= 0)
+                return;
 
-            using (GraphicsPath path = new GraphicsPath())
+            int radius = Math.Min(
+                borderRadius,
+                Math.Min(Width, Height) / 2
+            );
+
+            using (GraphicsPath path = CreateRoundPath(radius))
             {
-                int radius = Math.Min(BorderRadius, Math.Min(Width, Height) / 2);
-                int diameter = radius * 2;
-
-                path.AddArc(0, 0, diameter, diameter, 180, 90);
-                path.AddArc(Width - diameter, 0, diameter, diameter, 270, 90);
-                path.AddArc(Width - diameter, Height - diameter,
-                    diameter, diameter, 0, 90);
-                path.AddArc(0, Height - diameter,
-                    diameter, diameter, 90, 90);
-
-                path.CloseFigure();
+                Region oldRegion = Region;
 
                 Region = new Region(path);
 
-                using (SolidBrush brush = new SolidBrush(BackColor))
-                    e.Graphics.FillPath(brush, path);
+                oldRegion?.Dispose();
+            }
+        }
+
+        private GraphicsPath CreateRoundPath(int radius)
+        {
+            GraphicsPath path = new GraphicsPath();
+
+            if (radius <= 0)
+            {
+                path.AddRectangle(new Rectangle(
+                    0, 0, Width, Height
+                ));
+
+                return path;
             }
 
-            if (ImageList != null)
+            int diameter = radius * 2;
+
+            path.AddArc(
+                0, 0, diameter, diameter,
+                180, 90
+            );
+
+            path.AddArc(
+                Width - diameter, 0,
+                diameter, diameter,
+                270, 90
+            );
+
+            path.AddArc(
+                Width - diameter,
+                Height - diameter,
+                diameter, diameter,
+                0, 90
+            );
+
+            path.AddArc(
+                0, Height - diameter,
+                diameter, diameter,
+                90, 90
+            );
+
+            path.CloseFigure();
+
+            return path;
+        }
+
+        protected override void OnPaintBackground(PaintEventArgs e)
+        {
+            // Background is handled in OnPaint.
+        }
+
+
+        protected override void OnPaint(PaintEventArgs e)
+        {
+            Graphics g = e.Graphics;
+
+            g.SmoothingMode = SmoothingMode.AntiAlias;
+            g.CompositingMode = CompositingMode.SourceOver;
+            g.CompositingQuality = CompositingQuality.HighQuality;
+
+            using (SolidBrush brush = new SolidBrush(BackColor))
             {
-                if (!string.IsNullOrEmpty(ImageKey))
-                    buttonImage = ImageList.Images[ImageKey];
-                else if (ImageIndex >= 0 && ImageIndex < ImageList.Images.Count)
-                    buttonImage = ImageList.Images[ImageIndex];
+                g.FillRectangle(brush, ClientRectangle);
             }
 
-            if (buttonImage != null)
-            {
-                int imageX = (Width - buttonImage.Width) / 2;
-                int imageY = (Height - buttonImage.Height) / 2;
+            int radius = Math.Min(
+                borderRadius,
+                Math.Min(Width, Height) / 2
+            );
 
-                e.Graphics.DrawImage(buttonImage, imageX, imageY);
+            using (GraphicsPath path = CreateRoundPath(radius))
+            using (SolidBrush brush = new SolidBrush(BackColor))
+            {
+                g.FillPath(brush, path);
+            }
+
+            if (Image != null)
+            {
+                int imageX = (Width - ImageSize.Width) / 2;
+                int imageY = (Height - ImageSize.Height) / 2;
+
+                g.DrawImage(
+                    Image,
+                    new Rectangle(
+                        imageX,
+                        imageY,
+                        ImageSize.Width,
+                        ImageSize.Height
+                    )
+                );
             }
 
             TextRenderer.DrawText(
-                e.Graphics,
+                g,
                 Text,
                 Font,
                 ClientRectangle,
                 ForeColor,
                 TextFormatFlags.HorizontalCenter |
-                TextFormatFlags.VerticalCenter
+                TextFormatFlags.VerticalCenter |
+                TextFormatFlags.SingleLine
             );
         }
     }

@@ -67,7 +67,7 @@ namespace DeadlockSoundRecorder.Controls
         public Color OnColor { get; set; } = AppColors.Primary;
 
         [Category("Appearance")]
-        public Color OffColor { get; set; } = AppColors.BackgroundSecondary;
+        public Color OffColor { get; set; } = AppColors.BackgroundCard;
 
         [Category("Appearance")]
         public Color KnobColor { get; set; } = Color.White;

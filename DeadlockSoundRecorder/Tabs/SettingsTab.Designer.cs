@@ -114,7 +114,7 @@
             // 
             this.patchGameInfoButton.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.patchGameInfoButton.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(40)))), ((int)(((byte)(40)))), ((int)(((byte)(40)))));
+            this.patchGameInfoButton.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(20)))), ((int)(((byte)(20)))));
             this.patchGameInfoButton.Cursor = System.Windows.Forms.Cursors.Hand;
             this.patchGameInfoButton.FlatAppearance.BorderSize = 0;
             this.patchGameInfoButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -173,7 +173,7 @@
             // 
             this.decompileButton.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.decompileButton.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(40)))), ((int)(((byte)(40)))), ((int)(((byte)(40)))));
+            this.decompileButton.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(20)))), ((int)(((byte)(20)))));
             this.decompileButton.Cursor = System.Windows.Forms.Cursors.Hand;
             this.decompileButton.FlatAppearance.BorderSize = 0;
             this.decompileButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -192,7 +192,7 @@
             // 
             this.openGameFolderButton.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.openGameFolderButton.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(40)))), ((int)(((byte)(40)))), ((int)(((byte)(40)))));
+            this.openGameFolderButton.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(20)))), ((int)(((byte)(20)))));
             this.openGameFolderButton.Cursor = System.Windows.Forms.Cursors.Hand;
             this.openGameFolderButton.Enabled = false;
             this.openGameFolderButton.FlatAppearance.BorderSize = 0;
@@ -225,7 +225,7 @@
             // source2viewerBrowseButton
             // 
             this.source2viewerBrowseButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.source2viewerBrowseButton.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(40)))), ((int)(((byte)(40)))), ((int)(((byte)(40)))));
+            this.source2viewerBrowseButton.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(20)))), ((int)(((byte)(20)))));
             this.source2viewerBrowseButton.Cursor = System.Windows.Forms.Cursors.Hand;
             this.source2viewerBrowseButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.source2viewerBrowseButton.ForeColor = System.Drawing.Color.White;
@@ -275,7 +275,7 @@
             // vpkEditBrowseButton
             // 
             this.vpkEditBrowseButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.vpkEditBrowseButton.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(40)))), ((int)(((byte)(40)))), ((int)(((byte)(40)))));
+            this.vpkEditBrowseButton.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(20)))), ((int)(((byte)(20)))));
             this.vpkEditBrowseButton.Cursor = System.Windows.Forms.Cursors.Hand;
             this.vpkEditBrowseButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.vpkEditBrowseButton.ForeColor = System.Drawing.Color.White;
@@ -325,7 +325,7 @@
             // gameFolderBrowseButton
             // 
             this.gameFolderBrowseButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.gameFolderBrowseButton.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(40)))), ((int)(((byte)(40)))), ((int)(((byte)(40)))));
+            this.gameFolderBrowseButton.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(20)))), ((int)(((byte)(20)))));
             this.gameFolderBrowseButton.Cursor = System.Windows.Forms.Cursors.Hand;
             this.gameFolderBrowseButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.gameFolderBrowseButton.ForeColor = System.Drawing.Color.White;
@@ -376,7 +376,7 @@
             // csdkFolderBrowseButton
             // 
             this.csdkFolderBrowseButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.csdkFolderBrowseButton.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(40)))), ((int)(((byte)(40)))), ((int)(((byte)(40)))));
+            this.csdkFolderBrowseButton.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(20)))), ((int)(((byte)(20)))));
             this.csdkFolderBrowseButton.Cursor = System.Windows.Forms.Cursors.Hand;
             this.csdkFolderBrowseButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.csdkFolderBrowseButton.ForeColor = System.Drawing.Color.White;

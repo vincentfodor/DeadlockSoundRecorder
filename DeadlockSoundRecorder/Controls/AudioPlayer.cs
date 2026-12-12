@@ -73,7 +73,10 @@ namespace DeadlockSoundRecorder.Controls
         {
             InitializeComponent();
 
+            UpdatePlayButton();
+
             BackColor = AppColors.BackgroundCard;
+            waveFormPanel.BackColor = AppColors.BackgroundCard;
 
             statusLabel.ForeColor = AppColors.TextTertiary;
 
@@ -344,7 +347,7 @@ namespace DeadlockSoundRecorder.Controls
         private void UpdatePlayButton()
         {
             // Index 0 = play, index 1 = pause.
-            playButton.ImageIndex = _isPlaying ? 1 : 0;
+            playButton.Image = _isPlaying ? Properties.Resources.pauseSolidBlack : Properties.Resources.playSolidBlack;
 
             playButton.Invalidate();
         }

@@ -11,9 +11,9 @@ namespace DeadlockSoundRecorder
     {
         public static readonly Color Primary = Color.FromArgb(38, 235, 139);
 
-        public static readonly Color Background = Color.FromArgb(30, 30, 30);
+        public static readonly Color Background = Color.FromArgb(10, 10, 10);
 
-        public static readonly Color BackgroundCard = Color.FromArgb(40, 40, 40);
+        public static readonly Color BackgroundCard = Color.FromArgb(20, 20, 20);
 
         public static readonly Color BackgroundSecondary = Color.FromArgb(75, 75, 75);
 

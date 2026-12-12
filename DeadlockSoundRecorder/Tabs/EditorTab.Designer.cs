@@ -36,6 +36,7 @@
             this.effectsLabel = new System.Windows.Forms.Label();
             this.effectControlsPanel = new System.Windows.Forms.TableLayoutPanel();
             this.effectsPanel = new System.Windows.Forms.FlowLayoutPanel();
+            this.chooseFileButton = new DeadlockSoundRecorder.Controls.CustomButton();
             this.effectComboBox = new DeadlockSoundRecorder.Controls.EffectComboBox();
             this.gainSlider = new DeadlockSoundRecorder.Controls.CustomSlider();
             this.deleteSelectedButton = new DeadlockSoundRecorder.Controls.CustomButton();
@@ -131,6 +132,24 @@
             this.effectsPanel.Size = new System.Drawing.Size(628, 38);
             this.effectsPanel.TabIndex = 47;
             // 
+            // chooseFileButton
+            // 
+            this.chooseFileButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.chooseFileButton.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(40)))), ((int)(((byte)(40)))), ((int)(((byte)(40)))));
+            this.chooseFileButton.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.chooseFileButton.Enabled = false;
+            this.chooseFileButton.FlatAppearance.BorderSize = 0;
+            this.chooseFileButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.chooseFileButton.ForeColor = System.Drawing.Color.White;
+            this.chooseFileButton.Location = new System.Drawing.Point(519, 217);
+            this.chooseFileButton.Name = "chooseFileButton";
+            this.chooseFileButton.Padding = new System.Windows.Forms.Padding(4);
+            this.chooseFileButton.Size = new System.Drawing.Size(123, 30);
+            this.chooseFileButton.TabIndex = 48;
+            this.chooseFileButton.Text = "Choose File";
+            this.chooseFileButton.UseVisualStyleBackColor = false;
+            this.chooseFileButton.Click += new System.EventHandler(this.chooseFileButton_Click);
+            // 
             // effectComboBox
             // 
             this.effectComboBox.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
@@ -162,7 +181,7 @@
             this.gainSlider.Minimum = -12F;
             this.gainSlider.Name = "gainSlider";
             this.gainSlider.ProgressColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(235)))), ((int)(((byte)(139)))));
-            this.gainSlider.Size = new System.Drawing.Size(341, 32);
+            this.gainSlider.Size = new System.Drawing.Size(212, 32);
             this.gainSlider.TabIndex = 38;
             this.gainSlider.Text = "customSlider1";
             this.gainSlider.ThumbColor = System.Drawing.Color.White;
@@ -206,7 +225,7 @@
             // 
             // installButton
             // 
-            this.installButton.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(40)))), ((int)(((byte)(40)))), ((int)(((byte)(40)))));
+            this.installButton.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(20)))), ((int)(((byte)(20)))));
             this.installButton.Cursor = System.Windows.Forms.Cursors.Hand;
             this.installButton.FlatAppearance.BorderSize = 0;
             this.installButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -222,7 +241,7 @@
             // 
             // createPackButton
             // 
-            this.createPackButton.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(40)))), ((int)(((byte)(40)))), ((int)(((byte)(40)))));
+            this.createPackButton.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(20)))), ((int)(((byte)(20)))));
             this.createPackButton.Cursor = System.Windows.Forms.Cursors.Hand;
             this.createPackButton.FlatAppearance.BorderSize = 0;
             this.createPackButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -275,7 +294,6 @@
             this.customAudioPlayer.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.customAudioPlayer.AudioFilePath = null;
-            this.customAudioPlayer.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(46)))), ((int)(((byte)(46)))), ((int)(((byte)(46)))));
             this.customAudioPlayer.Location = new System.Drawing.Point(301, 123);
             this.customAudioPlayer.Margin = new System.Windows.Forms.Padding(0);
             this.customAudioPlayer.Name = "customAudioPlayer";
@@ -288,7 +306,6 @@
             this.originalAudioPlayer.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.originalAudioPlayer.AudioFilePath = null;
-            this.originalAudioPlayer.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(46)))), ((int)(((byte)(46)))), ((int)(((byte)(46)))));
             this.originalAudioPlayer.Location = new System.Drawing.Point(301, 27);
             this.originalAudioPlayer.Margin = new System.Windows.Forms.Padding(0);
             this.originalAudioPlayer.Name = "originalAudioPlayer";
@@ -320,6 +337,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.Controls.Add(this.chooseFileButton);
             this.Controls.Add(this.effectsPanel);
             this.Controls.Add(this.effectControlsPanel);
             this.Controls.Add(this.effectComboBox);
@@ -366,5 +384,6 @@
         private Controls.EffectComboBox effectComboBox;
         private System.Windows.Forms.TableLayoutPanel effectControlsPanel;
         private System.Windows.Forms.FlowLayoutPanel effectsPanel;
+        private Controls.CustomButton chooseFileButton;
     }
 }
