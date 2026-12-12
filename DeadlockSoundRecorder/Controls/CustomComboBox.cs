@@ -42,6 +42,10 @@ namespace DeadlockSoundRecorder.Controls
 
         public string ValueMember { get => comboBox.ValueMember; set => comboBox.ValueMember = value; }
 
+        [Category("Appearance")]
+        [Description("The text to display when no item is selected.")]
+        public string PlaceholderText { get => placeholderLabel.Text; set => placeholderLabel.Text = value; }
+
         public ComboBox.ObjectCollection Items { get => comboBox.Items; }
 
         public event EventHandler SelectedValueChanged { 
@@ -61,6 +65,8 @@ namespace DeadlockSoundRecorder.Controls
             comboBox.ForeColor = AppColors.TextPrimary;
             comboBox.FlatStyle = FlatStyle.Flat;
 
+            placeholderLabel.ForeColor = AppColors.TextSecondary;
+
             Height = 30;
             Width = 120;
 
@@ -68,7 +74,8 @@ namespace DeadlockSoundRecorder.Controls
             {
                 Width = 22,
                 BackColor = AppColors.BackgroundCard,
-                ForeColor = AppColors.TextPrimary
+                ForeColor = AppColors.TextPrimary,
+                Dock = DockStyle.Right
             };
 
             dropDownButton.Click += (s, e) =>
@@ -79,24 +86,22 @@ namespace DeadlockSoundRecorder.Controls
             comboBox.Parent.Controls.Add(dropDownButton);
             dropDownButton.BringToFront();
 
-            comboBox.LocationChanged += (s, e) => PositionDropDownButton();
-            comboBox.SizeChanged += (s, e) => PositionDropDownButton();
+            comboBox.SelectedIndexChanged += (s, e) => UpdatePlaceholderTextVisibility();
 
-            PositionDropDownButton();
+            comboBox.EnabledChanged += ComboBox_EnabledChanged;
         }
 
-        private void PositionDropDownButton()
+        private void ComboBox_EnabledChanged(object sender, EventArgs e)
         {
-            if (dropDownButton == null || comboBox.Parent == null)
-                return;
+            comboBox.Visible = Enabled;
 
-            dropDownButton.Location = new Point(
-                comboBox.Right - dropDownButton.Width,
-                comboBox.Top
-            );
+            // Fixes weird native border from drawing, just keep this
+            comboBox.Refresh();
+        }
 
-            dropDownButton.Height = comboBox.Height;
-            dropDownButton.BringToFront();
+        private void UpdatePlaceholderTextVisibility()
+        {
+            placeholderLabel.Visible = string.IsNullOrEmpty(comboBox.Text);
         }
 
         private class DropDownButton : Control
@@ -146,12 +151,11 @@ namespace DeadlockSoundRecorder.Controls
                 int centerX = Width / 2;
                 int centerY = Height / 2;
 
-                Point[] arrow =
-                {
-            new Point(centerX - 4, centerY - 2),
-            new Point(centerX, centerY + 2),
-            new Point(centerX + 4, centerY - 2)
-        };
+                Point[] arrow = {
+                    new Point(centerX - 4, centerY - 2),
+                    new Point(centerX, centerY + 2),
+                    new Point(centerX + 4, centerY - 2)
+                };
 
                 using (Pen pen = new Pen(ForeColor, 1.8f))
                 {

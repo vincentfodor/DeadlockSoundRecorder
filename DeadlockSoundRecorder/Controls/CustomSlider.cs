@@ -18,6 +18,16 @@ namespace DeadlockSoundRecorder.Controls
         private bool isDragging;
         private bool isHovered;
 
+        private readonly ToolTip valueToolTip = new ToolTip
+        {
+            ShowAlways = true,
+            InitialDelay = 0,
+            ReshowDelay = 0,
+            AutoPopDelay = 30000
+        };
+
+        private Point lastMousePosition;
+
         public CustomSlider()
         {
             SetStyle(
@@ -84,7 +94,10 @@ namespace DeadlockSoundRecorder.Controls
                         MidpointRounding.AwayFromZero
                     ) * step;
 
-                newValue = Math.Max(minimum, Math.Min(maximum, newValue));
+                newValue = Math.Max(
+                    minimum,
+                    Math.Min(maximum, newValue)
+                );
 
                 if (this.value == newValue)
                     return;
@@ -92,6 +105,9 @@ namespace DeadlockSoundRecorder.Controls
                 this.value = newValue;
 
                 Invalidate();
+
+                if ((isHovered || isDragging) && IsHandleCreated)
+                    UpdateValueToolTip();
 
                 ValueChanged?.Invoke(this, EventArgs.Empty);
             }
@@ -115,11 +131,6 @@ namespace DeadlockSoundRecorder.Controls
             }
         }
 
-        // Show value on the right
-        [Category("Appearance")]
-        [DefaultValue(true)]
-        public bool ShowValue { get; set; } = true;
-
         // Text appended to the displayed value
         [Category("Appearance")]
         [DefaultValue("")]
@@ -142,12 +153,13 @@ namespace DeadlockSoundRecorder.Controls
         public Color HoverColor { get; set; }
             = AppColors.Primary;
 
+        public int TrackEndSubtract { get; set; } = 7;
+
         public event EventHandler ValueChanged;
 
         private int TrackStart => 0;
 
-        private int TrackEnd =>
-            Width - (ShowValue ? 32 : 0) - 7;
+        private int TrackEnd => Width - TrackEndSubtract;
 
         private float ThumbRadius => 7f;
 
@@ -161,6 +173,19 @@ namespace DeadlockSoundRecorder.Controls
             return TrackStart + ThumbRadius +
                    ratio * (TrackEnd - TrackStart -
                    ThumbRadius * 2);
+        }
+
+        private void UpdateValueToolTip()
+        {
+            string text = value.ToString() + ValueSuffix;
+
+            valueToolTip.Show(
+                text,
+                this,
+                lastMousePosition.X + 12,
+                lastMousePosition.Y + 18,
+                30000
+            );
         }
 
         protected override void OnPaint(PaintEventArgs e)
@@ -194,8 +219,7 @@ namespace DeadlockSoundRecorder.Controls
             }
 
             // Progress
-            using (Pen pen = new Pen(
-                ProgressColor, 4))
+            using (Pen pen = new Pen(ProgressColor, 4))
             {
                 pen.StartCap = LineCap.Round;
                 pen.EndCap = LineCap.Round;
@@ -216,8 +240,7 @@ namespace DeadlockSoundRecorder.Controls
                     : ThumbColor)
                 : AppColors.TextTertiary;
 
-            using (SolidBrush brush =
-                new SolidBrush(thumbColor))
+            using (SolidBrush brush = new SolidBrush(thumbColor))
             {
                 g.FillEllipse(
                     brush,
@@ -227,37 +250,9 @@ namespace DeadlockSoundRecorder.Controls
                     radius * 2
                 );
             }
-
-            // Value label
-            if (ShowValue)
-            {
-                string displayValue =
-                    value + ValueSuffix;
-
-                Rectangle textRect = new Rectangle(
-                    TrackEnd,
-                    0,
-                    Width - TrackEnd,
-                    Height
-                );
-
-                TextRenderer.DrawText(
-                    g,
-                    displayValue,
-                    Font,
-                    textRect,
-                    Enabled
-                        ? ForeColor
-                        : AppColors.TextTertiary,
-                    TextFormatFlags.VerticalCenter |
-                    TextFormatFlags.Right |
-                    TextFormatFlags.EndEllipsis
-                );
-            }
         }
 
-        protected override void OnMouseDown(
-            MouseEventArgs e)
+        protected override void OnMouseDown(MouseEventArgs e)
         {
             base.OnMouseDown(e);
 
@@ -269,20 +264,26 @@ namespace DeadlockSoundRecorder.Controls
             isDragging = true;
             Capture = true;
 
+            lastMousePosition = e.Location;
+
             UpdateValueFromMouse(e.X);
+            UpdateValueToolTip();
         }
 
-        protected override void OnMouseMove(
-            MouseEventArgs e)
+        protected override void OnMouseMove(MouseEventArgs e)
         {
             base.OnMouseMove(e);
 
+            lastMousePosition = e.Location;
+
             if (isDragging && Enabled)
                 UpdateValueFromMouse(e.X);
+
+            if (isHovered || isDragging)
+                UpdateValueToolTip();
         }
 
-        protected override void OnMouseUp(
-            MouseEventArgs e)
+        protected override void OnMouseUp(MouseEventArgs e)
         {
             base.OnMouseUp(e);
 
@@ -290,6 +291,13 @@ namespace DeadlockSoundRecorder.Controls
             {
                 isDragging = false;
                 Capture = false;
+
+                if (!ClientRectangle.Contains(e.Location))
+                {
+                    isHovered = false;
+                    valueToolTip.Hide(this);
+                }
+
                 Invalidate();
             }
         }
@@ -311,6 +319,9 @@ namespace DeadlockSoundRecorder.Controls
             base.OnMouseEnter(e);
 
             isHovered = true;
+            lastMousePosition = PointToClient(Cursor.Position);
+
+            UpdateValueToolTip();
             Invalidate();
         }
 
@@ -319,6 +330,10 @@ namespace DeadlockSoundRecorder.Controls
             base.OnMouseLeave(e);
 
             isHovered = false;
+
+            if (!isDragging)
+                valueToolTip.Hide(this);
+
             Invalidate();
         }
 
@@ -363,12 +378,29 @@ namespace DeadlockSoundRecorder.Controls
                 return;
 
             Value += e.Delta > 0 ? Step : -Step;
+
+            lastMousePosition = PointToClient(Cursor.Position);
+
+            if (isHovered)
+                UpdateValueToolTip();
         }
 
         protected override void OnEnabledChanged(EventArgs e)
         {
             base.OnEnabledChanged(e);
+
+            if (!Enabled)
+                valueToolTip.Hide(this);
+
             Invalidate();
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing)
+                valueToolTip.Dispose();
+
+            base.Dispose(disposing);
         }
     }
 }

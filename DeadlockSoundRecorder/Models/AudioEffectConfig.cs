@@ -21,6 +21,7 @@ namespace DeadlockSoundRecorder.Models
     {
         public string Name { get; set; } = string.Empty;
         public List<AudioEffectControlConfig> ControlConfigs { get; set; } = new List<AudioEffectControlConfig>();
+        public int Order { get; set; }
     }
 
     public class AudioEffectControlConfig

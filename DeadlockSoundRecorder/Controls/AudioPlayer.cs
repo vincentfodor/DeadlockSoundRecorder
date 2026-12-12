@@ -1,4 +1,5 @@
 ﻿
+using DeadlockSoundRecorder.Models;
 using DeadlockSoundRecorder.Services;
 using DeadlockSoundRecorder.Services.AudioEffects;
 using NAudio.Wave;
@@ -6,6 +7,7 @@ using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
+using System.Runtime.Remoting.Channels;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
@@ -97,6 +99,12 @@ namespace DeadlockSoundRecorder.Controls
             AudioEffectService.Instance.EffectControlChanged +=
                 AudioEffectService_EffectControlChanged;
 
+            AudioEffectService.Instance.EffectAdded +=
+                AudioEffectService_EffectAdded;
+
+            AudioEffectService.Instance.EffectRemoved +=
+                AudioEffectService_EffectRemoved;
+
             Disposed += (s, e) =>
             {
                 StopAndDisposePlayback();
@@ -105,6 +113,15 @@ namespace DeadlockSoundRecorder.Controls
 
                 _effectChains = null;
                 _effectProvider = null;
+
+                AudioEffectService.Instance.EffectControlChanged -=
+                    AudioEffectService_EffectControlChanged;
+
+                AudioEffectService.Instance.EffectAdded -=
+                    AudioEffectService_EffectAdded;
+
+                AudioEffectService.Instance.EffectRemoved -=
+                    AudioEffectService_EffectRemoved;
 
                 AudioEffectService.Instance.EffectControlChanged -= AudioEffectService_EffectControlChanged;
             };
@@ -134,6 +151,28 @@ namespace DeadlockSoundRecorder.Controls
                     effect.UpdateControl(controlName, value);
                 }
             }
+        }
+
+        private void AudioEffectService_EffectAdded(string filePath, AudioEffectConfig effectConfig)
+        {
+            if (filePath != AudioFilePath || effectConfig == null)
+                return;
+
+            if (_audioReader == null)
+                return;
+
+            RebuildEffectPipeline();
+        }
+
+        private void AudioEffectService_EffectRemoved(string filePath, AudioEffectConfig effectConfig)
+        {
+            if (filePath != AudioFilePath)
+                return;
+
+            if (_audioReader == null)
+                return;
+
+            RebuildEffectPipeline();
         }
 
         private void WaveFormPanel_MouseDown(
@@ -225,6 +264,54 @@ namespace DeadlockSoundRecorder.Controls
 
             if (right > left)
                 waveFormPanel.Invalidate(new Rectangle(left, 0, right - left, height));
+        }
+
+        private void RebuildEffectPipeline()
+        {
+            if (_audioReader == null)
+                return;
+
+            // Remember the current playback state.
+            bool wasPlaying = _isPlaying;
+            TimeSpan currentPosition = _audioReader.CurrentTime;
+
+            // Stop playback and prevent timer updates.
+            _playbackTimer.Stop();
+            _isPlaying = false;
+
+            // Dispose the old playback output.
+            if (_waveOut != null)
+            {
+                _waveOut.PlaybackStopped -= WaveOut_PlaybackStopped;
+                _waveOut.Stop();
+                _waveOut.Dispose();
+                _waveOut = null;
+            }
+
+            // Dispose the old audio reader.
+            _effectProvider = null;
+
+            _audioReader.Dispose();
+            _audioReader = null;
+
+            // Recreate the entire pipeline using the latest effects.
+            EnsurePlaybackInitialized();
+
+            // Restore the playback position.
+            if (currentPosition > _audioReader.TotalTime)
+                currentPosition = _audioReader.TotalTime;
+
+            _audioReader.CurrentTime = currentPosition;
+
+            // Resume playback if it was playing before.
+            if (wasPlaying)
+            {
+                _waveOut.Play();
+                _isPlaying = true;
+                _playbackTimer.Start();
+            }
+
+            UpdatePlayButton();
         }
 
 

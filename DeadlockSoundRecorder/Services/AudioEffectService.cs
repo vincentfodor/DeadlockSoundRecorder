@@ -1,12 +1,14 @@
 ﻿using DeadlockSoundRecorder.Models;
 using DeadlockSoundRecorder.Services.AudioEffects;
 using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows.Forms;
 
 namespace DeadlockSoundRecorder.Services
 {
@@ -24,6 +26,10 @@ namespace DeadlockSoundRecorder.Services
 
         public event Action<string, string, string, object> EffectControlChanged;
 
+        public event Action<string, AudioEffectConfig> EffectAdded;
+
+        public event Action<string, AudioEffectConfig> EffectRemoved;
+
         public void LoadSoundpack(Soundpack soundpack)
         {
             CurrentPack = soundpack;
@@ -39,7 +45,7 @@ namespace DeadlockSoundRecorder.Services
         }
 
 
-        public void ApplyEffect(
+        public void UpdateEffectControlValue(
             AudioEffect effect,
             AudioEffectControl control,
             object value)
@@ -97,6 +103,78 @@ namespace DeadlockSoundRecorder.Services
             Save();
         }
 
+        public void AppendEffect(AudioEffect effect)
+        {
+            var fileConfig = CurrentConfig.files
+               .FirstOrDefault(v => v.FilePath == CurrentFilePath);
+
+            if (fileConfig == null)
+            {
+                fileConfig = new AudioEffectsFileConfig()
+                {
+                    FilePath = CurrentFilePath,
+                    Effects = new List<AudioEffectConfig>()
+                };
+
+                CurrentConfig.files.Add(fileConfig);
+            }
+
+            var effectConfig = fileConfig.Effects
+                .FirstOrDefault(v => v.Name == effect.Name);
+
+            if (effectConfig != null)
+            {
+                return;
+            }
+
+            int nextOrder = 0;
+
+            if(fileConfig.Effects.Count > 0)
+            {
+                nextOrder = fileConfig.Effects.Max(v => v.Order) + 1;
+            }
+
+            effectConfig = new AudioEffectConfig()
+            {
+                Name = effect.Name,
+                ControlConfigs = new List<AudioEffectControlConfig>(),
+                Order = nextOrder
+            };
+
+            fileConfig.Effects.Add(effectConfig);
+
+            EffectAdded?.Invoke(
+                CurrentFilePath,
+                effectConfig
+            );
+
+            Save();
+        }
+
+        public void RemoveEffect(AudioEffectConfig effectConfig)
+        {
+            if(CurrentConfig == null || effectConfig == null)
+            {
+                return;
+            }
+
+            AudioEffectsFileConfig fileConfig = CurrentConfig.files.FirstOrDefault(v => v.FilePath == CurrentFilePath);
+
+            if (fileConfig == null)
+            {
+                return;
+            }
+
+            fileConfig.Effects.Remove(effectConfig);
+
+            EffectRemoved?.Invoke(
+                CurrentFilePath,
+                effectConfig
+            );
+
+            Save();
+        }
+
         public AudioEffect[][] CreateEffectChainsForFile(
             string filePath,
             int channels)
@@ -113,7 +191,7 @@ namespace DeadlockSoundRecorder.Services
             {
                 var effects = new List<AudioEffect>();
 
-                foreach (var config in effectConfigs)
+                foreach (var config in effectConfigs.OrderBy(v => v.Order))
                 {
                     AudioEffect effect = CreateEffect(config);
 
@@ -127,42 +205,71 @@ namespace DeadlockSoundRecorder.Services
             return chains;
         }
 
-        private AudioEffect CreateEffect(AudioEffectConfig config)
+        public Type GetEffectTypeByName(string name)
+        {
+            switch(name)
+            {
+                case "Reverb":
+                    return typeof(ReverbAudioEffect);
+                case "Echo":
+                    return typeof(EchoAudioEffect);
+                case "Gain":
+                    return typeof(GainAudioEffect);
+                case "Pitch Shift":
+                    return typeof(PitchShiftAudioEffect);
+                default:
+                    return null;
+            }
+        }
+
+        public AudioEffect CreateEffect(AudioEffectConfig config)
         {
             AudioEffect effect = null;
 
-            switch (config.Name)
+            Type effectType = GetEffectTypeByName(config.Name);
+
+            if (effectType != null)
             {
-                case "Reverb":
-                    effect = new ReverbAudioEffect();
-                    break;
+                effect = (AudioEffect)Activator.CreateInstance(effectType);
             }
 
             if (effect == null)
                 return null;
 
-            foreach (var controlConfig in config.ControlConfigs)
-            {
-                switch (effect)
-                {
-                    case ReverbAudioEffect reverb:
-                        switch (controlConfig.Name)
-                        {
-                            case "Wet":
-                                reverb.Wet = Convert.ToSingle(
-                                    controlConfig.Value);
-                                break;
-
-                            case "Dry":
-                                reverb.Dry = Convert.ToSingle(
-                                    controlConfig.Value);
-                                break;
-                        }
-                        break;
-                }
-            }
+            effect.LoadConfig(config);
 
             return effect;
+        }
+
+        public AudioEffectsFileConfig GetCurrentFileConfig()
+        {
+            if(String.IsNullOrEmpty(CurrentFilePath))
+            {
+                return null;
+            }
+
+            return CurrentConfig?.files?
+                .FirstOrDefault(v => v.FilePath == CurrentFilePath);
+        }
+
+        public void UpdateEffectOrder(IList<AudioEffectConfig> orderedEffects)
+        {
+            if (CurrentConfig == null ||
+                orderedEffects == null ||
+                string.IsNullOrEmpty(CurrentFilePath))
+                return;
+
+            var fileConfig = GetCurrentFileConfig();
+
+            if (fileConfig == null)
+                return;
+
+            for (int i = 0; i < orderedEffects.Count; i++)
+            {
+                orderedEffects[i].Order = i;
+            }
+
+            Save();
         }
 
 

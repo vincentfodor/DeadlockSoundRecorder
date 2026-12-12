@@ -1,4 +1,5 @@
 ﻿using DeadlockSoundRecorder.Controls;
+using DeadlockSoundRecorder.Helpers;
 using DeadlockSoundRecorder.Models;
 using DeadlockSoundRecorder.Services;
 using DeadlockSoundRecorder.Services.AudioEffects;
@@ -24,7 +25,7 @@ namespace DeadlockSoundRecorder.Tabs
         private bool isUpdatingIsLoopedSwitch = false;
 
         private String SOURCES_PATH = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "sources");
-        private String SOUNDPACK_FOLDER_PATH = Path.Combine(ConfigManager.Instance.Config.CSDKFolderPath, "content", "citadel_addons");
+        private String SOUNDPACK_FOLDER_PATH => Path.Combine(ConfigManager.Instance.Config.CSDKFolderPath, "content", "citadel_addons");
 
         private string currentFilePath = null;
         private Soundpack currentSoundpack = null;
@@ -45,6 +46,8 @@ namespace DeadlockSoundRecorder.Tabs
         {
             InitializeComponent();
 
+            InitializeEffectDragAndDrop();
+
             filesTreeViewInfoLabel.ForeColor = AppColors.TextTertiary;
 
             filesTreeView.AfterSelect += filesTreeView_AfterSelect;
@@ -62,33 +65,155 @@ namespace DeadlockSoundRecorder.Tabs
             UpdateNodeColors();
         }
 
+        private void InitializeEffectDragAndDrop()
+        {
+            effectsPanel.AllowDrop = true;
+
+            effectsPanel.DragEnter += Effects_DragEnter;
+            effectsPanel.DragOver += Effects_DragOver;
+            effectsPanel.DragDrop += Effects_DragDrop;
+        }
+
+        private void RegisterEffectButtonDragDrop(AudioEffectButton button)
+        {
+            button.AllowDrop = true;
+
+            button.DragEnter += Effects_DragEnter;
+            button.DragOver += Effects_DragOver;
+            button.DragDrop += Effects_DragDrop;
+        }
+
+
+        private void Effects_DragEnter(object sender, DragEventArgs e)
+        {
+            e.Effect = e.Data.GetDataPresent(typeof(AudioEffectButton))
+                ? DragDropEffects.Move
+                : DragDropEffects.None;
+        }
+
+        private void Effects_DragOver(object sender, DragEventArgs e)
+        {
+            e.Effect = e.Data.GetDataPresent(typeof(AudioEffectButton))
+                ? DragDropEffects.Move
+                : DragDropEffects.None;
+        }
+
+        private void Effects_DragDrop(object sender, DragEventArgs e)
+        {
+            if (!e.Data.GetDataPresent(typeof(AudioEffectButton)))
+                return;
+
+            AudioEffectButton draggedButton =
+                e.Data.GetData(typeof(AudioEffectButton)) as AudioEffectButton;
+
+            if (draggedButton == null ||
+                !effectsPanel.Controls.Contains(draggedButton))
+                return;
+
+            // Convert mouse position to effectsPanel coordinates.
+            Point dropPoint = effectsPanel.PointToClient(
+                new Point(e.X, e.Y)
+            );
+
+            // Get all buttons except the dragged one.
+            var buttons = effectsPanel.Controls
+                .Cast<Control>()
+                .OfType<AudioEffectButton>()
+                .Where(button => button != draggedButton)
+                .ToList();
+
+            // Find the insertion index.
+            int insertIndex = buttons.Count;
+
+            for (int i = 0; i < buttons.Count; i++)
+            {
+                Rectangle bounds = effectsPanel.RectangleToClient(
+                    buttons[i].Parent.RectangleToScreen(buttons[i].Bounds)
+                );
+
+                int center = bounds.Left + bounds.Width / 2;
+
+                if (dropPoint.X < center)
+                {
+                    insertIndex = i;
+                    break;
+                }
+            }
+
+            // Reorder the controls.
+            effectsPanel.Controls.SetChildIndex(
+                draggedButton,
+                insertIndex
+            );
+
+            // Update and persist the effect order.
+            var orderedEffects = effectsPanel.Controls
+                .Cast<Control>()
+                .OfType<AudioEffectButton>()
+                .Select(button => button.EffectConfig)
+                .ToList();
+
+            AudioEffectService.Instance.UpdateEffectOrder(orderedEffects);
+
+            effectsPanel.PerformLayout();
+        }
+
         private void EffectComboBox_EffectChanged(object sender, EventArgs e)
+        {
+            effectComboBox.SelectedIndex = -1;
+
+            this.ActiveControl = null;
+
+            Type effectType = ((EffectChangedEventArgs)e).effectType;
+
+            if(effectType == null)
+            {
+                return;
+            }
+
+            AudioEffect effect = (AudioEffect)Activator.CreateInstance(effectType);
+
+            AudioEffectService.Instance.AppendEffect(effect);
+
+            LoadEffects();
+
+            SelectEffect(effect.Name);
+        }
+
+        private void AppendEffectControls(Type effectType, AudioEffectConfig effectConfig = null)
         {
             effectControlsPanel.Controls.Clear();
 
-            if (e is EffectChangedEventArgs args && args.effectType != null)
-            {
-                var effect = (Services.AudioEffects.AudioEffect)
-                    Activator.CreateInstance(args.effectType);
+            if(effectType == null) {
 
-                currentEffect = effect;
-
-                if(effect.Controls.Count > 0)
-                {
-                    foreach (var control in effect.Controls)
-                    {
-                        AppendEffectControl(control);
-                    }
-                }
-            } else
-            {
                 currentEffect = null;
+
+                return;
             }
 
-            return;
+            var effect = (AudioEffect)
+                Activator.CreateInstance(effectType);
+
+            currentEffect = effect;
+
+            if (effect.Controls.Count > 0)
+            {
+                foreach (var control in effect.Controls)
+                {
+                    AudioEffectControlConfig controlConfig = null;
+
+                    if(effectConfig != null)
+                    {
+                        controlConfig = effectConfig.ControlConfigs
+                            .FirstOrDefault(v => v.Name == control.Name);
+                    }
+
+                    AppendEffectControl(control, controlConfig);
+                }
+            }
         }
 
-        private void AppendEffectControl(AudioEffectControl control)
+        private void AppendEffectControl(AudioEffectControl control, AudioEffectControlConfig controlConfig = null)
         {
             if(control == null)
             {
@@ -102,11 +227,16 @@ namespace DeadlockSoundRecorder.Tabs
                 case "float":
                     controlInput = new CustomSlider
                     {
-                        Minimum = Convert.ToSingle(control.MinValue),
+                        // Order matters here because setter depend on each other, kinda ugly
+                        Step = control.Step,
                         Maximum = Convert.ToSingle(control.MaxValue),
-                        Value = Convert.ToSingle(control.MinValue),
-                        Width = 200,
-                        Step = control.Step
+                        Minimum = Convert.ToSingle(control.MinValue),
+                        // Ooof that conversion
+                        Value =  controlConfig != null ? (float)Convert.ToDouble(controlConfig.Value) : Convert.ToSingle(control.DefaultValue ?? control.MinValue),
+                        Dock = DockStyle.Fill,
+                        Margin = new Padding(0, 0, 4, 0),
+                        ValueSuffix = control.ValueSuffix,
+                        TrackEndSubtract = 23
                     };
 
                     ((CustomSlider)controlInput).ValueChanged += (v, e) => OnEffectControlValueChanged(v, e, control);
@@ -122,15 +252,26 @@ namespace DeadlockSoundRecorder.Tabs
                 ForeColor = AppColors.TextPrimary
             };
 
-            var controlPanel = new FlowLayoutPanel
+            var controlPanel = new TableLayoutPanel
             {
-                FlowDirection = FlowDirection.TopDown,
-                AutoSize = true,
-                WrapContents = false
+                ColumnCount = 1,
+                RowCount = 2,
+                Dock = DockStyle.Top,
+                Margin = new Padding(4),
             };
 
-            controlPanel.Controls.Add(controlLabel);
-            controlPanel.Controls.Add(controlInput);
+            controlPanel.RowStyles.Add(
+                new RowStyle(SizeType.AutoSize)
+            );
+
+            controlPanel.RowStyles.Add(
+                new RowStyle(SizeType.Percent, 100F)
+            );
+
+            controlInput.Dock = DockStyle.Top;
+
+            controlPanel.Controls.Add(controlLabel, 0, 0);
+            controlPanel.Controls.Add(controlInput, 0, 1);
 
             effectControlsPanel.Controls.Add(controlPanel);
         }
@@ -144,7 +285,7 @@ namespace DeadlockSoundRecorder.Tabs
                 value = slider.Value;
             }
 
-            AudioEffectService.Instance.ApplyEffect(currentEffect, control, value);
+            AudioEffectService.Instance.UpdateEffectControlValue(currentEffect, control, value);
 
             return;
         }
@@ -182,6 +323,12 @@ namespace DeadlockSoundRecorder.Tabs
 
             try
             {
+                string customFilePath = Path.Combine(
+                    SOUNDPACK_FOLDER_PATH,
+                    packSelect.SelectedValue.ToString(),
+                    $"{currentFilePath}.wav"
+                );
+
                 await audioRecordingService.StopRecordingAsync();
 
                 currentSoundpack.LoadSoundpackFiles();
@@ -194,11 +341,11 @@ namespace DeadlockSoundRecorder.Tabs
                 isLoopedSwitch.Enabled = true;
                 isUpdatingIsLoopedSwitch = false;
 
-                customAudioPlayer.AudioFilePath = Path.Combine(
-                    SOUNDPACK_FOLDER_PATH,
-                    packSelect.SelectedValue.ToString(),
-                    $"{currentFilePath}.wav"
-                );
+                effectComboBox.Enabled = true;
+
+                customAudioPlayer.AudioFilePath = customFilePath;
+
+                AudioEffectService.Instance.CurrentFilePath = customFilePath;
             }
             catch (Exception ex)
             {
@@ -281,6 +428,11 @@ namespace DeadlockSoundRecorder.Tabs
                 return;
             }
 
+            if (currentSoundpack == null)
+            {
+                return;
+            }
+
             string relativePath = path
                 .Substring(SOURCES_PATH.Length)
                 .TrimStart(Path.DirectorySeparatorChar)
@@ -341,7 +493,7 @@ namespace DeadlockSoundRecorder.Tabs
         }
 
 
-        private void PopulateSoundpacks()
+        public void PopulateSoundpacks()
         {
             soundpacks = new BindingList<Soundpack>(soundpackService.GetSoundpacks(SOUNDPACK_FOLDER_PATH));
             soundpackNames = new BindingList<string>(soundpacks.Select(sp => sp.Name).ToList());
@@ -432,6 +584,11 @@ namespace DeadlockSoundRecorder.Tabs
                 {
                     AddFileNode(filesTreeView.Nodes, file);
                 }
+
+                if(filesTreeView.Nodes.Count == 1 && filesTreeView.Nodes[0].Nodes.Count > 0)
+                {
+                    filesTreeView.Nodes[0].Expand();
+                }
             }
             finally
             {
@@ -447,19 +604,23 @@ namespace DeadlockSoundRecorder.Tabs
             originalAudioPlayer.AudioFilePath = null;
             customAudioPlayer.AudioFilePath = null;
             originalAudioPlayer.AudioFilePath = null;
+            currentEffect = null;
 
             isLoopedSwitch.Checked = false;
 
             recordButton.Enabled = false;
             deleteSelectedButton.Enabled = false;
             isLoopedSwitch.Enabled = false;
+            effectComboBox.Enabled = false;
+
+            effectsPanel.Controls.Clear();
+            effectControlsPanel.Controls.Clear();
 
             AudioEffectService.Instance.CurrentFilePath = null;
 
             if (selectedNode != null && selectedNode.Nodes.Count == 0)
             {
                 currentFilePath = selectedNode.FullPath;
-
                 string filePath = Path.GetFullPath(Path.Combine(SOURCES_PATH, $"{selectedNode.FullPath}.mp3"));
 
                 if (!File.Exists(filePath))
@@ -488,19 +649,108 @@ namespace DeadlockSoundRecorder.Tabs
 
                     AudioEffectService.Instance.CurrentFilePath = customFilePath;
 
+                    LoadEffects();
+
                     deleteSelectedButton.Enabled = true;
                     isLoopedSwitch.Enabled = true;
+                    effectComboBox.Enabled = true;
 
                     isUpdatingIsLoopedSwitch = true;
                     isLoopedSwitch.Checked = soundpackFile.IsLooped;
                     isUpdatingIsLoopedSwitch = false;
 
                     customAudioPlayer.AudioFilePath = customFilePath;
-                    customAudioPlayer.Play();
+                    
+                    if(ConfigManager.Instance.Config.AutoPlayAudio)
+                    {
+                        customAudioPlayer.Play();
+                    }
                 }
                 else
                 {
-                    originalAudioPlayer.Play();
+                    if (ConfigManager.Instance.Config.AutoPlayAudio)
+                    {
+                        originalAudioPlayer.Play();
+                    }
+                }
+            }
+        }
+
+        private void LoadEffects()
+        {
+            effectsPanel.Controls.Clear();
+
+            AudioEffectsFileConfig fileConfig = AudioEffectService.Instance.GetCurrentFileConfig();
+
+            if (fileConfig == null)
+            {
+                return;
+            }
+
+            fileConfig.Effects.Sort(SortHelper.SortAudioEffects);
+
+            foreach (AudioEffectConfig effect in fileConfig.Effects) {
+                AudioEffectButton effectButton = new AudioEffectButton(effect)
+                {
+                    Text = effect.Name,
+                    Margin = new Padding(0, 0, 4, 0),
+                    Variant = currentEffect?.Name == effect.Name ? ButtonVariant.Primary : ButtonVariant.Secondary
+                };
+
+                effectButton.OnClick += (s, e) => OnEffectButtonClick(s, e, effect);
+                effectButton.OnDelete += (s, e) => OnEffectButtonDelete(s, e, effect);
+
+                RegisterEffectButtonDragDrop(effectButton);
+
+                effectsPanel.Controls.Add(effectButton);
+            }
+        }
+
+        private void OnEffectButtonClick(object sender, EventArgs e, AudioEffectConfig effectConfig)
+        {
+            SelectEffect(effectConfig.Name, effectConfig);
+        }
+
+        private void OnEffectButtonDelete(object sender, EventArgs e, AudioEffectConfig effectConfig)
+        {
+            DialogResult result = MessageBox.Show(
+                "Are you sure you want to remove this audio effect? This action cannot be undone.",
+                "Confirm deletion",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Warning
+            );
+
+            if (result != DialogResult.Yes)
+            {
+                return;
+            }
+
+            if(currentEffect.Name == effectConfig.Name)
+            {
+                effectControlsPanel.Controls.Clear();
+
+                currentEffect = null;
+            }
+
+            AudioEffectService.Instance.RemoveEffect(effectConfig);
+
+            LoadEffects();
+        }
+
+        private void SelectEffect(string Name, AudioEffectConfig effectConfig = null)
+        {
+            Type effectType = AudioEffectService.Instance.GetEffectTypeByName(Name);
+
+            AppendEffectControls(effectType, effectConfig);
+
+            foreach (AudioEffectButton button in effectsPanel.Controls)
+            {
+                if(button.EffectConfig.Name == Name)
+                {
+                    button.Variant = ButtonVariant.Primary;
+                } else
+                {
+                    button.Variant = ButtonVariant.Secondary;
                 }
             }
         }

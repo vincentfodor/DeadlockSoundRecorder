@@ -1,4 +1,6 @@
 ﻿
+using DeadlockSoundRecorder.Models;
+using NAudio.CoreAudioApi;
 using System;
 using System.Collections.Generic;
 
@@ -95,7 +97,8 @@ namespace DeadlockSoundRecorder.Services.AudioEffects
                 Label = "Wet",
                 MinValue = 0.0f,
                 MaxValue = 1.0f,
-                Step = 0.1f
+                Step = 0.1f,
+                DefaultValue = 0.3f
             },
             new AudioEffectControl
             {
@@ -104,10 +107,11 @@ namespace DeadlockSoundRecorder.Services.AudioEffects
                 Label = "Dry",
                 MinValue = 0.0f,
                 MaxValue = 1.0f,
-                Step = 0.1f
+                Step = 0.1f,
+                DefaultValue = 1.0f
             }
         };
-
+        
         public ReverbAudioEffect()
         {
             // Four parallel comb filters.

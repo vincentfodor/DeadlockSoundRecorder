@@ -137,7 +137,9 @@
       <SubType>Component</SubType>
     </Compile>
     <Compile Include="Helpers\KV3Parser.cs" />
+    <Compile Include="Helpers\MathHelper.cs" />
     <Compile Include="Helpers\PromptHelper.cs" />
+    <Compile Include="Helpers\SortHelper.cs" />
     <Compile Include="Models\AppConfig.cs" />
     <Compile Include="External\Packer.cs" />
     <Compile Include="External\Decompiler.cs" />
@@ -164,6 +166,9 @@
     <Compile Include="Services\AudioEffectService.cs" />
     <Compile Include="Services\AudioEffects\AudioEffect.cs" />
     <Compile Include="Services\AudioEffects\AudioEffectSampleProvider.cs" />
+    <Compile Include="Services\AudioEffects\EchoAudioEffect.cs" />
+    <Compile Include="Services\AudioEffects\GainAudioEffect.cs" />
+    <Compile Include="Services\AudioEffects\PitchShiftAudioEffect.cs" />
     <Compile Include="Services\AudioEffects\ReverbAudioEffect.cs" />
     <Compile Include="Services\AudioRecordingService.cs" />
     <Compile Include="Services\FileBrowserService.cs" />

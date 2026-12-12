@@ -33,7 +33,7 @@ namespace DeadlockSoundRecorder
             string vpkEditPath = Path.GetFullPath(
                 ConfigManager.Instance.Config.VPKEditPath);
 
-            string compiledPath = Path.GetFullPath(Path.Combine(ConfigManager.Instance.Config.CSDKFolderPath, "game", "citadel_addons", packName));
+            string compiledPath = Path.GetFullPath(Path.Combine(ConfigManager.Instance.Config.CSDKFolderPath, "game", "citadel_addons", $"{packName}_processed"));
 
             string vpkName = AssignVpk(packName);
 
@@ -45,10 +45,23 @@ namespace DeadlockSoundRecorder
                 vpkName
             );
 
+            string destination000 = destination.Replace("_dir.vpk", "_000.vpk");
+
+            // Remove previous version, packer would add instead of override
+            if(File.Exists(destination))
+            {
+                File.Delete(destination);
+            }
+
+            if(File.Exists(destination000))
+            {
+                File.Delete(destination000);
+            }
+
             ProcessStartInfo startInfo = new ProcessStartInfo
             {
                 FileName = vpkEditPath,
-                Arguments = $"\"{compiledPath}\" --output \"{destination}\" --version 2",
+                Arguments = $"\"{compiledPath}\" --output \"{destination}\"",
                 UseShellExecute = false,
                 CreateNoWindow = true,
                 RedirectStandardError = true,

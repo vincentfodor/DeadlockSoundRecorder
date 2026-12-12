@@ -6,12 +6,6 @@ using System.Threading.Tasks;
 
 namespace DeadlockSoundRecorder.Controls
 {
-    public class EffectItem
-    {
-        public string Name { get; set; }
-        public string Value { get; set; }
-    }
-
     public class EffectChangedEventArgs : EventArgs
     {
         public Type effectType;
@@ -28,17 +22,10 @@ namespace DeadlockSoundRecorder.Controls
         {
             DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
 
-            DataSource = new List<EffectItem>
-            {
-                new EffectItem
-                {
-                    Name = "Reverb",
-                    Value = "Reverb"
-                }
-            };
-
-            DisplayMember = "Name";
-            ValueMember = "Value";
+            Items.Add("Reverb");
+            Items.Add("Echo");
+            Items.Add("Gain");
+            Items.Add("Pitch Shift");
 
             SelectedValueChanged += OnSelectedValueChanged;
         }
@@ -53,6 +40,15 @@ namespace DeadlockSoundRecorder.Controls
             {
                 case "Reverb":
                     effectType = typeof(Services.AudioEffects.ReverbAudioEffect);
+                    break;
+                case "Echo":
+                    effectType = typeof(Services.AudioEffects.EchoAudioEffect);
+                    break;
+                case "Gain":
+                    effectType = typeof(Services.AudioEffects.GainAudioEffect);
+                    break;
+                case "Pitch Shift":
+                    effectType = typeof(Services.AudioEffects.PitchShiftAudioEffect);
                     break;
                 default:
                     effectType = null;
