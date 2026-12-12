@@ -922,12 +922,17 @@ namespace DeadlockSoundRecorder.Tabs
             );
 
             if (string.IsNullOrEmpty(filePath))
+            {
                 return;
+            }
 
             string targetFilePath = Path.Combine(
                 currentSoundpack.FolderPath,
                 Path.ChangeExtension(currentFilePath, ".wav")
             );
+
+            customAudioPlayer.StopAndDisposePlayback();
+            customAudioPlayer.AudioFilePath = null;
 
             try
             {
