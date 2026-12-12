@@ -33,29 +33,63 @@ namespace DeadlockSoundRecorder.Tabs
             decompileButton.Enabled = File.Exists(vpkPath);
             openGameFolderButton.Enabled = Directory.Exists(gameFolderTextBox.Text);
 
+            microphoneSelect.SelectedValueChanged += MicrophoneSelect_SelectedValueChanged;
+            autoPlaySwitch.CheckedChanged += AutoPlaySwitch_CheckedChanged;
+
             this.mainForm = mainForm;
         }
 
+        private void AutoPlaySwitch_CheckedChanged(object sender, EventArgs e)
+        {
+            ConfigManager.Instance.Config.AutoPlayAudio = autoPlaySwitch.Checked;
+            ConfigManager.Instance.Save();
+        }
 
+        private void MicrophoneSelect_SelectedValueChanged(object sender, EventArgs e)
+        {
+            ConfigManager.Instance.Config.MicrophoneDeviceIndex = microphoneSelect.SelectedIndex;
+            ConfigManager.Instance.Save();
+        }
 
         private void gameFolderBrowseButton_Click(object sender, EventArgs e)
         {
             gameFolderTextBox.Text = PromptHelper.BrowseForFolder(gameFolderTextBox.Text);
+
+            ConfigManager.Instance.Config.GameFolderPath = gameFolderTextBox.Text;
+            ConfigManager.Instance.Save();
+
+            gameInfoFilePath = Path.Combine(gameFolderTextBox.Text, "game", "citadel", "gameinfo.gi");
+            vpkPath = Path.Combine(gameFolderTextBox.Text, "game", "citadel", "pak01_dir.vpk");
+
+            decompileButton.Enabled = File.Exists(vpkPath);
+            patchGameInfoButton.Enabled = File.Exists(gameInfoFilePath);
+            openGameFolderButton.Enabled = Directory.Exists(gameFolderTextBox.Text);
         }
 
         private void csdkFolderBrowseButton_Click(object sender, EventArgs e)
         {
             csdkFolderTextBox.Text = PromptHelper.BrowseForFolder(csdkFolderTextBox.Text);
+
+            ConfigManager.Instance.Config.CSDKFolderPath = csdkFolderTextBox.Text;
+            ConfigManager.Instance.Save();
+
+            mainForm.editorTab.PopulateSoundpacks();
         }
 
         private void vpkEditBrowseButton_Click(object sender, EventArgs e)
         {
             vpkEditTextBox.Text = PromptHelper.BrowseForFile(vpkEditTextBox.Text, "Executable files (*.exe)|*.exe", "Select VPK Edit");
+
+            ConfigManager.Instance.Config.VPKEditPath = vpkEditTextBox.Text;
+            ConfigManager.Instance.Save();
         }
 
         private void source2viewerBrowseButton_Click(object sender, EventArgs e)
         {
             source2viewerTextBox.Text = PromptHelper.BrowseForFile(source2viewerTextBox.Text, "Executable files (*.exe)|*.exe", "Select Source 2 Viewer");
+
+            ConfigManager.Instance.Config.Source2ViewerPath = source2viewerTextBox.Text;
+            ConfigManager.Instance.Save();
         }
 
         private void LoadSettings()
@@ -72,28 +106,7 @@ namespace DeadlockSoundRecorder.Tabs
             source2viewerTextBox.Text = ConfigManager.Instance.Config.Source2ViewerPath;
             csdkFolderTextBox.Text = ConfigManager.Instance.Config.CSDKFolderPath;
             microphoneSelect.SelectedIndex = ConfigManager.Instance.Config.MicrophoneDeviceIndex;
-        }
-
-        private void saveSettingsButton_Click(object sender, EventArgs e)
-        {
-            var config = ConfigManager.Instance.Config;
-
-            config.GameFolderPath = gameFolderTextBox.Text;
-            config.VPKEditPath = vpkEditTextBox.Text;
-            config.Source2ViewerPath = source2viewerTextBox.Text;
-            config.CSDKFolderPath = csdkFolderTextBox.Text;
-            config.MicrophoneDeviceIndex = microphoneSelect.SelectedIndex;
-
-            gameInfoFilePath = Path.Combine(gameFolderTextBox.Text, "game", "citadel", "gameinfo.gi");
-            vpkPath = Path.Combine(gameFolderTextBox.Text, "game", "citadel", "pak01_dir.vpk");
-
-            decompileButton.Enabled = File.Exists(vpkPath);
-            patchGameInfoButton.Enabled = File.Exists(gameInfoFilePath);
-            openGameFolderButton.Enabled = Directory.Exists(gameFolderTextBox.Text);
-
-            ConfigManager.Instance.Save();
-
-            MessageBox.Show("Settings saved!");
+            autoPlaySwitch.Checked = ConfigManager.Instance.Config.AutoPlayAudio;
         }
 
         private async void decompileButton_Click(object sender, EventArgs e)
@@ -163,7 +176,12 @@ namespace DeadlockSoundRecorder.Tabs
                     return;
                 }
 
-                string insertion = "\r\n\t\t\tGame\t\t\tcitadel/addons";
+                string insertion =
+                    "\r\n\t\t\tGame\t\t\tcitadel/addons" +
+                    "\r\n\t\t\tMod\t\t\tcitadel" +
+                    "\r\n\t\t\tWrite\t\t\tcitadel" +
+                    "\r\n\t\t\tMod\t\t\tcore" +
+                    "\r\n\t\t\tWrite\t\t\tcore";
 
                 content = content.Insert(openingBrace + 1, insertion);
 

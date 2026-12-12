@@ -1,6 +1,10 @@
-﻿using System;
+﻿using DeadlockSoundRecorder.Models;
+using DeadlockSoundRecorder.Services.AudioEffects;
+using NAudio.Wave;
+using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -14,6 +18,7 @@ namespace DeadlockSoundRecorder.Services
         {
             try
             {
+                await ProcessFiles(packName);
                 await Compiler.Compile(packName, dialog);
                 await Packer.Pack(packName, dialog);
 
@@ -39,6 +44,144 @@ namespace DeadlockSoundRecorder.Services
                 Debug.WriteLine(ex.Message);
                 return false;
             }
+        }
+
+
+
+        private async Task<bool> ProcessFiles(string packName)
+        {
+            string packPath = Path.GetFullPath(
+                Path.Combine(
+                    ConfigManager.Instance.Config.CSDKFolderPath,
+                    "content",
+                    "citadel_addons",
+                    packName
+                )
+            );
+
+            string processedPath = Path.GetFullPath(
+                Path.Combine(
+                    ConfigManager.Instance.Config.CSDKFolderPath,
+                    "content",
+                    "citadel_addons"
+                )
+            );
+
+            string targetPath = Path.Combine(processedPath, $"{packName}_processed");
+
+            if (!Directory.Exists(packPath))
+                return false;
+
+            if(Directory.Exists(targetPath))
+            {
+                Directory.Delete(targetPath, true);
+            }
+
+            Directory.CreateDirectory(targetPath);
+
+            try
+            {
+                var soundpack = new Soundpack(packName, new List<SoundpackFile>(), packPath)
+                {
+                    FolderPath = packPath
+                };
+
+                AudioEffectService.Instance.LoadSoundpack(soundpack);
+
+                // Retrieve files recursively.
+                string[] filePaths = Directory.GetFiles(
+                    packPath,
+                    "*",
+                    SearchOption.AllDirectories
+                );
+
+                foreach (string filePath in filePaths)
+                {
+                    // Preserve the relative directory structure.
+                    string relativePath = GetRelativePath(
+                        packPath,
+                        filePath
+                    );
+
+                    string outputFilePath = Path.Combine(
+                        targetPath,
+                        relativePath
+                    );
+
+                    // Ensure the destination directory exists.
+                    Directory.CreateDirectory(
+                        Path.GetDirectoryName(outputFilePath)
+                    );
+
+                    // Skip effects.json.
+                    if (Path.GetFileName(filePath).Equals(
+                        "effects.json",
+                        StringComparison.OrdinalIgnoreCase))
+                    {
+                        continue;
+                    }
+
+                    string extension = Path.GetExtension(filePath);
+
+                    // Copy unsupported files unchanged.
+                    if (!new[] { ".wav", ".mp3", ".aiff", ".aif" }
+                        .Contains(extension, StringComparer.OrdinalIgnoreCase))
+                    {
+                        File.Copy(filePath, outputFilePath, true);
+                        continue;
+                    }
+
+                    await Task.Run(() =>
+                    {
+                        using (var reader = new AudioFileReader(filePath))
+                        {
+                            var effectChains =
+                                AudioEffectService.Instance.CreateEffectChainsForFile(
+                                    filePath,
+                                    reader.WaveFormat.Channels
+                                );
+
+                            var effectProvider = new AudioEffectSampleProvider(
+                                reader,
+                                effectChains
+                            );
+
+                            // Export processed audio as WAV.
+                            string wavOutputPath = Path.ChangeExtension(
+                                outputFilePath,
+                                ".wav"
+                            );
+
+                            WaveFileWriter.CreateWaveFile16(
+                                wavOutputPath,
+                                effectProvider
+                            );
+                        }
+                    });
+                }
+
+                return true;
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine(ex);
+                return false;
+            }
+        }
+
+        private string GetRelativePath(string basePath, string filePath)
+        {
+            Uri baseUri = new Uri(
+                basePath.TrimEnd(Path.DirectorySeparatorChar) +
+                Path.DirectorySeparatorChar
+            );
+
+            Uri fileUri = new Uri(filePath);
+
+            return Uri.UnescapeDataString(
+                baseUri.MakeRelativeUri(fileUri).ToString()
+                    .Replace('/', Path.DirectorySeparatorChar)
+            );
         }
     }
 }

@@ -37,7 +37,7 @@ namespace DeadlockSoundRecorder
                 Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "compiled"));
 
             string packPath = Path.GetFullPath(
-                Path.Combine(ConfigManager.Instance.Config.CSDKFolderPath, "content", "citadel_addons", packName));
+                Path.Combine(ConfigManager.Instance.Config.CSDKFolderPath, "content", "citadel_addons", $"{packName}_processed"));
 
             Directory.CreateDirectory(outputPath);
 

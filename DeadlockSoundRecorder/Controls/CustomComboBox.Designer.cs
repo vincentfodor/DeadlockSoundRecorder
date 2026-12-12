@@ -7,19 +7,6 @@
         /// </summary>
         private System.ComponentModel.IContainer components = null;
 
-        /// <summary> 
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
-        protected override void Dispose(bool disposing)
-        {
-            if (disposing && (components != null))
-            {
-                components.Dispose();
-            }
-            base.Dispose(disposing);
-        }
-
         #region Component Designer generated code
 
         /// <summary> 
@@ -29,12 +16,14 @@
         private void InitializeComponent()
         {
             this.panel = new System.Windows.Forms.Panel();
+            this.placeholderLabel = new System.Windows.Forms.Label();
             this.comboBox = new DeadlockSoundRecorder.Controls.BorderlessComboBox();
             this.panel.SuspendLayout();
             this.SuspendLayout();
             // 
             // panel
             // 
+            this.panel.Controls.Add(this.placeholderLabel);
             this.panel.Controls.Add(this.comboBox);
             this.panel.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panel.Location = new System.Drawing.Point(0, 0);
@@ -43,6 +32,14 @@
             this.panel.Padding = new System.Windows.Forms.Padding(4);
             this.panel.Size = new System.Drawing.Size(207, 30);
             this.panel.TabIndex = 0;
+            // 
+            // placeholderLabel
+            // 
+            this.placeholderLabel.AutoSize = true;
+            this.placeholderLabel.Location = new System.Drawing.Point(7, 9);
+            this.placeholderLabel.Name = "placeholderLabel";
+            this.placeholderLabel.Size = new System.Drawing.Size(0, 13);
+            this.placeholderLabel.TabIndex = 1;
             // 
             // comboBox
             // 
@@ -64,6 +61,7 @@
             this.Name = "CustomComboBox";
             this.Size = new System.Drawing.Size(207, 30);
             this.panel.ResumeLayout(false);
+            this.panel.PerformLayout();
             this.ResumeLayout(false);
 
         }
@@ -72,5 +70,6 @@
 
         private System.Windows.Forms.Panel panel;
         private BorderlessComboBox comboBox;
+        private System.Windows.Forms.Label placeholderLabel;
     }
 }

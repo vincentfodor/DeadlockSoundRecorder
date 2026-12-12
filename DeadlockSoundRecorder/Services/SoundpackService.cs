@@ -20,6 +20,7 @@ namespace DeadlockSoundRecorder.Services
             {
                 List<Soundpack> soundpacks = Directory
                     .EnumerateDirectories(basePath)
+                    .Where(dir => !Path.GetFileName(dir).EndsWith("_processed", StringComparison.OrdinalIgnoreCase))
                     .Select(dir => new Soundpack(Path.GetFileName(dir), new List<SoundpackFile>(), dir))
                     .ToList();
 
