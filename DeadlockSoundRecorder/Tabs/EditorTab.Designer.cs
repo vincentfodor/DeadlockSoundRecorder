@@ -33,11 +33,8 @@
             this.object_a47f5b7b_0687_4ec4_afdc_ee35129006a8 = new System.Windows.Forms.UserControl();
             this.gainLabel = new System.Windows.Forms.Label();
             this.filesTreeViewInfoLabel = new System.Windows.Forms.Label();
-            this.effectsLabel = new System.Windows.Forms.Label();
-            this.effectControlsPanel = new System.Windows.Forms.TableLayoutPanel();
-            this.effectsPanel = new System.Windows.Forms.FlowLayoutPanel();
+            this.effectsRack = new DeadlockSoundRecorder.Controls.EffectsRack();
             this.chooseFileButton = new DeadlockSoundRecorder.Controls.CustomButton();
-            this.effectComboBox = new DeadlockSoundRecorder.Controls.EffectComboBox();
             this.gainSlider = new DeadlockSoundRecorder.Controls.CustomSlider();
             this.deleteSelectedButton = new DeadlockSoundRecorder.Controls.CustomButton();
             this.isLoopedSwitch = new DeadlockSoundRecorder.Controls.CustomSwitch();
@@ -97,40 +94,15 @@
             this.filesTreeViewInfoLabel.Text = "Set the game folder and decompile sources in the settings to load audio files";
             this.filesTreeViewInfoLabel.TextAlign = System.Drawing.ContentAlignment.TopCenter;
             // 
-            // effectsLabel
+            // effectsRack
             // 
-            this.effectsLabel.AutoSize = true;
-            this.effectsLabel.Location = new System.Drawing.Point(298, 293);
-            this.effectsLabel.Name = "effectsLabel";
-            this.effectsLabel.Size = new System.Drawing.Size(43, 13);
-            this.effectsLabel.TabIndex = 41;
-            this.effectsLabel.Text = "Effects:";
-            // 
-            // effectControlsPanel
-            // 
-            this.effectControlsPanel.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.effectsRack.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.effectControlsPanel.ColumnCount = 3;
-            this.effectControlsPanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 33.33333F));
-            this.effectControlsPanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 33.33333F));
-            this.effectControlsPanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 33.33333F));
-            this.effectControlsPanel.Location = new System.Drawing.Point(301, 388);
-            this.effectControlsPanel.Name = "effectControlsPanel";
-            this.effectControlsPanel.RowCount = 1;
-            this.effectControlsPanel.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
-            this.effectControlsPanel.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
-            this.effectControlsPanel.Size = new System.Drawing.Size(628, 100);
-            this.effectControlsPanel.TabIndex = 46;
-            // 
-            // effectsPanel
-            // 
-            this.effectsPanel.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.effectsPanel.Location = new System.Drawing.Point(301, 344);
-            this.effectsPanel.Margin = new System.Windows.Forms.Padding(0);
-            this.effectsPanel.Name = "effectsPanel";
-            this.effectsPanel.Size = new System.Drawing.Size(628, 38);
-            this.effectsPanel.TabIndex = 47;
+            this.effectsRack.Enabled = false;
+            this.effectsRack.Location = new System.Drawing.Point(301, 286);
+            this.effectsRack.Name = "effectsRack";
+            this.effectsRack.Size = new System.Drawing.Size(628, 200);
+            this.effectsRack.TabIndex = 49;
             // 
             // chooseFileButton
             // 
@@ -149,25 +121,6 @@
             this.chooseFileButton.Text = "Choose File";
             this.chooseFileButton.UseVisualStyleBackColor = false;
             this.chooseFileButton.Click += new System.EventHandler(this.chooseFileButton_Click);
-            // 
-            // effectComboBox
-            // 
-            this.effectComboBox.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.effectComboBox.DataSource = null;
-            this.effectComboBox.DisplayMember = "";
-            this.effectComboBox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.effectComboBox.Enabled = false;
-            this.effectComboBox.Location = new System.Drawing.Point(301, 310);
-            this.effectComboBox.Margin = new System.Windows.Forms.Padding(0);
-            this.effectComboBox.Name = "effectComboBox";
-            this.effectComboBox.PlaceholderText = "";
-            this.effectComboBox.SelectedIndex = -1;
-            this.effectComboBox.SelectedItem = null;
-            this.effectComboBox.SelectedValue = null;
-            this.effectComboBox.Size = new System.Drawing.Size(628, 30);
-            this.effectComboBox.TabIndex = 45;
-            this.effectComboBox.ValueMember = "";
             // 
             // gainSlider
             // 
@@ -336,7 +289,7 @@
             this.filesTreeView.ScrollBarTrackColor = System.Drawing.Color.FromArgb(((int)(((byte)(40)))), ((int)(((byte)(40)))), ((int)(((byte)(40)))));
             this.filesTreeView.ScrollBarWidth = 12;
             this.filesTreeView.SelectedNode = null;
-            this.filesTreeView.Size = new System.Drawing.Size(283, 407);
+            this.filesTreeView.Size = new System.Drawing.Size(283, 443);
             this.filesTreeView.TabIndex = 29;
             this.filesTreeView.TreeBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(40)))), ((int)(((byte)(40)))), ((int)(((byte)(40)))));
             this.filesTreeView.TreeForeColor = System.Drawing.Color.White;
@@ -345,11 +298,8 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.Controls.Add(this.effectsRack);
             this.Controls.Add(this.chooseFileButton);
-            this.Controls.Add(this.effectsPanel);
-            this.Controls.Add(this.effectControlsPanel);
-            this.Controls.Add(this.effectComboBox);
-            this.Controls.Add(this.effectsLabel);
             this.Controls.Add(this.filesTreeViewInfoLabel);
             this.Controls.Add(this.gainSlider);
             this.Controls.Add(this.deleteSelectedButton);
@@ -366,7 +316,7 @@
             this.Controls.Add(this.originalMediaPlayerLabel);
             this.Name = "EditorTab";
             this.Padding = new System.Windows.Forms.Padding(4);
-            this.Size = new System.Drawing.Size(939, 498);
+            this.Size = new System.Drawing.Size(939, 534);
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -388,10 +338,7 @@
         private Controls.CustomButton deleteSelectedButton;
         private Controls.CustomSlider gainSlider;
         private System.Windows.Forms.Label filesTreeViewInfoLabel;
-        private System.Windows.Forms.Label effectsLabel;
-        private Controls.EffectComboBox effectComboBox;
-        private System.Windows.Forms.TableLayoutPanel effectControlsPanel;
-        private System.Windows.Forms.FlowLayoutPanel effectsPanel;
         private Controls.CustomButton chooseFileButton;
+        private Controls.EffectsRack effectsRack;
     }
 }

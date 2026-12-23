@@ -4,13 +4,14 @@ using DeadlockSoundRecorder.Models;
 using DeadlockSoundRecorder.Services;
 using DeadlockSoundRecorder.Services.AudioEffects;
 using NAudio.Wave;
+using Newtonsoft.Json.Linq;
 using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
+using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using System.Threading;
 
 namespace DeadlockSoundRecorder.Controls
 {
@@ -56,6 +57,10 @@ namespace DeadlockSoundRecorder.Controls
         private TimeSpan _audioDuration = TimeSpan.Zero;
 
         private const float MinimumTrimDurationSeconds = 0.01f;
+
+        public AudioEffectService AudioEffectService = AudioEffectService.Instance;
+
+        public AudioEffectPresetService AudioEffectPresetService;
 
         /// <summary>
         /// Limits playback to the selected trim end.
@@ -202,32 +207,8 @@ namespace DeadlockSoundRecorder.Controls
                 StopAndDisposePlayback();
 
                 _audioFilePath = value;
-                _progress = 0;
-                _waveformSamples = Array.Empty<float>();
 
-                _audioDuration = TimeSpan.Zero;
-
-                _trimStartPosition = 0f;
-                _trimEndPosition = 1f;
-
-                _activeTrimHandle = TrimHandle.None;
-
-                waveFormPanel.Invalidate();
-
-                if (!string.IsNullOrEmpty(value))
-                {
-                    _ = LoadWaveformAsync();
-                    _ = AnalyzeLoudnessAsync();
-                }
-                else
-                {
-                    _waveformMin = Array.Empty<float>();
-                    _waveformMax = Array.Empty<float>();
-
-                    playButton.Enabled = false;
-
-                    UpdateStatusLabel();
-                }
+                Refresh(value);
             }
         }
 
@@ -264,13 +245,13 @@ namespace DeadlockSoundRecorder.Controls
             _playbackTimer.Interval = 30;
             _playbackTimer.Tick += PlaybackTimer_Tick;
 
-            AudioEffectService.Instance.EffectControlChanged +=
+            AudioEffectService.EffectControlChanged +=
                 AudioEffectService_EffectControlChanged;
 
-            AudioEffectService.Instance.EffectAdded +=
+            AudioEffectService.EffectAdded +=
                 AudioEffectService_EffectAdded;
 
-            AudioEffectService.Instance.EffectRemoved +=
+            AudioEffectService.EffectRemoved +=
                 AudioEffectService_EffectRemoved;
 
             Disposed += (s, e) =>
@@ -282,15 +263,45 @@ namespace DeadlockSoundRecorder.Controls
                 _effectChains = null;
                 _effectProvider = null;
 
-                AudioEffectService.Instance.EffectControlChanged -=
+                AudioEffectService.EffectControlChanged -=
                     AudioEffectService_EffectControlChanged;
 
-                AudioEffectService.Instance.EffectAdded -=
+                AudioEffectService.EffectAdded -=
                     AudioEffectService_EffectAdded;
 
-                AudioEffectService.Instance.EffectRemoved -=
+                AudioEffectService.EffectRemoved -=
                     AudioEffectService_EffectRemoved;
             };
+        }
+
+        public void Refresh(string filePath = null)
+        {
+            _progress = 0;
+            _waveformSamples = Array.Empty<float>();
+
+            _audioDuration = TimeSpan.Zero;
+
+            _trimStartPosition = 0f;
+            _trimEndPosition = 1f;
+
+            _activeTrimHandle = TrimHandle.None;
+
+            waveFormPanel.Invalidate();
+
+            if (!string.IsNullOrEmpty(filePath ?? AudioFilePath))
+            {
+                _ = LoadWaveformAsync();
+                _ = AnalyzeLoudnessAsync();
+            }
+            else
+            {
+                _waveformMin = Array.Empty<float>();
+                _waveformMax = Array.Empty<float>();
+
+                playButton.Enabled = false;
+
+                UpdateStatusLabel();
+            }
         }
 
         private void OnTrimSelectionChanged()
@@ -630,7 +641,7 @@ namespace DeadlockSoundRecorder.Controls
             UpdatePlayButton();
         }
 
-        private void EnsurePlaybackInitialized()
+        public void EnsurePlaybackInitialized()
         {
             if (_audioReader != null && _waveOut != null)
                 return;
@@ -639,14 +650,15 @@ namespace DeadlockSoundRecorder.Controls
 
             _audioDuration = _audioReader.TotalTime;
 
-            // Recreate the effect chains.
-            // This creates fresh effect instances and clears their internal
-            // delay buffers, including the echo effect's history.
-            _effectChains =
-                AudioEffectService.Instance.CreateEffectChainsForFile(
-                    AudioFilePath,
-                    _audioReader.WaveFormat.Channels
-                );
+            _effectChains = Array.Empty<AudioEffect[]>();
+                
+            if (AudioEffectPresetService != null)
+            {
+                _effectChains = AudioEffectPresetService.CreateEffectChainsForPreset(_audioReader.WaveFormat.Channels);
+            } else
+            {
+                _effectChains = AudioEffectService.CreateEffectChainsForFile(AudioFilePath, _audioReader.WaveFormat.Channels);
+            }
 
             // Rebuild the provider using the fresh effect instances.
             var trimmedProvider = new TrimEndSampleProvider(
@@ -894,7 +906,7 @@ namespace DeadlockSoundRecorder.Controls
                     using (var reader = new AudioFileReader(filePath))
                     {
                         var effectChains =
-                            AudioEffectService.Instance.CreateEffectChainsForFile(
+                            AudioEffectService.CreateEffectChainsForFile(
                                 filePath,
                                 reader.WaveFormat.Channels);
 

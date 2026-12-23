@@ -130,6 +130,13 @@
       <SubType>UserControl</SubType>
     </Compile>
     <Compile Include="Controls\EffectComboBox.cs" />
+    <Compile Include="Controls\EffectsRack.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controls\EffectsRack.Designer.cs">
+      <DependentUpon>EffectsRack.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\PresetComboBox.cs" />
     <Compile Include="Controls\RoundedButton.cs">
       <SubType>Component</SubType>
     </Compile>
@@ -161,10 +168,12 @@
       <DependentUpon>ProcessOutputDialog.cs</DependentUpon>
     </Compile>
     <Compile Include="Models\AudioEffectConfig.cs" />
+    <Compile Include="Models\AudioEffectPreset.cs" />
     <Compile Include="Models\Soundpack.cs" />
     <Compile Include="Models\SoundpackFile.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Services\AudioEffectPresetService.cs" />
     <Compile Include="Services\AudioEffectService.cs" />
     <Compile Include="Services\AudioEffects\AudioEffect.cs" />
     <Compile Include="Services\AudioEffects\AudioEffectSampleProvider.cs" />
@@ -189,6 +198,12 @@
     <Compile Include="Tabs\SettingsTab.Designer.cs">
       <DependentUpon>SettingsTab.cs</DependentUpon>
     </Compile>
+    <Compile Include="Tabs\VoicesTab.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Tabs\VoicesTab.Designer.cs">
+      <DependentUpon>VoicesTab.cs</DependentUpon>
+    </Compile>
     <EmbeddedResource Include="Controls\AudioPlayer.resx">
       <DependentUpon>AudioPlayer.cs</DependentUpon>
     </EmbeddedResource>
@@ -197,6 +212,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Controls\CustomTextbox.resx">
       <DependentUpon>CustomTextbox.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controls\EffectsRack.resx">
+      <DependentUpon>EffectsRack.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\MainForm.resx">
       <DependentUpon>MainForm.cs</DependentUpon>
@@ -219,6 +237,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Tabs\SettingsTab.resx">
       <DependentUpon>SettingsTab.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Tabs\VoicesTab.resx">
+      <DependentUpon>VoicesTab.cs</DependentUpon>
     </EmbeddedResource>
     <None Include="Licenses\LICENSE-Source2Viewer" />
     <None Include="Licenses\LICENSE-VPKEdit" />

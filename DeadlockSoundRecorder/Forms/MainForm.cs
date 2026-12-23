@@ -23,6 +23,7 @@ namespace DeadlockSoundRecorder
 
         public EditorTab editorTab;
         public SettingsTab settingsTab;
+        public VoicesTab voicesTab;
 
         public MainForm()
         {
@@ -35,6 +36,11 @@ namespace DeadlockSoundRecorder
                 Title = "Editor"
             };
 
+            CustomTabPage voicesTabPage = new CustomTabPage()
+            {
+                Title = "Voices"
+            };
+
             CustomTabPage settingsTabPage = new CustomTabPage()
             {
                 Title = "Settings"
@@ -45,15 +51,22 @@ namespace DeadlockSoundRecorder
                 Dock = DockStyle.Fill
             };
 
+            voicesTab = new VoicesTab()
+            {
+                Dock = DockStyle.Fill
+            };
+
             settingsTab = new SettingsTab(this)
             {
                 Dock = DockStyle.Fill
             };
 
             editorTabPage.Controls.Add(editorTab);
+            voicesTabPage.Controls.Add(voicesTab);
             settingsTabPage.Controls.Add(settingsTab);
 
             customTabs.AddTab(editorTabPage);
+            customTabs.AddTab(voicesTabPage);
             customTabs.AddTab(settingsTabPage);
 
             this.KeyPreview = true;

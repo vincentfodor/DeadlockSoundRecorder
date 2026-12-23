@@ -128,7 +128,7 @@ namespace DeadlockSoundRecorder.Services
             return audioEffectsFileConfig;
         }
 
-        public void AppendEffect(AudioEffect effect)
+        public void AppendEffect(AudioEffect effect, List<AudioEffectControlConfig> controlConfigs = null)
         {
             var fileConfig = CurrentConfig.files
                .FirstOrDefault(v => v.FilePath == RelativeCurrentFilePath);
@@ -165,6 +165,11 @@ namespace DeadlockSoundRecorder.Services
                 ControlConfigs = new List<AudioEffectControlConfig>(),
                 Order = nextOrder
             };
+
+            if (controlConfigs != null)
+            {
+                effectConfig.ControlConfigs = controlConfigs;
+            }
 
             fileConfig.Effects.Add(effectConfig);
 
