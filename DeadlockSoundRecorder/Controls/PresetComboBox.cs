@@ -20,6 +20,8 @@ namespace DeadlockSoundRecorder.Controls
 
     public class PresetComboBox : CustomComboBox
     {
+        public bool HasEmptyOption { get; set; } = false;
+
         public PresetComboBox()
         {
             DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
@@ -40,7 +42,14 @@ namespace DeadlockSoundRecorder.Controls
         {
             AudioEffectPresetService.Instance.LoadPresets();
 
-            DataSource = AudioEffectPresetService.Instance.Config.Presets.Select(v => v.Name).ToList();
+            List<string> options = AudioEffectPresetService.Instance.Config.Presets.Select(v => v.Name).ToList();
+
+            if (HasEmptyOption)
+            {
+                options.Insert(0, "None");
+            }
+
+            DataSource = options;
         }
     }
 }

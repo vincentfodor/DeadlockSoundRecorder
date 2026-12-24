@@ -33,11 +33,11 @@ namespace DeadlockSoundRecorder.Services
 
         private string _presetsConfigFile => Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "presets.json");
 
-        public event Action<string, string, string, object> EffectControlChanged;
+        public event Action<AudioEffectPreset, string, string, object> EffectControlChanged;
 
         public event Action<AudioEffectPreset, AudioEffectConfig> EffectAdded;
 
-        public event Action<string, AudioEffectConfig> EffectRemoved;
+        public event Action<AudioEffectPreset, AudioEffectConfig> EffectRemoved;
 
         public AudioEffectPresetService()
         {
@@ -133,7 +133,7 @@ namespace DeadlockSoundRecorder.Services
                 throw new Exception($"CurrentEffectName is missing");
             }
 
-            var preset = Config.Presets.Find(v => v.Name == CurrentPresetName);
+            var preset = GetPresetByName(CurrentPresetName);
 
             if (preset == null)
             {
@@ -172,6 +172,91 @@ namespace DeadlockSoundRecorder.Services
             EffectAdded?.Invoke(
                 preset,
                 effectConfig
+            );
+
+            Save();
+        }
+
+        public void RemoveEffect(AudioEffectConfig effectConfig)
+        {
+            if (effectConfig == null)
+            {
+                return;
+            }
+
+            if (CurrentPresetName == null)
+            {
+                throw new Exception($"CurrentEffectName is missing");
+            }
+
+            var preset = GetPresetByName(CurrentPresetName);
+
+            if (preset == null)
+            {
+                throw new Exception($"Preset {CurrentPresetName} not found");
+            }
+
+            preset.EffectConfigs.Remove(effectConfig);
+
+            EffectRemoved?.Invoke(
+                preset,
+                effectConfig
+            );
+
+            Save();
+        }
+
+        public void UpdateEffectControlValue(
+            AudioEffect effect,
+            AudioEffectControl control,
+            object value)
+        {
+            if (CurrentPresetName == null)
+            {
+                throw new Exception($"CurrentEffectName is missing");
+            }
+
+            var preset = Config.Presets.Find(v => v.Name == CurrentPresetName);
+
+            if (preset == null)
+            {
+                throw new Exception($"Preset {CurrentPresetName} not found");
+            }
+
+            var effectConfig = preset.EffectConfigs
+                .FirstOrDefault(v => v.Name == effect.Name);
+
+            if (effectConfig == null)
+            {
+                effectConfig = new AudioEffectConfig()
+                {
+                    Name = effect.Name,
+                    ControlConfigs = new List<AudioEffectControlConfig>()
+                };
+
+                preset.EffectConfigs.Add(effectConfig);
+            }
+
+            var controlConfig = effectConfig.ControlConfigs
+                .FirstOrDefault(v => v.Name == control.Name);
+
+            if (controlConfig == null)
+            {
+                controlConfig = new AudioEffectControlConfig()
+                {
+                    Name = control.Name
+                };
+
+                effectConfig.ControlConfigs.Add(controlConfig);
+            }
+
+            controlConfig.Value = value;
+
+            EffectControlChanged?.Invoke(
+                preset,
+                effect.Name,
+                control.Name,
+                value
             );
 
             Save();

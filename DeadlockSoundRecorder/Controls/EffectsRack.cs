@@ -55,6 +55,8 @@ namespace DeadlockSoundRecorder.Controls
             UpdatePresetComboBoxVisibility();
 
             effectComboBox.EffectChanged += EffectComboBox_EffectChanged;
+
+            presetComboBox.LoadPresets();
         }
 
         private void UpdatePresetComboBoxVisibility()
@@ -185,6 +187,11 @@ namespace DeadlockSoundRecorder.Controls
             {
                 AudioEffectPreset preset = AudioEffectPresetService.GetPresetByName(AudioEffectPresetService.CurrentPresetName);
 
+                if (preset == null)
+                {
+                    return;
+                }
+
                 effects = preset.EffectConfigs;
             } else
             {
@@ -244,7 +251,13 @@ namespace DeadlockSoundRecorder.Controls
                 CurrentEffect = null;
             }
 
-            AudioEffectService.RemoveEffect(effectConfig);
+            if (AudioEffectPresetService != null)
+            {
+                AudioEffectPresetService.RemoveEffect(effectConfig);
+            } else
+            {
+                AudioEffectService.RemoveEffect(effectConfig);
+            }
 
             LoadEffects();
         }
@@ -402,7 +415,13 @@ namespace DeadlockSoundRecorder.Controls
                 value = slider.Value;
             }
 
-            AudioEffectService.UpdateEffectControlValue(CurrentEffect, control, value);
+            if (AudioEffectPresetService != null)
+            {
+                AudioEffectPresetService.UpdateEffectControlValue(CurrentEffect, control, value);
+            } else
+            {
+                AudioEffectService.UpdateEffectControlValue(CurrentEffect, control, value);
+            }
 
             return;
         }

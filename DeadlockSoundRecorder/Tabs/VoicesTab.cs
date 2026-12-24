@@ -37,9 +37,9 @@ namespace DeadlockSoundRecorder.Tabs
 
             voiceComboBox.LoadPresets();
 
-            if (AudioEffectPresetService.Instance.Config.Presets.Count > 0)
+            if (audioEffectPresetService.Config.Presets.Count > 0)
             {
-                AudioEffectPreset firstPreset = AudioEffectPresetService.Instance.Config.Presets[0];
+                AudioEffectPreset firstPreset = audioEffectPresetService.Config.Presets[0];
 
                 _currentPreset = firstPreset;
 
@@ -87,19 +87,19 @@ namespace DeadlockSoundRecorder.Tabs
         private void createVoiceButton_Click(object sender, EventArgs e)
         {
             string input = PromptDialog.Show(
-                "Create new pack",
-                "Enter pack name:",
-                "New Pack"
+                "Create new voice",
+                "Enter voice name:",
+                "New Voice"
             );
 
-            AudioEffectPreset existingPreset = AudioEffectPresetService.Instance.Config.Presets.Find(v => v.Name == input);
+            AudioEffectPreset existingPreset = audioEffectPresetService.Config.Presets.Find(v => v.Name == input);
 
             if (existingPreset != null)
             {
                 throw new Exception($"Preset ${input} already exists");
             }
 
-            AudioEffectPresetService.Instance.CreatePreset(input);
+            audioEffectPresetService.CreatePreset(input);
 
             voiceComboBox.LoadPresets();
         }
@@ -149,6 +149,21 @@ namespace DeadlockSoundRecorder.Tabs
                 recordButton.Enabled = true;
                 recordButton.Click += recordButton_Click;
             }
+        }
+
+        public void ToggleRecording()
+        {
+            recordButton.PerformClick();
+        }
+
+        private void renameButton_Click(object sender, EventArgs e)
+        {
+            // TODO: also update soundpacks
+        }
+
+        private void deleteButton_Click(object sender, EventArgs e)
+        {
+            // TODO: also update soundpacks
         }
     }
 }

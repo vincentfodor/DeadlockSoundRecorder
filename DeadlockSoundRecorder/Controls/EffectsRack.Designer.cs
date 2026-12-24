@@ -29,11 +29,11 @@
         private void InitializeComponent()
         {
             this.presetComboBoxLabel = new System.Windows.Forms.Label();
-            this.presetComboBox = new DeadlockSoundRecorder.Controls.PresetComboBox();
             this.effectsPanel = new System.Windows.Forms.FlowLayoutPanel();
             this.effectControlsPanel = new System.Windows.Forms.TableLayoutPanel();
-            this.effectComboBox = new DeadlockSoundRecorder.Controls.EffectComboBox();
             this.effectsLabel = new System.Windows.Forms.Label();
+            this.presetComboBox = new DeadlockSoundRecorder.Controls.PresetComboBox();
+            this.effectComboBox = new DeadlockSoundRecorder.Controls.EffectComboBox();
             this.SuspendLayout();
             // 
             // presetComboBoxLabel
@@ -45,23 +45,6 @@
             this.presetComboBoxLabel.Size = new System.Drawing.Size(34, 13);
             this.presetComboBoxLabel.TabIndex = 56;
             this.presetComboBoxLabel.Text = "Voice";
-            // 
-            // presetComboBox
-            // 
-            this.presetComboBox.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.presetComboBox.DataSource = null;
-            this.presetComboBox.DisplayMember = "";
-            this.presetComboBox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.presetComboBox.Location = new System.Drawing.Point(568, 17);
-            this.presetComboBox.Margin = new System.Windows.Forms.Padding(6, 0, 0, 6);
-            this.presetComboBox.Name = "presetComboBox";
-            this.presetComboBox.PlaceholderText = "";
-            this.presetComboBox.SelectedIndex = -1;
-            this.presetComboBox.SelectedItem = null;
-            this.presetComboBox.SelectedValue = null;
-            this.presetComboBox.Size = new System.Drawing.Size(136, 30);
-            this.presetComboBox.TabIndex = 55;
-            this.presetComboBox.ValueMember = "";
             // 
             // effectsPanel
             // 
@@ -90,6 +73,33 @@
             this.effectControlsPanel.Size = new System.Drawing.Size(704, 100);
             this.effectControlsPanel.TabIndex = 53;
             // 
+            // effectsLabel
+            // 
+            this.effectsLabel.AutoSize = true;
+            this.effectsLabel.Location = new System.Drawing.Point(-3, 0);
+            this.effectsLabel.Name = "effectsLabel";
+            this.effectsLabel.Size = new System.Drawing.Size(43, 13);
+            this.effectsLabel.TabIndex = 51;
+            this.effectsLabel.Text = "Effects:";
+            // 
+            // presetComboBox
+            // 
+            this.presetComboBox.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.presetComboBox.DataSource = null;
+            this.presetComboBox.DisplayMember = "";
+            this.presetComboBox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.presetComboBox.HasEmptyOption = true;
+            this.presetComboBox.Location = new System.Drawing.Point(568, 17);
+            this.presetComboBox.Margin = new System.Windows.Forms.Padding(6, 0, 0, 6);
+            this.presetComboBox.Name = "presetComboBox";
+            this.presetComboBox.PlaceholderText = "";
+            this.presetComboBox.SelectedIndex = -1;
+            this.presetComboBox.SelectedItem = null;
+            this.presetComboBox.SelectedValue = null;
+            this.presetComboBox.Size = new System.Drawing.Size(136, 30);
+            this.presetComboBox.TabIndex = 55;
+            this.presetComboBox.ValueMember = "";
+            // 
             // effectComboBox
             // 
             this.effectComboBox.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
@@ -108,15 +118,6 @@
             this.effectComboBox.Size = new System.Drawing.Size(562, 30);
             this.effectComboBox.TabIndex = 52;
             this.effectComboBox.ValueMember = "";
-            // 
-            // effectsLabel
-            // 
-            this.effectsLabel.AutoSize = true;
-            this.effectsLabel.Location = new System.Drawing.Point(-3, 0);
-            this.effectsLabel.Name = "effectsLabel";
-            this.effectsLabel.Size = new System.Drawing.Size(43, 13);
-            this.effectsLabel.TabIndex = 51;
-            this.effectsLabel.Text = "Effects:";
             // 
             // EffectsRack
             // 

@@ -60,7 +60,28 @@ namespace DeadlockSoundRecorder.Controls
 
         public AudioEffectService AudioEffectService = AudioEffectService.Instance;
 
-        public AudioEffectPresetService AudioEffectPresetService;
+        private AudioEffectPresetService _audioEffectPresetService;
+
+        public AudioEffectPresetService AudioEffectPresetService
+        {
+            get => _audioEffectPresetService;
+            set
+            {
+                _audioEffectPresetService = value;
+
+                if (value != null)
+                {
+                    _audioEffectPresetService.EffectAdded +=
+                        AudioEffectPresetService_EffectAdded;
+
+                    _audioEffectPresetService.EffectControlChanged +=
+                        AudioEffectPresetService_EffectControlChanged;
+
+                    _audioEffectPresetService.EffectRemoved +=
+                        AudioEffectPresetService_EffectRemoved;
+                }
+            }
+        }
 
         /// <summary>
         /// Limits playback to the selected trim end.
@@ -271,6 +292,18 @@ namespace DeadlockSoundRecorder.Controls
 
                 AudioEffectService.EffectRemoved -=
                     AudioEffectService_EffectRemoved;
+
+                if (_audioEffectPresetService != null)
+                {
+                    _audioEffectPresetService.EffectAdded -=
+                        AudioEffectPresetService_EffectAdded;
+
+                    _audioEffectPresetService.EffectControlChanged -=
+                        AudioEffectPresetService_EffectControlChanged;
+
+                    _audioEffectPresetService.EffectRemoved -=
+                        AudioEffectPresetService_EffectRemoved;
+                }
             };
         }
 
@@ -311,6 +344,38 @@ namespace DeadlockSoundRecorder.Controls
             TrimSelectionChanged?.Invoke(this, EventArgs.Empty);
         }
 
+        private void AudioEffectPresetService_EffectControlChanged(
+            AudioEffectPreset preset,
+            string effectName,
+            string controlName,
+            object value)
+        {
+            RefreshEffectControl(effectName, controlName, value);
+        }
+
+        private void AudioEffectPresetService_EffectAdded(
+            AudioEffectPreset preset,
+            AudioEffectConfig effectConfig)
+        {
+            if (effectConfig == null)
+                return;
+
+            if (_audioReader != null)
+                RebuildEffectPipeline();
+
+            _ = AnalyzeLoudnessAsync();
+        }
+
+        private void AudioEffectPresetService_EffectRemoved(
+            AudioEffectPreset preset,
+            AudioEffectConfig effectConfig)
+        {
+            if (_audioReader != null)
+                RebuildEffectPipeline();
+
+            _ = AnalyzeLoudnessAsync();
+        }
+
         private void AudioEffectService_EffectControlChanged(
             string filePath,
             string effectName,
@@ -320,21 +385,7 @@ namespace DeadlockSoundRecorder.Controls
             if (filePath != AudioFilePath)
                 return;
 
-            if (_effectChains == null)
-                return;
-
-            foreach (var chain in _effectChains)
-            {
-                foreach (var effect in chain)
-                {
-                    if (effect.Name != effectName)
-                        continue;
-
-                    effect.UpdateControl(controlName, value);
-                }
-            }
-
-            _ = AnalyzeLoudnessAsync();
+            RefreshEffectControl(effectName, controlName, value);
         }
 
         private void AudioEffectService_EffectAdded(
@@ -359,6 +410,25 @@ namespace DeadlockSoundRecorder.Controls
 
             if (_audioReader != null)
                 RebuildEffectPipeline();
+
+            _ = AnalyzeLoudnessAsync();
+        }
+
+        private void RefreshEffectControl(string effectName, string controlName, object value)
+        {
+            if (_effectChains == null)
+                return;
+
+            foreach (var chain in _effectChains)
+            {
+                foreach (var effect in chain)
+                {
+                    if (effect.Name != effectName)
+                        continue;
+
+                    effect.UpdateControl(controlName, value);
+                }
+            }
 
             _ = AnalyzeLoudnessAsync();
         }
@@ -652,9 +722,9 @@ namespace DeadlockSoundRecorder.Controls
 
             _effectChains = Array.Empty<AudioEffect[]>();
                 
-            if (AudioEffectPresetService != null)
+            if (_audioEffectPresetService != null)
             {
-                _effectChains = AudioEffectPresetService.CreateEffectChainsForPreset(_audioReader.WaveFormat.Channels);
+                _effectChains = _audioEffectPresetService.CreateEffectChainsForPreset(_audioReader.WaveFormat.Channels);
             } else
             {
                 _effectChains = AudioEffectService.CreateEffectChainsForFile(AudioFilePath, _audioReader.WaveFormat.Channels);
