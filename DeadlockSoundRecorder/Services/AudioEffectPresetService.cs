@@ -31,7 +31,7 @@ namespace DeadlockSoundRecorder.Services
 
         public string CurrentPresetName { get; set; }
 
-        private string _presetsConfigFile => Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "presets.json");
+        private readonly string _presetsConfigFile;
 
         public event Action<AudioEffectPreset, string, string, object> EffectControlChanged;
 
@@ -41,6 +41,15 @@ namespace DeadlockSoundRecorder.Services
 
         public AudioEffectPresetService()
         {
+            string appDataPath = Path.Combine(
+                Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
+                "DeadlockSoundRecorder"
+            );
+
+            Directory.CreateDirectory(appDataPath);
+
+            _presetsConfigFile = Path.Combine(appDataPath, "presets.json");
+
             LoadPresets();
         }
 
