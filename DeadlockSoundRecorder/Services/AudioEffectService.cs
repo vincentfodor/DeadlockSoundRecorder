@@ -31,6 +31,8 @@ namespace DeadlockSoundRecorder.Services
 
         public event Action<string, AudioEffectConfig> EffectAdded;
 
+        public event Action<string, AudioEffectPreset> PresetAdded;
+
         public event Action<string, AudioEffectConfig> EffectRemoved;
 
         public void LoadSoundpack(Soundpack soundpack)
@@ -181,6 +183,34 @@ namespace DeadlockSoundRecorder.Services
             Save();
         }
 
+        public void ApplyPreset(AudioEffectPreset preset)
+        {
+            var fileConfig = CurrentConfig.files
+               .FirstOrDefault(v => v.FilePath == RelativeCurrentFilePath);
+
+            if (fileConfig == null)
+            {
+                fileConfig = new AudioEffectsFileConfig()
+                {
+                    FilePath = RelativeCurrentFilePath,
+                    Effects = new List<AudioEffectConfig>(),
+                    PresetName = preset?.Name,
+                };
+
+                CurrentConfig.files.Add(fileConfig);
+            } else
+            {
+                fileConfig.PresetName = preset?.Name;
+            }
+
+            PresetAdded?.Invoke(
+                CurrentFilePath,
+                preset
+            );
+
+            Save();
+        }
+
         public void RemoveEffect(AudioEffectConfig effectConfig)
         {
             if(CurrentConfig == null || effectConfig == null)
@@ -214,8 +244,19 @@ namespace DeadlockSoundRecorder.Services
             var fileConfig = CurrentConfig?.files?
                 .FirstOrDefault(v => v.FilePath == relativeFilePath);
 
-            var effectConfigs = fileConfig?.Effects
-                ?? new List<AudioEffectConfig>();
+            var effectConfigs = new List<AudioEffectConfig>();
+
+            AudioEffectPreset preset = AudioEffectPresetService.Instance.GetPresetByName(fileConfig?.PresetName);
+
+            if (preset != null)
+            {
+                effectConfigs.AddRange(preset.EffectConfigs);
+            }
+
+            if (fileConfig?.Effects?.Count > 0)
+            {
+                effectConfigs.AddRange(fileConfig.Effects);
+            }
 
             var chains = new AudioEffect[channels][];
 

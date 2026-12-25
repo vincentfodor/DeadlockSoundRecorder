@@ -116,25 +116,6 @@ namespace DeadlockSoundRecorder.Services
             Save();
         }
 
-        public void ApplyPreset(string name)
-        {
-            AudioEffectPreset preset = GetPresetByName(name);
-
-            if (preset == null)
-            {
-                throw new Exception($"Preset {name} not found");
-            }
-
-            foreach (AudioEffectConfig audioEffectConfig in preset.EffectConfigs)
-            {
-                Type effectType = AudioEffectService.Instance.GetEffectTypeByName(audioEffectConfig.Name);
-
-                AudioEffect effect = (AudioEffect)Activator.CreateInstance(effectType);
-
-                AudioEffectService.Instance.AppendEffect(effect, audioEffectConfig.ControlConfigs);
-            }
-        }
-
         public void AppendEffect(AudioEffect effect, List<AudioEffectControlConfig> controlConfigs = null)
         {
             if (CurrentPresetName == null)

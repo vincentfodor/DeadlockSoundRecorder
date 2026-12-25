@@ -17,8 +17,6 @@ namespace DeadlockSoundRecorder.Tabs
 {
     public partial class VoicesTab : UserControl
     {
-        private AudioEffectPreset _currentPreset;
-
         private readonly string tempFilePath = Path.Combine(
                 Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
                 "DeadlockSoundRecorder",
@@ -29,33 +27,29 @@ namespace DeadlockSoundRecorder.Tabs
 
         private readonly AudioEffectService audioEffectService = new AudioEffectService();
 
-        private readonly AudioEffectPresetService audioEffectPresetService = new AudioEffectPresetService();
-
         public VoicesTab()
         {
             InitializeComponent();
 
             voiceComboBox.LoadPresets();
 
-            if (audioEffectPresetService.Config.Presets.Count > 0)
+            if (AudioEffectPresetService.Instance.Config.Presets.Count > 0)
             {
-                AudioEffectPreset firstPreset = audioEffectPresetService.Config.Presets[0];
+                AudioEffectPreset firstPreset = AudioEffectPresetService.Instance.Config.Presets[0];
 
-                _currentPreset = firstPreset;
-
-                audioEffectPresetService.CurrentPresetName = firstPreset.Name;
+                AudioEffectPresetService.Instance.CurrentPresetName = firstPreset.Name;
 
                 effectsRack.Enabled = true;
             }
 
             audioPlayer.AudioFilePath = tempFilePath;
             audioPlayer.AudioEffectService = audioEffectService;
-            audioPlayer.AudioEffectPresetService = audioEffectPresetService;
+            audioPlayer.AudioEffectPresetService = AudioEffectPresetService.Instance;
 
             audioEffectService.CurrentFilePath = tempFilePath;
 
             effectsRack.AudioEffectService = audioEffectService;
-            effectsRack.AudioEffectPresetService = audioEffectPresetService;
+            effectsRack.AudioEffectPresetService = AudioEffectPresetService.Instance;
             effectsRack.LoadEffects();
 
             voiceComboBox.PresetChanged += voiceComboBox_PresetChanged;
@@ -79,9 +73,7 @@ namespace DeadlockSoundRecorder.Tabs
 
             effectsRack.LoadEffects();
 
-            _currentPreset = preset;
-
-            audioEffectPresetService.CurrentPresetName = preset.Name;
+            AudioEffectPresetService.Instance.CurrentPresetName = preset.Name;
         }
 
         private void createVoiceButton_Click(object sender, EventArgs e)
@@ -92,14 +84,14 @@ namespace DeadlockSoundRecorder.Tabs
                 "New Voice"
             );
 
-            AudioEffectPreset existingPreset = audioEffectPresetService.Config.Presets.Find(v => v.Name == input);
+            AudioEffectPreset existingPreset = AudioEffectPresetService.Instance.Config.Presets.Find(v => v.Name == input);
 
             if (existingPreset != null)
             {
                 throw new Exception($"Preset ${input} already exists");
             }
 
-            audioEffectPresetService.CreatePreset(input);
+            AudioEffectPresetService.Instance.CreatePreset(input);
 
             voiceComboBox.LoadPresets();
         }

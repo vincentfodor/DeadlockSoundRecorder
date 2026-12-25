@@ -15,6 +15,7 @@ namespace DeadlockSoundRecorder.Models
     {
         public string FilePath { get; set; } = string.Empty;
         public List<AudioEffectConfig> Effects { get; set; } = new List<AudioEffectConfig>();
+        public string PresetName { get; set; } = string.Empty;
         public TimeSpan TrimStart { get; set; }
         public TimeSpan TrimEnd { get; set; }
     }

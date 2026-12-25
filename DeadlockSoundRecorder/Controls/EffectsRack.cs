@@ -46,6 +46,8 @@ namespace DeadlockSoundRecorder.Controls
             }
         }
 
+        public PresetComboBox PresetComboBox { get => presetComboBox; }
+
         public EffectsRack()
         {
             InitializeComponent();
@@ -55,6 +57,7 @@ namespace DeadlockSoundRecorder.Controls
             UpdatePresetComboBoxVisibility();
 
             effectComboBox.EffectChanged += EffectComboBox_EffectChanged;
+            presetComboBox.PresetChanged += PresetComboBox_PresetChanged;
 
             presetComboBox.LoadPresets();
         }
@@ -279,6 +282,13 @@ namespace DeadlockSoundRecorder.Controls
                     button.Variant = ButtonVariant.Secondary;
                 }
             }
+        }
+
+        private void PresetComboBox_PresetChanged(object sender, EventArgs e)
+        {
+            AudioEffectPreset preset = ((PresetChangedEventArgs)e).preset;
+
+            AudioEffectService.ApplyPreset(preset);
         }
 
         private void EffectComboBox_EffectChanged(object sender, EventArgs e)

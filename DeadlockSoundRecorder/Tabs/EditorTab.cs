@@ -59,6 +59,7 @@ namespace DeadlockSoundRecorder.Tabs
             gainSlider.ValueChanged += gainSlider_ValueChanged;
             isLoopedSwitch.CheckedChanged += isLoopedSwitch_CheckedChanged;
             customAudioPlayer.TrimSelectionChanged += CustomAudioPlayer_TrimSelectionChanged;
+            customAudioPlayer.AudioEffectPresetService = AudioEffectPresetService.Instance;
 
             gainSlider.Value = ConfigManager.Instance.Config.Gain;
 
@@ -474,10 +475,15 @@ namespace DeadlockSoundRecorder.Tabs
 
                     AudioEffectsFileConfig fileConfig = AudioEffectService.Instance.GetCurrentFileConfig();
 
-                    if(fileConfig != null && (fileConfig.TrimStart.Milliseconds > 0 || fileConfig.TrimEnd.Milliseconds > 0))
+                    if (fileConfig != null)
                     {
-                        customAudioPlayer.SetTrimRange(fileConfig.TrimStart, fileConfig.TrimEnd);
+                        if (fileConfig.TrimStart.Milliseconds > 0 || fileConfig.TrimEnd.Milliseconds > 0)
+                        {
+                            customAudioPlayer.SetTrimRange(fileConfig.TrimStart, fileConfig.TrimEnd);
+                        }
                     }
+
+                    effectsRack.PresetComboBox.SelectedItem = fileConfig?.PresetName ?? "None";
 
                     isUpdatingIsLoopedSwitch = true;
                     isLoopedSwitch.Checked = soundpackFile.IsLooped;
