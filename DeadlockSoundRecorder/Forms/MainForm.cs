@@ -23,6 +23,7 @@ namespace DeadlockSoundRecorder
 
         public EditorTab editorTab;
         public SettingsTab settingsTab;
+        public VoicesTab voicesTab;
 
         public MainForm()
         {
@@ -35,6 +36,11 @@ namespace DeadlockSoundRecorder
                 Title = "Editor"
             };
 
+            CustomTabPage voicesTabPage = new CustomTabPage()
+            {
+                Title = "Voices"
+            };
+
             CustomTabPage settingsTabPage = new CustomTabPage()
             {
                 Title = "Settings"
@@ -45,15 +51,22 @@ namespace DeadlockSoundRecorder
                 Dock = DockStyle.Fill
             };
 
+            voicesTab = new VoicesTab()
+            {
+                Dock = DockStyle.Fill
+            };
+
             settingsTab = new SettingsTab(this)
             {
                 Dock = DockStyle.Fill
             };
 
             editorTabPage.Controls.Add(editorTab);
+            voicesTabPage.Controls.Add(voicesTab);
             settingsTabPage.Controls.Add(settingsTab);
 
             customTabs.AddTab(editorTabPage);
+            customTabs.AddTab(voicesTabPage);
             customTabs.AddTab(settingsTabPage);
 
             this.KeyPreview = true;
@@ -62,20 +75,43 @@ namespace DeadlockSoundRecorder
             FormClosing += MainForm_FormClosing;
         }
 
-
-
         private void MainForm_KeyDown(object sender, KeyEventArgs e)
         {
-            if (e.KeyCode == Keys.F5)
+            switch (e.KeyCode)
             {
-                editorTab.ToggleRecording();
-                e.Handled = true;
-            }
+                case Keys.F5:
+                    switch (customTabs.SelectedIndex)
+                    {
+                        // Editor tab
+                        case 0:
+                            editorTab.ToggleRecording();
+                            e.Handled = true;
 
-            if (e.KeyCode == Keys.Delete)
-            {
-                editorTab.DeleteSelected();
-                e.Handled = true;
+                            break;
+
+                        // Voices Tab
+                        case 1:
+                            voicesTab.ToggleRecording();
+                            e.Handled = true;
+
+                            break;
+                    }
+
+                    break;
+
+                case Keys.Delete:
+                    switch (customTabs.SelectedIndex)
+                    {
+                        // Editor tab
+                        case 0:
+                            editorTab.DeleteSelected();
+                            e.Handled = true;
+
+                            break;
+                    }
+
+                    break;
+
             }
         }
 

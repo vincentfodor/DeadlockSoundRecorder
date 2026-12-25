@@ -11,6 +11,11 @@ namespace DeadlockSoundRecorder.Helpers
     {
         public static string GetRelativePath(string basePath, string filePath)
         {
+            if (string.IsNullOrEmpty(filePath))
+            {
+                return "";
+            }
+
             Uri baseUri = new Uri(
                 basePath.TrimEnd(Path.DirectorySeparatorChar) +
                 Path.DirectorySeparatorChar
