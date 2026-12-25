@@ -483,7 +483,7 @@ namespace DeadlockSoundRecorder.Tabs
                         }
                     }
 
-                    effectsRack.PresetComboBox.SelectedItem = fileConfig?.PresetName ?? "None";
+                    effectsRack.PresetComboBox.SelectedItem = !string.IsNullOrEmpty(fileConfig?.PresetName) ? fileConfig.PresetName : "None";
 
                     isUpdatingIsLoopedSwitch = true;
                     isLoopedSwitch.Checked = soundpackFile.IsLooped;
