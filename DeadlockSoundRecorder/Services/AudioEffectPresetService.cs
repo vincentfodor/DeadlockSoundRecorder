@@ -252,8 +252,8 @@ namespace DeadlockSoundRecorder.Services
             Save();
         }
 
-        public AudioEffect[][] CreateEffectChainsForPreset(int channels) {
-            AudioEffectPreset preset = GetPresetByName(CurrentPresetName);
+        public AudioEffect[][] CreateEffectChainsForPreset(string presetName, int channels) {
+            AudioEffectPreset preset = GetPresetByName(presetName);
 
             var effectConfigs = preset?.EffectConfigs
                 ?? new List<AudioEffectConfig>();

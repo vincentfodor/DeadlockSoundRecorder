@@ -7,6 +7,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -353,7 +354,10 @@ namespace DeadlockSoundRecorder.Controls
             }
         }
 
-        private void AppendEffectControl(AudioEffectControl control, AudioEffectControlConfig controlConfig = null)
+
+        private void AppendEffectControl(
+            AudioEffectControl control,
+            AudioEffectControlConfig controlConfig = null)
         {
             if (control == null)
             {
@@ -367,22 +371,100 @@ namespace DeadlockSoundRecorder.Controls
                 case "float":
                     controlInput = new CustomSlider
                     {
-                        // Order matters here because setter depend on each other, kinda ugly
                         Step = control.Step,
-                        Maximum = Convert.ToSingle(control.MaxValue),
                         Minimum = Convert.ToSingle(control.MinValue),
-                        // Ooof that conversion
-                        Value = controlConfig != null ? (float)Convert.ToDouble(controlConfig.Value) : Convert.ToSingle(control.DefaultValue ?? control.MinValue),
+                        Maximum = Convert.ToSingle(control.MaxValue),
+                        Value = controlConfig != null
+                            ? (float)Convert.ToDouble(controlConfig.Value)
+                            : Convert.ToSingle(
+                                control.DefaultValue ?? control.MinValue),
                         Dock = DockStyle.Fill,
                         Margin = new Padding(0, 0, 4, 0),
                         ValueSuffix = control.ValueSuffix,
                         TrackEndSubtract = 23
                     };
 
-                    ((CustomSlider)controlInput).ValueChanged += (v, e) => OnEffectControlValueChanged(v, e, control);
+                    ((CustomSlider)controlInput).ValueChanged +=
+                        (v, e) => OnEffectControlValueChanged(v, e, control);
+
                     break;
+
+                case "audio":
+                    var audioPanel = new Panel
+                    {
+                        Dock = DockStyle.Fill,
+                        Height = 32,
+                        Margin = new Padding(0, 0, 4, 0)
+                    };
+
+                    string selectedFile = controlConfig?.Value?.ToString()
+                        ?? control.DefaultValue?.ToString()
+                        ?? string.Empty;
+
+                    var fileTextBox = new CustomTextbox
+                    {
+                        Text = selectedFile,
+                        Enabled = false,
+                        Dock = DockStyle.Fill,
+                        BackColor = AppColors.Background,
+                        ForeColor = AppColors.TextPrimary,
+                        BorderStyle = BorderStyle.FixedSingle
+                    };
+
+                    var browseButton = new CustomButton
+                    {
+                        Text = "Browse",
+                        Dock = DockStyle.Right,
+                        Width = 75,
+                    };
+
+                    browseButton.FlatAppearance.BorderSize = 0;
+
+                    browseButton.Click += (sender, e) =>
+                    {
+                        using (var dialog = new OpenFileDialog())
+                        {
+                            dialog.Title = "Select Carrier Audio";
+                            dialog.Filter =
+                                "Audio Files (*.wav;*.mp3)|*.wav;*.mp3|" +
+                                "WAV Files (*.wav)|*.wav|" +
+                                "MP3 Files (*.mp3)|*.mp3|" +
+                                "All Files (*.*)|*.*";
+
+                            dialog.CheckFileExists = true;
+                            dialog.Multiselect = false;
+
+                            if (File.Exists(fileTextBox.Text))
+                            {
+                                dialog.InitialDirectory =
+                                    Path.GetDirectoryName(fileTextBox.Text);
+
+                                dialog.FileName =
+                                    Path.GetFileName(fileTextBox.Text);
+                            }
+
+                            if (dialog.ShowDialog() == DialogResult.OK)
+                            {
+                                fileTextBox.Text = dialog.FileName;
+
+                                OnEffectControlValueChanged(
+                                    dialog.FileName,
+                                    EventArgs.Empty,
+                                    control);
+                            }
+                        }
+                    };
+
+                    audioPanel.Controls.Add(fileTextBox);
+                    audioPanel.Controls.Add(browseButton);
+
+                    controlInput = audioPanel;
+
+                    break;
+
                 default:
-                    throw new Exception($"Unsupported control data type: {control.DataType}");
+                    throw new Exception(
+                        $"Unsupported control data type: {control.DataType}");
             }
 
             var controlLabel = new Label
@@ -416,7 +498,11 @@ namespace DeadlockSoundRecorder.Controls
             effectControlsPanel.Controls.Add(controlPanel);
         }
 
-        private void OnEffectControlValueChanged(object sender, EventArgs e, AudioEffectControl control)
+
+        private void OnEffectControlValueChanged(
+            object sender,
+            EventArgs e,
+            AudioEffectControl control)
         {
             object value = null;
 
@@ -424,16 +510,24 @@ namespace DeadlockSoundRecorder.Controls
             {
                 value = slider.Value;
             }
+            else if (sender is string filePath)
+            {
+                value = filePath;
+            }
+
+            if (value == null)
+                return;
 
             if (AudioEffectPresetService != null)
             {
-                AudioEffectPresetService.UpdateEffectControlValue(CurrentEffect, control, value);
-            } else
-            {
-                AudioEffectService.UpdateEffectControlValue(CurrentEffect, control, value);
+                AudioEffectPresetService.UpdateEffectControlValue(
+                    CurrentEffect, control, value);
             }
-
-            return;
+            else
+            {
+                AudioEffectService.UpdateEffectControlValue(
+                    CurrentEffect, control, value);
+            }
         }
     }
 }

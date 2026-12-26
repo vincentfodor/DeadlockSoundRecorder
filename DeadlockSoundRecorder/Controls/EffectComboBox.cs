@@ -26,6 +26,8 @@ namespace DeadlockSoundRecorder.Controls
             Items.Add("Echo");
             Items.Add("Gain");
             Items.Add("Pitch Shift");
+            Items.Add("Limiter");
+            Items.Add("Compressor");
 
             SelectedValueChanged += OnSelectedValueChanged;
         }
@@ -49,6 +51,12 @@ namespace DeadlockSoundRecorder.Controls
                     break;
                 case "Pitch Shift":
                     effectType = typeof(Services.AudioEffects.PitchShiftAudioEffect);
+                    break;
+                case "Limiter":
+                    effectType = typeof(Services.AudioEffects.LimiterAudioEffect);
+                    break;
+                case "Compressor":
+                    effectType = typeof(Services.AudioEffects.CompressorAudioEffect);
                     break;
                 default:
                     effectType = null;

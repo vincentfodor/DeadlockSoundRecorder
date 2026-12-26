@@ -55,9 +55,6 @@ namespace DeadlockSoundRecorder.Controls
             get => minimum;
             set
             {
-                if (value >= maximum)
-                    throw new ArgumentOutOfRangeException(nameof(value));
-
                 minimum = value;
                 Value = this.value;
                 Invalidate();
@@ -72,9 +69,6 @@ namespace DeadlockSoundRecorder.Controls
             get => maximum;
             set
             {
-                if (value <= minimum)
-                    throw new ArgumentOutOfRangeException(nameof(value));
-
                 maximum = value;
                 Value = this.value;
                 Invalidate();

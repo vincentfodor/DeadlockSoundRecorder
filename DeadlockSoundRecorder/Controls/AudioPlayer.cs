@@ -12,6 +12,7 @@ using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Linq;
 
 namespace DeadlockSoundRecorder.Controls
 {
@@ -82,6 +83,8 @@ namespace DeadlockSoundRecorder.Controls
                 }
             }
         }
+
+        public string PresetName { get; set; }
 
         /// <summary>
         /// Limits playback to the selected trim end.
@@ -722,13 +725,12 @@ namespace DeadlockSoundRecorder.Controls
 
             _effectChains = Array.Empty<AudioEffect[]>();
                 
-            if (_audioEffectPresetService != null)
+            if (_audioEffectPresetService != null && PresetName != null)
             {
-                _effectChains = _audioEffectPresetService.CreateEffectChainsForPreset(_audioReader.WaveFormat.Channels);
-            } else
-            {
-                _effectChains = AudioEffectService.CreateEffectChainsForFile(AudioFilePath, _audioReader.WaveFormat.Channels);
+                _effectChains = _effectChains.Concat(_audioEffectPresetService.CreateEffectChainsForPreset(PresetName, _audioReader.WaveFormat.Channels)).ToArray();
             }
+
+            _effectChains = _effectChains.Concat(AudioEffectService.CreateEffectChainsForFile(AudioFilePath, _audioReader.WaveFormat.Channels)).ToArray();
 
             // Rebuild the provider using the fresh effect instances.
             var trimmedProvider = new TrimEndSampleProvider(

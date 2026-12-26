@@ -40,6 +40,8 @@ namespace DeadlockSoundRecorder.Tabs
                 AudioEffectPresetService.Instance.CurrentPresetName = firstPreset.Name;
 
                 effectsRack.Enabled = true;
+
+                audioPlayer.PresetName = firstPreset.Name;
             }
 
             audioPlayer.AudioFilePath = tempFilePath;
@@ -61,6 +63,8 @@ namespace DeadlockSoundRecorder.Tabs
 
             effectsRack.ClearControls();
             effectsRack.ClearEffects();
+
+            audioPlayer.PresetName = preset?.Name;
 
             if (preset == null)
             {

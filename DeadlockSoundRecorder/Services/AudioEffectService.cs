@@ -290,6 +290,10 @@ namespace DeadlockSoundRecorder.Services
                     return typeof(GainAudioEffect);
                 case "Pitch Shift":
                     return typeof(PitchShiftAudioEffect);
+                case "Limiter":
+                    return typeof(LimiterAudioEffect);
+                case "Compressor":
+                    return typeof(CompressorAudioEffect);
                 default:
                     return null;
             }

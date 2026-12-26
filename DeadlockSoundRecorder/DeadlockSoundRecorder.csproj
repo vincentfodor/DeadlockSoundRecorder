@@ -177,8 +177,10 @@
     <Compile Include="Services\AudioEffectService.cs" />
     <Compile Include="Services\AudioEffects\AudioEffect.cs" />
     <Compile Include="Services\AudioEffects\AudioEffectSampleProvider.cs" />
+    <Compile Include="Services\AudioEffects\CompressorAudioEffect.cs" />
     <Compile Include="Services\AudioEffects\EchoAudioEffect.cs" />
     <Compile Include="Services\AudioEffects\GainAudioEffect.cs" />
+    <Compile Include="Services\AudioEffects\LimiterAudioEffect.cs" />
     <Compile Include="Services\AudioEffects\PitchShiftAudioEffect.cs" />
     <Compile Include="Services\AudioEffects\ReverbAudioEffect.cs" />
     <Compile Include="Services\AudioRecordingService.cs" />
